@@ -182,6 +182,7 @@
                             Videos="{x:Bind ViewModel.Videos, Mode=OneWay}" />
 
                         <channelscontrols:ChannelHomeView 
+                            PlayClick="Play_Clicked"
                             Tab="{x:Bind ViewModel.Tab, Mode=OneWay}" 
                             Shelves="{x:Bind ViewModel.Shelves, Mode=OneWay}" />
 

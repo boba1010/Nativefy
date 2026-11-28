@@ -210,11 +210,23 @@ public sealed partial class ChannelViewModel(NativefyEngine nativefy, ILikedChan
 
     public void Play(string id)
     {
-        var video = Videos.FirstOrDefault(v => v.Id == id);
-        if (video is null)
-            return;
+        if (Videos.Count < 1)
+        {
+            foreach (var shelf in Shelves)
+            {
+                var video = shelf.Videos.FirstOrDefault(v => v.Id == id);
+                if (video is not null)
+                    WeakReferenceMessenger.Default.Send(new PlayItemMessage(new(video)));
+            }        
+        }
+        else
+        {
+            var video = Videos.FirstOrDefault(v => v.Id == id);
+            if (video is null)
+                return;
 
-        WeakReferenceMessenger.Default.Send(new PlayItemMessage(video));
+            WeakReferenceMessenger.Default.Send(new PlayItemMessage(video));
+        }
     }
 
     [RelayCommand]
