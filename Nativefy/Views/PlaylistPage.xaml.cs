@@ -13,11 +13,6 @@ public sealed partial class PlaylistPage : Page
         ViewModel = App.Services.GetRequiredService<PlaylistViewModel>();
     }
 
-    private static readonly SolidColorBrush StripeBrushOdd = new(Windows.UI.Color.FromArgb(0x0A, 0xFF, 0xFF, 0xFF));
-    private static readonly SolidColorBrush StripeBrushEven = new(Microsoft.UI.Colors.Transparent);
-    public static Brush StripeBrush(int position) => position % 2 == 0 ? StripeBrushOdd : StripeBrushEven;
-    public static string FormatDate(DateTimeOffset d) => d.ToString("MMM d");
-    
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
@@ -29,12 +24,13 @@ public sealed partial class PlaylistPage : Page
     private void LikeItem_Click(object sender, RoutedEventArgs e)
     {
         var btn = (Button)sender;
-        ViewModel.LikeTrack((string)btn.Tag);
+        ViewModel.LikeMedia((string)btn.Tag);
     }
 
-    private void Items_ItemInvoked(ItemsView sender, ItemsViewItemInvokedEventArgs args)
+    private void Play_Click(object sender, RoutedEventArgs e)
     {
-        if (args.InvokedItem is MediaItem item)
+        var tag = (sender as Button)?.Tag;
+        if (tag is MediaItem item)
             ViewModel.PlayItem(item);
     }
 

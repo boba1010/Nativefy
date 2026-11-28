@@ -113,7 +113,8 @@ public sealed partial class PlayerBarViewModel : BaseViewModel
                 Author = playlist.Author,
                 ImageUrl = playlist.ImageUrl,
                 Url = playlist.Url,
-                Items = [.. playlist.Items.Select(i => new HistoryMediaItem(i.Id, i.Url, i.ImageUrl, i.Title, i.Author, i.Duration, i.Position))]
+                Items = [.. playlist.Items.Select(i => new HistoryMediaItem(i.Id, i.Url, i.ImageUrl, i.Title, i.Author, 
+                    i.AuthorImageUrl, i.Views, i.UploadDate, i.Duration))]
             });
 
             await PlaybackController.PlayPlaylistAsync(playlist);
@@ -133,7 +134,8 @@ public sealed partial class PlayerBarViewModel : BaseViewModel
             Position = 0;
             Show();
 
-            _history.UpdateOrAdd(new HistoryMediaItem(item.Id, item.Url, item.ImageUrl, item.Title, item.Author, item.Duration, -1));
+            _history.UpdateOrAdd(new HistoryMediaItem(item.Id, item.Url, item.ImageUrl, item.Title, item.Author, item.AuthorImageUrl, 
+                item.Views, item.UploadDate, item.Duration));
 
             await PlaybackController.PlayItemAsync(item);
         });

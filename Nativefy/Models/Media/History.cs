@@ -29,7 +29,7 @@ public abstract class HistoryPlayable : HistoryItem
 public sealed class HistoryMediaItem : HistoryPlayable
 {
     public HistoryMediaItem() { }
-    public HistoryMediaItem(string id, string url, string imageUrl, string title, string author, TimeSpan duration, int position = -1)
+    public HistoryMediaItem(string id, string url, string imageUrl, string title, string author, string authorImageUrl, string? views, string uploadDate, TimeSpan duration)
     {
         Id = id;
         Url = url;
@@ -37,10 +37,17 @@ public sealed class HistoryMediaItem : HistoryPlayable
         Title = title;
         Author = author;
         Duration = duration;
-        Position = position;
+        AuthorImageUrl = authorImageUrl;
+        Views = views;
+        UploadDate = uploadDate;
     }
 
-    public int Position { get; set; } = -1;
+    public string AuthorImageUrl { get; set; } = "ms-appx:///channel.png";
+
+    public string? Views { get; set; } = "0 Views";
+
+    public string UploadDate { get; set; } = "";
+
     public TimeSpan Duration { get; set; }
 }
 

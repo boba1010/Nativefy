@@ -20,14 +20,14 @@ public sealed class ChannelEngine(YoutubeClient youtube)
     {
         TubeSharp.Channels.ChannelVideoPage page = await youtube.Channels.GetVideosAsync(id, cancellationToken);
 
-        return new([.. page.Videos.Select(v => new PlayableMedia(v))], page.ContinuationToken);
+        return new([.. page.Videos.Select(v => new PlayableVideo(v))], page.ContinuationToken);
     }
 
     public async Task<ChannelVideosPage> GetNextVideosSectionAsync(string channelId, string continuationToken, CancellationToken cancellationToken = default)
     {
         TubeSharp.Channels.ChannelVideoPage page = await youtube.Channels.GetVideosNextPageAsync(channelId, continuationToken, cancellationToken);
 
-        return new([.. page.Videos.Select(v => new PlayableMedia(v))], page.ContinuationToken);
+        return new([.. page.Videos.Select(v => new PlayableVideo(v))], page.ContinuationToken);
     }
 
     public async Task<ChannelHomePage> GetHomeSectionAsync(string id, CancellationToken cancellationToken = default)
@@ -38,7 +38,7 @@ public sealed class ChannelEngine(YoutubeClient youtube)
 
         foreach (var shelf in home.Shelves)
         {
-            List<PlayableMedia> videos = [];
+            List<PlayableVideo> videos = [];
 
             foreach (var video in shelf.Videos)
                 videos.Add(new(video));

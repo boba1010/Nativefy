@@ -1,47 +1,13 @@
 ﻿using TubeSharp.Playlists;
-using TubeSharp.Videos;
 
 namespace Nativefy.Engine.Playable;
 
-public sealed class PlayablePlaylist : IPlaylist
+public sealed class PlayablePlaylist(YoutubePlaylist playlist) : IPlayable
 {
-    public string Id { get; }
-    public string Title { get; }
-    public string ImageUrl { get; }
-    public string Url { get; }
-    public string Author { get; }
-    public List<IMedia> Media { get; } = [];
-    public List<string> Keywords { get; } = [];
-    public string? Description { get; }
-
-    public PlayablePlaylist(YoutubePlaylist playlist, List<YoutubeVideo> videos)
-    {
-        Id = playlist.Id;
-        Title = playlist.Title;
-        Url = playlist.Url;
-        Author = playlist.Channel?.Name ?? "Unknown Creator";
-        ImageUrl = playlist.Thumbnail;
-        Description = playlist.Description;
-
-        foreach (var video in videos)
-            Media.Add(new PlayableMedia(video));
-    }
-
-    public PlayablePlaylist(Search.Playlist playlist)
-    {
-        Id = playlist.Id;
-        Title = playlist.Title;
-        Url = playlist.Url;
-        Author = playlist.Author;
-        ImageUrl = playlist.ImageUrl;
-    }
-
-    public PlayablePlaylist(string id, string title, string url, string author, string imageUrl)
-    {
-        Id = id;
-        Title = title;
-        Url = url;
-        Author = author;
-        ImageUrl = imageUrl;
-    }
+    public string Id { get; } = playlist.Id;
+    public string Title { get; } = playlist.Title;
+    public string ImageUrl { get; } = playlist.Thumbnail;
+    public string Url { get; } = playlist.Url;
+    public string Author { get; } = playlist.Channel?.Name ?? "Unknown Creator";
+    public string? Description { get; } = playlist.Description;
 }

@@ -2,4 +2,4 @@
 
 namespace Nativefy.Engine.Channels;
 
-public sealed record ChannelVideosPage(IReadOnlyList<PlayableMedia> Videos, string? ContinuationToken = null);
+public sealed record ChannelVideosPage(IReadOnlyList<PlayableVideo> Videos, string? ContinuationToken = null);

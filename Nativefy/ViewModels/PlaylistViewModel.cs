@@ -35,7 +35,6 @@ public sealed partial class PlaylistViewModel(IPlaylistsService playlistsService
                         Author = i.Author,
                         Duration = i.Duration,
                         ImageUrl = i.ImageUrl,
-                        Position = i.Position,
                         Title = i.Title,
                         AddedDate = i.AddedDate
                     })]
@@ -44,7 +43,7 @@ public sealed partial class PlaylistViewModel(IPlaylistsService playlistsService
         }
     }
 
-    public void LikeTrack(string id)
+    public void LikeMedia(string id)
     {
         var item = Playlist.Items.FirstOrDefault(i => i.Id == id) ?? throw new InvalidDataException();
         likedMedia.AddToLikes(item);

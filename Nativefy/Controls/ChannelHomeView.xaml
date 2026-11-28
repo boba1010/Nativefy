@@ -39,7 +39,7 @@
                         </ItemsRepeater.Layout>
 
                         <ItemsRepeater.ItemTemplate>
-                            <DataTemplate x:DataType="models:PlayableMedia">
+                            <DataTemplate x:DataType="models:PlayableVideo">
                                 <Button 
                                     Width="350" Height="270"
                                     VerticalAlignment="Stretch" 

@@ -8,6 +8,7 @@ namespace Nativefy.Views;
 public sealed partial class LikedMediaPage : Page
 {
     public LikedMediaViewModel ViewModel { get; }
+
     public LikedMediaPage()
     {
         InitializeComponent();
@@ -33,21 +34,10 @@ public sealed partial class LikedMediaPage : Page
         ViewModel.UnlikeMedia(id);
     }
 
-    private void Items_ItemInvoked(ItemsView sender, ItemsViewItemInvokedEventArgs args)
+    private void Play_Click(object sender, RoutedEventArgs e)
     {
-        if (args.InvokedItem is MediaItem media)
-        {
-            WeakReferenceMessenger.Default.Send(new PlayItemMessage(new()
-            {
-                Id = media.Id,
-                Url = media.Url,
-                Author = media.Author,
-                Duration = media.Duration,
-                ImageUrl = media.ImageUrl,
-                Title = media.Title,
-                Position = media.Position,
-                AddedDate = media.AddedDate,
-            }));
-        }
+        var tag = (sender as Button)?.Tag;
+        if (tag is MediaItem media)
+            WeakReferenceMessenger.Default.Send(new PlayItemMessage(media));
     }
 }

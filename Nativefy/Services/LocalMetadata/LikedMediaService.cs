@@ -14,7 +14,6 @@ public sealed class LikedMediaService : ILikedMediaService
 
         if (!playlist.Items.Exists(x => x.Id == item.Id))
         {
-            item.Position = playlist.Items.Count + 1;
             playlist.Items.Add(item);
             playlist.UpdatedAt = DateTime.UtcNow;
 

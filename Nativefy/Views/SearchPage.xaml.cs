@@ -51,7 +51,6 @@ public sealed partial class SearchPage : Page
                     Duration = video.Duration,
                     ImageUrl = video.ImageUrl,
                     Title = video.Title,
-                    Position = 1,
                 }));
             }
         }
@@ -62,7 +61,6 @@ public sealed partial class SearchPage : Page
     private void Like_Click(object sender, RoutedEventArgs e)
     {
         var btn = (Button)sender;
-
         _ = ViewModel.LikeMediaAsync((string)btn.Tag);
     }
 

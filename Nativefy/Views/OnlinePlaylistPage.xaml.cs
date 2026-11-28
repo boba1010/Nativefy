@@ -1,5 +1,4 @@
 using Nativefy.Models.Media;
-using System.Diagnostics;
 
 namespace Nativefy.Views;
 
@@ -21,9 +20,11 @@ public sealed partial class OnlinePlaylistPage : Page
             _ = ViewModel.LoadPlaylistAsync(id);
     }
 
-    private void Items_ItemInvoked(ItemsView sender, ItemsViewItemInvokedEventArgs args)
+    private void Play_Click(object sender, RoutedEventArgs e)
     {
-        if (args.InvokedItem is MediaItem item)
+        var tag = (sender as Button)?.Tag;
+
+        if (tag is MediaItem item)
             ViewModel.PlayItem(item);
     }
 
@@ -35,7 +36,6 @@ public sealed partial class OnlinePlaylistPage : Page
     {
         var btn = (Button)sender;
         var url = (string)btn.Tag;
-        Debug.WriteLine($"LIKED ITEM: {url}");
         _ = ViewModel.LikeItemAsync(url);
     }
 }

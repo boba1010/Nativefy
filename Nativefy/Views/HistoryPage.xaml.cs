@@ -61,7 +61,6 @@ public sealed partial class HistoryPage : Page
                     Duration = media.Duration,
                     ImageUrl = media.ImageUrl,
                     Title = media.Title,
-                    Position = media.Position,
                 }));
             }
         }

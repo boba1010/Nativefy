@@ -78,7 +78,6 @@ public sealed partial class HomeViewModel(IFeedService feedService) : BaseViewMo
             ImageUrl = selectedItem.ImageUrl,
             Title = selectedItem.Title,
             Url = selectedItem.Url,
-            Position = 0,
             Duration = selectedItem.Duration,
             AddedDate = DateTime.Now,
         }));

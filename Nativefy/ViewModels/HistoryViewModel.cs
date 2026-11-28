@@ -79,6 +79,9 @@ public sealed partial class HistoryViewModel(IHistoryService history, ILikedMedi
                         Duration = media.Duration,
                         ImageUrl = media.ImageUrl,
                         Title = media.Title,
+                        AuthorImageUrl = media.AuthorImageUrl,
+                        UploadDate = media.UploadDate,
+                        Views = media.Views,
                     });
                 }
             }

@@ -54,7 +54,11 @@ public sealed partial class LikedMediaViewModel(ILikedMediaService likedMedia) :
         likedMedia.RemoveFromLiked(id);
         var item = Items.FirstOrDefault(i => i.Id == id);
         if (item is not null)
+        {
             Items.Remove(item);
+            ItemsCount = Items.Count;
+            FormattedDuration = FormatTotalDuration();
+        }
     }
 
     [RelayCommand]

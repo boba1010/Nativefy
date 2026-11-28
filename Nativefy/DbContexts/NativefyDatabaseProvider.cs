@@ -20,10 +20,13 @@ internal static class NativefyDatabaseProvider
     public static LikedMediaPlaylist LikedMedia { get; private set; } = new()
     {
         CreatedAt = DateTime.Now,
-        Id = "LikedMedia",
-        ImageUrl = "playlist.png",
-        Title = "Liked Media",
         UpdatedAt = DateTime.Now,
+        Id = "LikedMedia",
+        ImageUrl = "ms-appx:///playlist.png",
+        Title = "Liked Media",
+        Author = "You",
+        Url = "nativefy:likedmedia",
+        Items = [],
     };
 
     public static List<string> SearchQueries { get; private set; } = [];
