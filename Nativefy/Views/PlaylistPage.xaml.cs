@@ -1,4 +1,3 @@
-using Nativefy.Shared.Models.Media;
 using System.Diagnostics;
 
 namespace Nativefy.Views;

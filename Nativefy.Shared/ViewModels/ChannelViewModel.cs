@@ -3,18 +3,13 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Engine;
 using Nativefy.Engine.Channels;
-using Nativefy.Messages;
+using Nativefy.Shared.Enums;
+using Nativefy.Shared.Messages;
 using Nativefy.Shared.Models.Media;
 using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
-using System.Threading.Tasks;
 
-namespace Nativefy.ViewModels;
-
-public enum Tab
-{
-    Home, Videos, Playlists
-}
+namespace Nativefy.Shared.ViewModels;
 
 public sealed partial class ChannelViewModel(NativefyEngine nativefy, ILikedChannelsService likedChannels) : BaseViewModel
 {

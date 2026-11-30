@@ -1,12 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
-using Nativefy.Messages;
+using Nativefy.Shared.Messages;
 using Nativefy.Shared.Models.Media;
 using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
 
-namespace Nativefy.ViewModels;
+namespace Nativefy.Shared.ViewModels;
 
 public sealed partial class LikedMediaViewModel(ILikedMediaService likedMedia) : BaseViewModel
 {

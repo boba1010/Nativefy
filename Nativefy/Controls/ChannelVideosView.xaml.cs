@@ -1,3 +1,5 @@
+using Nativefy.Shared.Enums;
+
 namespace Nativefy.Controls;
 
 public sealed partial class ChannelVideosView : UserControl

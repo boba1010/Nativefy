@@ -1,4 +1,6 @@
-﻿namespace Nativefy.Convertors;
+﻿using Nativefy.Shared.Enums;
+
+namespace Nativefy.Convertors;
 
 public sealed partial class VideosTabConvertor : IValueConverter
 {

@@ -1,14 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Engine;
 using Nativefy.Engine.Search;
-using Nativefy.Messages;
+using Nativefy.Shared.Messages;
 using Nativefy.Shared.Models.Media;
 using Nativefy.Shared.Services.LocalMetadata;
 using Nativefy.Shared.Services.OnlineMetadata;
 using System.Collections.ObjectModel;
-using System.Threading.Tasks;
 
-namespace Nativefy.ViewModels;
+namespace Nativefy.Shared.ViewModels;
 
 public sealed partial class SearchViewModel(
     NativefyEngine nativefy,

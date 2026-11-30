@@ -39,7 +39,7 @@ public sealed partial class SearchPage : Page
 
         if (result is IPlayableSearchResult playable)
         {
-            if (playable is Playlist playlist)
+            if (playable is Engine.Search.Playlist playlist)
                 Frame.Navigate(typeof(OnlinePlaylistPage), playlist.Id);
             else if (playable is Video video)
             {
@@ -54,7 +54,7 @@ public sealed partial class SearchPage : Page
                 }));
             }
         }
-        else if (result is Channel channel)
+        else if (result is Engine.Search.Channel channel)
             Frame.Navigate(typeof(ChannelPage), channel.Id);
     }
 

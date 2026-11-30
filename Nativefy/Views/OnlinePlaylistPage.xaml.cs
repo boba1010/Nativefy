@@ -1,5 +1,3 @@
-using Nativefy.Shared.Models.Media;
-
 namespace Nativefy.Views;
 
 public sealed partial class OnlinePlaylistPage : Page

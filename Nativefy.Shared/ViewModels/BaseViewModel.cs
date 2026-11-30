@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Nativefy.ViewModels;
+namespace Nativefy.Shared.ViewModels;
 
 public partial class BaseViewModel : ObservableObject
 {

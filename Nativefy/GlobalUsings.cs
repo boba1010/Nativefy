@@ -16,5 +16,8 @@ global using Windows.ApplicationModel.Activation;
 global using Windows.Foundation;
 global using Windows.Foundation.Collections;
 global using Microsoft.Extensions.DependencyInjection;
+global using Nativefy.Shared.ViewModels;
 global using Nativefy.ViewModels;
+global using Nativefy.Shared.Models;
+global using Nativefy.Shared.Models.Media;
 global using Nativefy.Models;

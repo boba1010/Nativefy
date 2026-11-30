@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Messages;
-using Nativefy.Shared.Models.Media;
 
 namespace Nativefy.Views;
 

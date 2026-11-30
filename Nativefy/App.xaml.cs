@@ -28,6 +28,7 @@ public partial class App : Application
     private static void ConfigureServices(ServiceCollection services)
     {
         services.AddNativefyServices();
+        services.AddNativefyViewModels();
         services.AddNativefyEngine();
         services.AddSingleton<MediaLoader>();
         services.AddSingleton<PlaybackController>();
@@ -35,15 +36,8 @@ public partial class App : Application
 
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<PlayerBarViewModel>();
-        services.AddSingleton<SettingsViewModel>();
         services.AddTransient<HomeViewModel>();
-        services.AddTransient<PlaylistViewModel>();
-        services.AddTransient<SearchViewModel>();
-        services.AddTransient<LikedMediaViewModel>();
-        services.AddTransient<OnlinePlaylistViewModel>();
-        services.AddTransient<HistoryViewModel>();
-        services.AddTransient<ChannelViewModel>();
-        services.AddTransient<LikedChannelsViewModel>();
+        
     }
 
     /// <summary>

@@ -5,8 +5,6 @@ using Microsoft.UI.Dispatching;
 using Nativefy.Messages;
 using Nativefy.Playback;
 using Nativefy.Services.Playback;
-using Nativefy.Shared.Models;
-using Nativefy.Shared.Models.Media;
 using Nativefy.Shared.Services.LocalMetadata;
 using System.Threading.Tasks;
 

@@ -4,7 +4,7 @@ using Nativefy.Shared.Settings;
 using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
 
-namespace Nativefy.ViewModels;
+namespace Nativefy.Shared.ViewModels;
 
 public sealed partial class SettingsViewModel(ISearchQueriesService search, IHistoryService history) : ObservableObject
 {

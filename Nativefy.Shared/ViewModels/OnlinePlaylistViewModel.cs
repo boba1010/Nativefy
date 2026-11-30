@@ -2,13 +2,12 @@
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Engine;
-using Nativefy.Messages;
+using Nativefy.Shared.Messages;
 using Nativefy.Shared.Models.Media;
 using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
-using System.Threading.Tasks;
 
-namespace Nativefy.ViewModels;
+namespace Nativefy.Shared.ViewModels;
 
 public sealed partial class OnlinePlaylistViewModel(NativefyEngine nativefy, IPlaylistsService playlists, ILikedMediaService likedMedia) : BaseViewModel
 {
