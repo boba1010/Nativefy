@@ -3,9 +3,8 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Engine;
 using Nativefy.Messages;
-using Nativefy.Models.Media;
-using Nativefy.Services;
-using Nativefy.Services.LocalMetadata;
+using Nativefy.Shared.Models.Media;
+using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 

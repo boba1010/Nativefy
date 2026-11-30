@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using Nativefy.Models.Media;
-using Nativefy.Services.LocalMetadata;
+using Nativefy.Shared.Models.Media;
+using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
 
 namespace Nativefy.ViewModels;

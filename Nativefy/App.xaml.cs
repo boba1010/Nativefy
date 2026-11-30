@@ -1,12 +1,7 @@
-﻿using Nativefy.DbContexts;
-using Nativefy.Engine.DI;
+﻿using Nativefy.Engine.DI;
 using Nativefy.Playback;
-using Nativefy.Services;
-using Nativefy.Services.Cache;
-using Nativefy.Services.Feed;
-using Nativefy.Services.LocalMetadata;
-using Nativefy.Services.OnlineMetadata;
 using Nativefy.Services.Playback;
+using Nativefy.Shared.DI;
 using Nativefy.ViewModels.Shell;
 using System.Runtime.InteropServices;
 
@@ -28,26 +23,15 @@ public partial class App : Application
         ConfigureServices(services);
 
         Services = services.BuildServiceProvider();
-
-        NativefyDatabaseProvider.InitializeDatabase();
-        NativefyDatabaseProvider.LoadDatabases();
     }
 
     private static void ConfigureServices(ServiceCollection services)
     {
-        services.AddSingleton<IPlaylistsService, PlaylistsService>();
-        services.AddSingleton<IOnlinePlaylistService, OnlinePlaylistService>();
-        services.AddSingleton<ILikedMediaService, LikedMediaService>();
-        services.AddSingleton<IStreamingBackend, StreamingBackend>();
-        services.AddSingleton<IFeedService, HomeFeedService>();
-        services.AddSingleton<IHistoryService, HistoryService>();
-        services.AddSingleton<ISearchQueriesService, SearchQueriesService>();
-        services.AddSingleton<ILikedChannelsService, LikedChannelsService>();
+        services.AddNativefyServices();
+        services.AddNativefyEngine();
         services.AddSingleton<MediaLoader>();
-        services.AddSingleton<MediaCache>();
         services.AddSingleton<PlaybackController>();
         services.AddSingleton<PlaybackMediaController>();
-        services.AddNativefyEngine();
 
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<PlayerBarViewModel>();

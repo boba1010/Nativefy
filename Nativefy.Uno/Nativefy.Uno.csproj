@@ -1,0 +1,50 @@
+﻿<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-android;net11.0-ios;net11.0-desktop</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+
+    <!-- Display name -->
+    <ApplicationTitle>Nativefy.Uno</ApplicationTitle>
+    <!-- App Identifier -->
+    <ApplicationId>com.MetalStudio.Nativefy.Uno</ApplicationId>
+    <!-- Versions -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <!-- Package Publisher -->
+    <ApplicationPublisher>Boba</ApplicationPublisher>
+    <!-- Package Description -->
+    <Description>Nativefy.Uno powered by Uno Platform.</Description>
+
+    <UnoFeatures>
+      Hosting;
+      Toolkit;
+      Logging;
+      Mvvm;
+      Configuration;
+      ThemeService;
+      Skia;
+    </UnoFeatures>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Directory.Build.props" />
+    <None Remove="Directory.Build.targets" />
+    <None Remove="Directory.Packages.props" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <Folder Include="ViewModels\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\HomePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+
+</Project>

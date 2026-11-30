@@ -7,7 +7,7 @@
     xmlns:channels="using:Nativefy.Engine.Channels" 
     xmlns:models="using:Nativefy.Engine.Playable"
     xmlns:convertors="using:Nativefy.Convertors" 
-    xmlns:helpers="using:Nativefy.Helpers">
+    xmlns:helpers="using:Nativefy.Shared.Helpers">
 
     <UserControl.Resources>
         <convertors:HomeTabConvertor x:Name="HomeTabConvertor" />

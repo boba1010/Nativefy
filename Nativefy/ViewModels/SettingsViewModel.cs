@@ -1,9 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Nativefy.Services.LocalMetadata;
-using Nativefy.Settings;
+using Nativefy.Shared.Settings;
+using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
-using System.Diagnostics.Tracing;
 
 namespace Nativefy.ViewModels;
 

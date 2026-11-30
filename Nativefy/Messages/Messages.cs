@@ -1,4 +1,5 @@
-﻿using Nativefy.Models.Media;
+﻿using Nativefy.Shared.Models;
+using Nativefy.Shared.Models.Media;
 
 namespace Nativefy.Messages;
 

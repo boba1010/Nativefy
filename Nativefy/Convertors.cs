@@ -1,4 +1,5 @@
 ﻿using Microsoft.UI.Xaml.Media.Imaging;
+using Nativefy.Shared.Models;
 
 namespace Nativefy;
 

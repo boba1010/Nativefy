@@ -2,10 +2,9 @@
 using Nativefy.Engine;
 using Nativefy.Engine.Search;
 using Nativefy.Messages;
-using Nativefy.Models.Media;
-using Nativefy.Services;
-using Nativefy.Services.LocalMetadata;
-using Nativefy.Services.OnlineMetadata;
+using Nativefy.Shared.Models.Media;
+using Nativefy.Shared.Services.LocalMetadata;
+using Nativefy.Shared.Services.OnlineMetadata;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 

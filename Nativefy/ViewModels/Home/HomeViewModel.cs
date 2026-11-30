@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Engine;
 using Nativefy.Messages;
-using Nativefy.Services.Feed;
+using Nativefy.Shared.Services.Feed;
 using Nativefy.ViewModels.Home;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;

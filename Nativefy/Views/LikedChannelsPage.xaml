@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Nativefy.Views"
-    xmlns:models="using:Nativefy.Models.Media">
+    xmlns:models="using:Nativefy.Shared.Models.Media">
 
     <StackPanel Spacing="10" Padding="15">
         <TextBlock Text="Liked Channels" FontSize="30"/>

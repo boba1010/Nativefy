@@ -5,8 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Nativefy.Views"
     xmlns:root="using:Nativefy"
-    xmlns:models="using:Nativefy.Models.Media"
-    xmlns:helpers="using:Nativefy.Helpers">
+    xmlns:models="using:Nativefy.Shared.Models.Media"
+    xmlns:helpers="using:Nativefy.Shared.Helpers">
 
     <Page.Resources>
         <Style x:Key="ItemStyle" TargetType="Grid">

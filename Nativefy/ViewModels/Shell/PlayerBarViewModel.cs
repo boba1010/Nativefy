@@ -3,10 +3,11 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Dispatching;
 using Nativefy.Messages;
-using Nativefy.Models.Media;
 using Nativefy.Playback;
-using Nativefy.Services.LocalMetadata;
 using Nativefy.Services.Playback;
+using Nativefy.Shared.Models;
+using Nativefy.Shared.Models.Media;
+using Nativefy.Shared.Services.LocalMetadata;
 using System.Threading.Tasks;
 
 namespace Nativefy.ViewModels.Shell;

@@ -4,10 +4,9 @@ using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Nativefy.Controls;
 using Nativefy.Messages;
-using Nativefy.Models.Media;
+using Nativefy.Shared.Models.Media;
 using Nativefy.Views;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace Nativefy;
 

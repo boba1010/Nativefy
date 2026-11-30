@@ -8,7 +8,7 @@
     xmlns:controls="using:Nativefy.Controls"
     xmlns:toolkitcontrols="using:CommunityToolkit.WinUI.Controls"
     xmlns:models="using:Nativefy.Engine"
-    xmlns:helpers="using:Nativefy.Helpers">
+    xmlns:helpers="using:Nativefy.Shared.Helpers">
 
     <Grid>
         <TextBlock 

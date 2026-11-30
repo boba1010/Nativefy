@@ -1,8 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Messages;
-using Nativefy.Models.Media;
-using Nativefy.Services;
+using Nativefy.Shared.Models;
+using Nativefy.Shared.Models.Media;
+using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
 
 namespace Nativefy.ViewModels;

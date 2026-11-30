@@ -4,8 +4,8 @@ using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Engine;
 using Nativefy.Engine.Channels;
 using Nativefy.Messages;
-using Nativefy.Models.Media;
-using Nativefy.Services.LocalMetadata;
+using Nativefy.Shared.Models.Media;
+using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 

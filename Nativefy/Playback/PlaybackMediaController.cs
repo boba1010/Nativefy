@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using Nativefy.Models.Media;
 using Nativefy.Services.Playback;
+using Nativefy.Shared.Models.Media;
+using Nativefy.Shared.Services.Playback;
 using System.Threading;
 using System.Threading.Tasks;
 using Windows.Media.Playback;
