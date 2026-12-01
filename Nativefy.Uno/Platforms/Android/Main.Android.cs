@@ -9,6 +9,7 @@ using Android.Runtime;
 using Android.Views;
 using Android.Widget;
 using Uno.UI.Hosting;
+using Uno.UI.Runtime.Android;
 
 namespace Nativefy.Uno.Droid;
 
@@ -19,7 +20,7 @@ namespace Nativefy.Uno.Droid;
     HardwareAccelerated = true,
     Theme = "@style/Theme.App.Starting"
 )]
-public class Application : Uno.UI.Runtime.Android.NativeApplication
+public class Application : NativeApplication
 {
     public Application(IntPtr javaReference, JniHandleOwnership transfer)
         : base(javaReference, transfer)

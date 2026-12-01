@@ -4,12 +4,49 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Nativefy.Uno">
 
-    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+    <Grid RowDefinitions="30,Auto,*,Auto" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <Grid Grid.Row="1" Padding="10" ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            
+            <AutoSuggestBox 
+                BorderBrush="Transparent"
+                BorderThickness="0" 
+                Height="35" QueryIcon="Find"
+                QuerySubmitted="Searchbox_QuerySubmitted"
+                VerticalContentAlignment="Center"
+                PlaceholderText="What do you want to play?">
+                <AutoSuggestBox.Resources>
+                    <ResourceDictionary>
+                        <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+                        <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent"/>
+                        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent"/>
+
+                        <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+                        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{ThemeResource SystemAccentColor}"/>
+
+                        <Thickness x:Key="TextControlThemePadding">14,6,36,6</Thickness>
+                        <CornerRadius x:Key="AutoSuggestBoxControlCornerRadius">20</CornerRadius>
+                    </ResourceDictionary>
+                </AutoSuggestBox.Resources>
+            </AutoSuggestBox>
+            
+            <Button
+                Grid.Column="1"
+                Background="#01000000"
+                BorderBrush="#01000000"
+                Padding="5, 8" Width="40"
+                HorizontalContentAlignment="Stretch">
+                <Grid>
+                    <FontIcon Glyph="&#xEA8F;" />
+                    <InfoBadge Value="5" Width="15" Height="15" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                </Grid>
+            </Button>
+        </Grid>
         
-        <Frame x:Name="RootFrame" />
+        <Frame Grid.Row="2" x:Name="RootFrame" />
     </Grid>
 </Window>

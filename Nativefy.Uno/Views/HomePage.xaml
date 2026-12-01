@@ -2,9 +2,82 @@
     x:Class="Nativefy.Uno.Views.HomePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Nativefy.Uno.Views">
+    xmlns:local="using:Nativefy.Uno.Views"
+    xmlns:models="using:Nativefy.Engine"
+    xmlns:helpers="using:Nativefy.Shared.Helpers">
 
-    <Grid>
+    <Grid Padding="10">
+        <TextBlock 
+            HorizontalAlignment="Center" 
+            VerticalAlignment="Center"
+            Text="Please search for something to enable the home feed"
+            TextWrapping="Wrap"
+            FontSize="20" 
+            Visibility="{x:Bind ViewModel.IsFeedEmpty, Mode=OneWay}"/>
 
+        <ScrollViewer Visibility="{x:Bind ViewModel.IsFeedNotEmpty, Mode=OneWay}">
+            <Grid RowSpacing="20">
+                <Grid HorizontalAlignment="Center">
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Feed, Mode=OneWay}">
+                        <ItemsRepeater.Layout>
+                            <StackLayout Orientation="Vertical" Spacing="10"/>
+                        </ItemsRepeater.Layout>
+
+                        <DataTemplate x:DataType="models:FeedResult">
+                            <Button MinWidth="300" MinHeight="250" Padding="10" Click="Play_Clicked" Tag="{x:Bind Id}">
+                                <Grid RowSpacing="10" ColumnSpacing="5">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="191" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Grid.ColumnSpan="2">
+                                        <Image 
+                                            Stretch="UniformToFill"
+                                            HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center" 
+                                            Source="{x:Bind ImageUrl}" />
+
+                                        <Border 
+                                            VerticalAlignment="Bottom" 
+                                            HorizontalAlignment="Left" 
+                                            Background="Black"
+                                            Margin="5"
+                                            Padding="2, 0" CornerRadius="4">
+                                            <TextBlock Text="{x:Bind helpers:DurationHelper.FormatDuration(Duration)}" />
+                                        </Border>
+                                    </Grid>
+
+                                    <PersonPicture 
+                                        VerticalAlignment="Center" 
+                                        Grid.Row="1" Grid.Column="0" 
+                                        Width="32" Height="32"
+                                        ProfilePicture="{x:Bind AuthorImageUrl}"/>
+
+                                    <StackPanel Grid.Column="1" Grid.Row="1" Spacing="2">
+                                        <TextBlock 
+                                            ToolTipService.ToolTip="{x:Bind Title}" 
+                                            Text="{x:Bind Title}" 
+                                            TextWrapping="Wrap"
+                                            FontSize="16" />
+
+                                        <TextBlock 
+                                            TextWrapping="Wrap" 
+                                            Text="{x:Bind FormatedDetails}" 
+                                            ToolTipService.ToolTip="{x:Bind FormatedDetails}"
+                                            FontSize="12"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsRepeater>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
     </Grid>
 </Page>

@@ -1,3 +1,6 @@
+using Nativefy.Engine.DI;
+using Nativefy.Shared.DI;
+
 namespace Nativefy.Uno;
 
 public partial class App : Application
@@ -19,16 +22,16 @@ public partial class App : Application
 
     private static void ConfigureServices(IServiceCollection services)
     {
-
+        services.AddNativefyEngine();
+        services.AddNativefyServices();
+        services.AddNativefyViewModels();
+        services.AddTransient<HomeViewModel>();
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         _window = new MainWindow();
 
-#if DEBUG
-        _window.UseStudio();
-#endif
         _window.SetWindowIcon();
 
         _window.Activate();

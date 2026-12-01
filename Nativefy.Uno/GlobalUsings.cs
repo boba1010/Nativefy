@@ -7,3 +7,5 @@ global using Microsoft.Extensions.Logging;
 global using Microsoft.Extensions.Options;
 global using Nativefy.Uno.Views;
 global using ApplicationExecutionState = Windows.ApplicationModel.Activation.ApplicationExecutionState;
+global using Nativefy.Shared.ViewModels;
+global using Nativefy.Uno.ViewModels;

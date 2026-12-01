@@ -1,6 +1,4 @@
-﻿using Nativefy.Shared.Models.Media;
-
-namespace Nativefy;
+﻿namespace Nativefy;
 
 public partial class SearchTemplateSelector : DataTemplateSelector
 {

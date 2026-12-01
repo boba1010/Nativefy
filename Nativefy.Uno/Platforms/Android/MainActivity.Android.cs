@@ -3,6 +3,7 @@ using Android.Content.PM;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
+using Uno.UI.Runtime.Android;
 
 namespace Nativefy.Uno.Droid;
 
@@ -12,7 +13,7 @@ namespace Nativefy.Uno.Droid;
     WindowSoftInputMode = SoftInput.AdjustNothing | SoftInput.StateHidden,
     Exported = true
 )]
-public class MainActivity : Uno.UI.Runtime.Android.ApplicationActivity
+public class MainActivity : ApplicationActivity
 {
     protected override void OnCreate(Bundle? savedInstanceState)
     {
