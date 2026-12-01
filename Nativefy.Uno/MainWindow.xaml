@@ -8,11 +8,22 @@
 
         <Grid Grid.Row="1" Padding="10" ColumnSpacing="10">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            
-            <AutoSuggestBox 
+
+            <Button
+                x:Name="BackButton"
+                Background="#01000000"
+                BorderBrush="#01000000"
+                Width="40"
+                Style="{StaticResource TitleBarBackButtonStyle}"
+                Click="BackButton_Click"
+                IsEnabled="False"/>
+
+            <AutoSuggestBox
+                Grid.Column="1"
                 BorderBrush="Transparent"
                 BorderThickness="0" 
                 Height="35" QueryIcon="Find"
@@ -35,7 +46,7 @@
             </AutoSuggestBox>
             
             <Button
-                Grid.Column="1"
+                Grid.Column="2"
                 Background="#01000000"
                 BorderBrush="#01000000"
                 Padding="5, 8" Width="40"

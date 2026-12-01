@@ -20,7 +20,7 @@ public sealed partial class ChannelVideosView : UserControl
     }
 
     private static readonly DependencyProperty TabProperty =
-        DependencyProperty.Register(nameof(Tab), typeof(Tab), typeof(ChannelHomeView), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(Tab), typeof(Tab), typeof(ChannelVideosView), new PropertyMetadata(null));
 
     public event Action<string>? PlayClick;
 

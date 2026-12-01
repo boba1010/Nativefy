@@ -69,8 +69,8 @@ public sealed partial class SearchPage : Page
             //    }));
             //}
         }
-        //else if (result is Engine.Search.Channel channel)
-        //    Frame.Navigate(typeof(ChannelPage), channel.Id);
+        else if (result is Channel channel)
+            Frame.Navigate(typeof(ChannelPage), channel.Id);
     }
 
     private void Like_Click(object sender, RoutedEventArgs e)

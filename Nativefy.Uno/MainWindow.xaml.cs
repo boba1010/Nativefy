@@ -15,6 +15,7 @@ public sealed partial class MainWindow : Window
 
     private void RootFrame_Navigated(object sender, NavigationEventArgs e)
     {
+        BackButton.IsEnabled = RootFrame.CanGoBack;
     }
 
     private void Searchbox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
@@ -37,5 +38,11 @@ public sealed partial class MainWindow : Window
         }
 
         RootFrame.Navigate(typeof(SearchPage), searchQuery);
+    }
+
+    private void BackButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (RootFrame.CanGoBack)
+            RootFrame.GoBack();
     }
 }
