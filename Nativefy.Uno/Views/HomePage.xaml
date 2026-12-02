@@ -4,7 +4,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Nativefy.Uno.Views"
     xmlns:models="using:Nativefy.Engine"
-    xmlns:helpers="using:Nativefy.Shared.Helpers">
+    xmlns:helpers="using:Nativefy.Shared.Helpers"
+    xmlns:unohelpers="using:Nativefy.Uno.Helpers">
 
     <Grid Padding="10">
         <TextBlock 
@@ -20,16 +21,32 @@
         <ScrollViewer Visibility="{x:Bind ViewModel.IsFeedNotEmpty, Mode=OneWay}">
             <Grid RowSpacing="20">
                 <Grid HorizontalAlignment="Center">
-                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Feed, Mode=OneWay}">
+                    <ItemsRepeater
+                        SizeChanged="MediaRepeater_SizeChanged"
+                        HorizontalAlignment="Stretch"
+                        ItemsSource="{x:Bind ViewModel.Feed, Mode=OneWay}">
                         <ItemsRepeater.Layout>
-                            <StackLayout Orientation="Vertical" Spacing="10"/>
+                            <UniformGridLayout
+                                x:Name="MediaLayout"
+                                Orientation="Horizontal"
+                                ItemsStretch="Fill"
+                                MinItemWidth="360"
+                                MinItemHeight="300"
+                                MinColumnSpacing="8"
+                                MinRowSpacing="8"/>
                         </ItemsRepeater.Layout>
 
                         <DataTemplate x:DataType="models:FeedResult">
-                            <Button MinWidth="300" MinHeight="250" Padding="10" Click="Play_Clicked" Tag="{x:Bind Id}">
-                                <Grid RowSpacing="10" ColumnSpacing="5">
+                            <Button
+                                VerticalAlignment="Stretch" 
+                                HorizontalAlignment="Stretch" 
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch"
+                                Padding="10" Tag="{x:Bind Id}"
+                                Click="Play_Clicked">
+                                <Grid VerticalAlignment="Center" RowSpacing="6" ColumnSpacing="8">
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="191" />
+                                        <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
 
@@ -38,41 +55,53 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
 
-                                    <Grid Grid.ColumnSpan="2">
+                                    <Grid Grid.Row="0" Grid.ColumnSpan="3">
+                                        <Viewbox Stretch="Uniform">
+                                            <Border Width="16" Height="9" />
+                                        </Viewbox>
+
                                         <Image 
                                             Stretch="UniformToFill"
-                                            HorizontalAlignment="Center" 
-                                            VerticalAlignment="Center" 
-                                            Source="{x:Bind ImageUrl}" />
+                                            HorizontalAlignment="Stretch" 
+                                            VerticalAlignment="Stretch" 
+                                            unohelpers:ImageHelper.AsyncSource="{x:Bind ImageUrl, Mode=OneWay}"
+                                            unohelpers:ImageHelper.DecodeWidth="360" />
 
                                         <Border 
                                             VerticalAlignment="Bottom" 
                                             HorizontalAlignment="Left" 
                                             Background="Black"
                                             Margin="5"
-                                            Padding="2, 0" CornerRadius="4">
+                                            Padding="4,2"
+                                            CornerRadius="4">
                                             <TextBlock Text="{x:Bind helpers:DurationHelper.FormatDuration(Duration)}" />
                                         </Border>
                                     </Grid>
 
                                     <PersonPicture 
-                                        VerticalAlignment="Center" 
-                                        Grid.Row="1" Grid.Column="0" 
+                                        Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" 
+                                        VerticalAlignment="Top"
                                         Width="32" Height="32"
-                                        ProfilePicture="{x:Bind AuthorImageUrl}"/>
+                                        ProfilePicture="{x:Bind AuthorImageUrl}" />
 
-                                    <StackPanel Grid.Column="1" Grid.Row="1" Spacing="2">
+                                    <StackPanel Grid.Row="1" Grid.Column="1">
                                         <TextBlock 
-                                            ToolTipService.ToolTip="{x:Bind Title}" 
-                                            Text="{x:Bind Title}" 
+                                            Text="{x:Bind Title}"
+                                            MaxLines="2"
                                             TextWrapping="Wrap"
-                                            FontSize="16" />
+                                            TextTrimming="CharacterEllipsis"
+                                            FontSize="14" />
 
                                         <TextBlock 
-                                            TextWrapping="Wrap" 
-                                            Text="{x:Bind FormatedDetails}" 
-                                            ToolTipService.ToolTip="{x:Bind FormatedDetails}"
-                                            FontSize="12"/>
+                                            TextWrapping="Wrap"
+                                            Opacity="0.75"
+                                            FontSize="12">
+                                            <Run Text="{x:Bind Author}" />
+                                            <Run Text="•" />
+                                            <Run Text="{x:Bind Views}" />
+                                            <Run Text="•" />
+                                            <Run Text="{x:Bind PublishedTime}" />
+                                        </TextBlock>
                                     </StackPanel>
                                 </Grid>
                             </Button>

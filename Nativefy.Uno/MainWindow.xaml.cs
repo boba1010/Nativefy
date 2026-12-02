@@ -3,13 +3,25 @@ using Nativefy.Shared.Messages;
 
 namespace Nativefy.Uno;
 
+public sealed record class TabItem(string Tag, string Glyph);
+
 public sealed partial class MainWindow : Window
 {
+    public List<TabItem> TabItems { get; } =
+    [
+        new("Home", "\uE80F"),          // Home
+        new("LikedMedia", "\uEB51"),    // Heart (Like)
+        new("LikedChannels", "\uE728"), // FavoriteList (Star + List)
+        new("Playlists", "\uE8FD"),     // BulletedList (or "\uE90B" for Music/Media List)
+        new("History", "\uE81C")        // History (Clock with back arrow)
+    ];
+
     public MainWindow()
     {
         InitializeComponent();
 
         RootFrame.Navigate(typeof(HomePage));
+
         RootFrame.Navigated += RootFrame_Navigated;
     }
 
@@ -44,5 +56,33 @@ public sealed partial class MainWindow : Window
     {
         if (RootFrame.CanGoBack)
             RootFrame.GoBack();
+    }
+
+    private void ListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.OriginalSource is not TabItem item)
+            return;
+
+        switch (item.Tag)
+        {
+            case "Home":
+                if (RootFrame.CurrentSourcePageType == typeof(HomePage))
+                    return;
+
+                RootFrame.Navigate(typeof(HomePage));
+                break;
+
+            case "LikedMedia":
+                break;
+
+            case "LikedChannels":
+                break;
+
+            case "Playlists":
+                break;
+
+            case "History":
+                break;
+        }
     }
 }

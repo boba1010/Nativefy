@@ -6,7 +6,7 @@
     <UnoSingleProject>true</UnoSingleProject>
 
     <!-- Display name -->
-    <ApplicationTitle>Nativefy.Uno</ApplicationTitle>
+    <ApplicationTitle>Nativefy</ApplicationTitle>
     <!-- App Identifier -->
     <ApplicationId>com.MetalStudio.Nativefy.Uno</ApplicationId>
     <!-- Versions -->
