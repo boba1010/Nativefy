@@ -1,0 +1,275 @@
+﻿<Page
+    x:Class="Nativefy.Uno.Views.HistoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Nativefy.Uno.Views"
+    xmlns:models="using:Nativefy.Shared.Models.Media"
+    xmlns:helpers="using:Nativefy.Shared.Helpers"
+    xmlns:unohelpers="using:Nativefy.Uno.Helpers"
+    xmlns:selectors="using:Nativefy.Uno.Templates">
+
+    <Page.Resources>
+        <Style x:Key="ItemStyle" TargetType="Grid">
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="ColumnSpacing" Value="8" />
+            <Setter Property="Height" Value="80" />
+            <Setter Property="Padding" Value="10" />
+        </Style>
+
+        <DataTemplate x:Key="MediaTemplate" x:DataType="models:HistoryMediaItem">
+            <Button
+                VerticalAlignment="Stretch" 
+                HorizontalAlignment="Stretch" 
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                Click="OnItemInvoked" Tag="{x:Bind}">
+                <Grid VerticalAlignment="Center" RowSpacing="6" ColumnSpacing="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Row="0" Grid.ColumnSpan="3">
+                        <Viewbox Stretch="Uniform">
+                            <Border Width="16" Height="9" />
+                        </Viewbox>
+
+                        <Image 
+                            Stretch="UniformToFill"
+                            HorizontalAlignment="Stretch" 
+                            VerticalAlignment="Stretch" 
+                            unohelpers:ImageHelper.AsyncSource="{x:Bind ImageUrl, Mode=OneWay}"
+                            unohelpers:ImageHelper.DecodeWidth="360" />
+
+                        <Border 
+                            VerticalAlignment="Bottom" 
+                            HorizontalAlignment="Left" 
+                            Background="Black"
+                            Margin="5"
+                            Padding="4,2"
+                            CornerRadius="4">
+                            <TextBlock Text="{x:Bind helpers:DurationHelper.FormatDuration(Duration)}" />
+                        </Border>
+                    </Grid>
+
+                    <PersonPicture 
+                        Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" 
+                        VerticalAlignment="Top"
+                        Width="32" Height="32"
+                        ProfilePicture="{x:Bind AuthorImageUrl}" />
+
+                    <StackPanel Grid.Row="1" Grid.Column="1">
+                        <TextBlock 
+                            Text="{x:Bind Title}"
+                            MaxLines="2"
+                            TextWrapping="Wrap"
+                            TextTrimming="CharacterEllipsis"
+                            FontSize="14" />
+
+                        <TextBlock 
+                            TextWrapping="Wrap"
+                            Opacity="0.75"
+                            FontSize="12">
+                            <Run Text="{x:Bind Author}" />
+                            <Run Text="•" />
+                            <Run Text="{x:Bind Views}" />
+                            <Run Text="•" />
+                            <Run Text="{x:Bind UploadDate}" />
+                        </TextBlock>
+                    </StackPanel>
+
+                    <Button 
+                        Grid.Column="2"
+                        Grid.Row="1"
+                        VerticalAlignment="Center"
+                        Click="Like_Click"
+                        Tag="{x:Bind Id}"
+                        Style="{StaticResource HeartHoverButtonStyle}"/>
+                </Grid>
+            </Button>
+        </DataTemplate>
+
+        <DataTemplate x:Key="PlaylistTemplate" x:DataType="models:HistoryPlaylist">
+            <Button
+                VerticalAlignment="Stretch" 
+                HorizontalAlignment="Stretch" 
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                Click="OnItemInvoked" Tag="{x:Bind}">
+                <Grid VerticalAlignment="Center" RowSpacing="6" ColumnSpacing="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Row="0" Grid.ColumnSpan="3">
+                        <Viewbox Stretch="Uniform">
+                            <Border Width="16" Height="9" />
+                        </Viewbox>
+
+                        <Image 
+                            Stretch="UniformToFill"
+                            HorizontalAlignment="Stretch" 
+                            VerticalAlignment="Stretch" 
+                            unohelpers:ImageHelper.AsyncSource="{x:Bind ImageUrl, Mode=OneWay}"
+                            unohelpers:ImageHelper.DecodeWidth="360" />
+
+                        <Border 
+                            VerticalAlignment="Bottom" 
+                            HorizontalAlignment="Left" 
+                            Background="Black"
+                            Margin="5"
+                            Padding="4,2"
+                            CornerRadius="4">
+                            <FontIcon Glyph="&#xE768;" FontSize="12"/>
+                        </Border>
+                    </Grid>
+
+                    <StackPanel Grid.Row="1" Grid.Column="1">
+                        <TextBlock 
+                            Text="{x:Bind Title}"
+                            MaxLines="2"
+                            TextWrapping="Wrap"
+                            TextTrimming="CharacterEllipsis"
+                            FontSize="14" />
+
+                        <TextBlock 
+                            TextWrapping="Wrap"
+                            Opacity="0.75"
+                            FontSize="12"
+                            Text="{x:Bind Author}"/>
+                    </StackPanel>
+
+                    <Button
+                        Grid.Row="1"
+                         Grid.Column="2"
+                         VerticalAlignment="Center"
+                         Click="Like_Click"
+                         Tag="{x:Bind Id}"
+                         Style="{StaticResource HeartHoverButtonStyle}"/>
+                </Grid>
+            </Button>
+        </DataTemplate>
+
+        <DataTemplate x:Key="SearchTemplate" x:DataType="models:SearchHistory">
+            <Button
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                Tag="{x:Bind}" Click="OnItemInvoked">
+                <Grid VerticalAlignment="Center" RowSpacing="6" ColumnSpacing="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" HorizontalAlignment="Stretch" Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="8">
+                        <Viewbox Stretch="Uniform">
+                            <Border Width="160" Height="90" />
+                        </Viewbox>
+
+                        <SymbolIcon Symbol="Find" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <StackPanel Grid.Row="1" Spacing="4" VerticalAlignment="Top">
+                        <TextBlock
+                            Text="{x:Bind Query}"
+                            MaxLines="2"
+                            TextWrapping="Wrap"
+                            TextTrimming="CharacterEllipsis"
+                            FontSize="14"
+                            FontWeight="SemiBold" />
+
+                        <TextBlock
+                            Text="{x:Bind helpers:DatetimeHelper.FormatToEnglish(UpdatedAt)}"
+                            FontSize="12"
+                            Opacity="0.75"
+                            TextTrimming="CharacterEllipsis"
+                            Foreground="{ThemeResource TextFillColorSecondary}" />
+                    </StackPanel>
+                </Grid>
+            </Button>
+        </DataTemplate>
+
+
+        <selectors:HistoryTemplateSelector 
+            x:Key="HistoryTemplateSelector"
+            MediaTemplate="{StaticResource MediaTemplate}"
+            PlaylistTemplate="{StaticResource PlaylistTemplate}"
+            SearchTemplate="{StaticResource SearchTemplate}" />
+    </Page.Resources>
+
+    <Grid Padding="10" RowSpacing="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <RadioButton 
+                Content="All" 
+                GroupName="Filter" 
+                Style="{StaticResource PillRadioButtonStyle}" 
+                Height="40" Tag="All"
+                IsChecked="True" 
+                Checked="OnRadioFilterButtonChecked"/>
+
+            <RadioButton
+                Content="Videos" 
+                GroupName="Filter" 
+                Style="{StaticResource PillRadioButtonStyle}" 
+                Height="40" Tag="Videos"
+                Checked="OnRadioFilterButtonChecked"/>
+
+            <RadioButton 
+                Height="40" Tag="Playlists"
+                Content="Playlists"
+                Style="{StaticResource PillRadioButtonStyle}" 
+                GroupName="Filter" 
+                Checked="OnRadioFilterButtonChecked"/>
+
+            <RadioButton 
+                Height="40" Tag="Searches"
+                Content="Searches"
+                Style="{StaticResource PillRadioButtonStyle}" 
+                GroupName="Filter" 
+                Checked="OnRadioFilterButtonChecked"/>
+        </StackPanel>
+
+        <ItemsRepeaterScrollHost Grid.Row="2">
+            <ScrollViewer>
+                <StackPanel Padding="0,0,0,65">
+                    <ItemsRepeater
+                        SizeChanged="MediaRepeater_SizeChanged"
+                        HorizontalAlignment="Stretch"
+                        ItemsSource="{x:Bind ViewModel.FilteredHistory, Mode=OneWay}"
+                        ItemTemplate="{StaticResource HistoryTemplateSelector}">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout
+                                x:Name="MediaLayout"
+                                Orientation="Horizontal"
+                                ItemsStretch="Fill"
+                                MinItemWidth="360"
+                                MinItemHeight="300"
+                                MinColumnSpacing="8"
+                                MinRowSpacing="8"/>
+                        </ItemsRepeater.Layout>
+                    </ItemsRepeater>                
+                </StackPanel>
+            </ScrollViewer>            
+        </ItemsRepeaterScrollHost>
+    </Grid>
+</Page>

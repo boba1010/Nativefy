@@ -19,95 +19,100 @@
         <ProgressRing Width="64" Height="64" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
 
         <ScrollViewer Visibility="{x:Bind ViewModel.IsFeedNotEmpty, Mode=OneWay}">
-            <Grid RowSpacing="20">
-                <Grid HorizontalAlignment="Center">
-                    <ItemsRepeater
-                        SizeChanged="MediaRepeater_SizeChanged"
-                        HorizontalAlignment="Stretch"
-                        ItemsSource="{x:Bind ViewModel.Feed, Mode=OneWay}">
-                        <ItemsRepeater.Layout>
-                            <UniformGridLayout
-                                x:Name="MediaLayout"
-                                Orientation="Horizontal"
-                                ItemsStretch="Fill"
-                                MinItemWidth="360"
-                                MinItemHeight="300"
-                                MinColumnSpacing="8"
-                                MinRowSpacing="8"/>
-                        </ItemsRepeater.Layout>
+            <Grid RowSpacing="15" Padding="0, 0, 0, 65" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                
+                <ItemsRepeater
+                    SizeChanged="MediaRepeater_SizeChanged"
+                    HorizontalAlignment="Stretch"
+                    ItemsSource="{x:Bind ViewModel.Feed, Mode=OneWay}">
+                    <ItemsRepeater.Layout>
+                        <UniformGridLayout
+                            x:Name="MediaLayout"
+                            Orientation="Horizontal"
+                            ItemsStretch="Fill"
+                            MinItemWidth="360"
+                            MinItemHeight="300"
+                            MinColumnSpacing="8"
+                            MinRowSpacing="8"/>
+                    </ItemsRepeater.Layout>
 
-                        <DataTemplate x:DataType="models:FeedResult">
-                            <Button
-                                VerticalAlignment="Stretch" 
-                                HorizontalAlignment="Stretch" 
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                Padding="10" Tag="{x:Bind Id}"
-                                Click="Play_Clicked">
-                                <Grid VerticalAlignment="Center" RowSpacing="6" ColumnSpacing="8">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
+                    <DataTemplate x:DataType="models:FeedResult">
+                        <Button
+                            VerticalAlignment="Stretch" 
+                            HorizontalAlignment="Stretch" 
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch"
+                            Padding="10" Tag="{x:Bind Id}"
+                            Click="Play_Clicked">
+                            <Grid VerticalAlignment="Center" RowSpacing="6" ColumnSpacing="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
 
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
 
-                                    <Grid Grid.Row="0" Grid.ColumnSpan="3">
-                                        <Viewbox Stretch="Uniform">
-                                            <Border Width="16" Height="9" />
-                                        </Viewbox>
+                                <Grid Grid.Row="0" Grid.ColumnSpan="3">
+                                    <Viewbox Stretch="Uniform">
+                                        <Border Width="16" Height="9" />
+                                    </Viewbox>
 
-                                        <Image 
-                                            Stretch="UniformToFill"
-                                            HorizontalAlignment="Stretch" 
-                                            VerticalAlignment="Stretch" 
-                                            unohelpers:ImageHelper.AsyncSource="{x:Bind ImageUrl, Mode=OneWay}"
-                                            unohelpers:ImageHelper.DecodeWidth="360" />
+                                    <Image 
+                                        Stretch="UniformToFill"
+                                        HorizontalAlignment="Stretch" 
+                                        VerticalAlignment="Stretch" 
+                                        unohelpers:ImageHelper.AsyncSource="{x:Bind ImageUrl, Mode=OneWay}"
+                                        unohelpers:ImageHelper.DecodeWidth="360" />
 
-                                        <Border 
-                                            VerticalAlignment="Bottom" 
-                                            HorizontalAlignment="Left" 
-                                            Background="Black"
-                                            Margin="5"
-                                            Padding="4,2"
-                                            CornerRadius="4">
-                                            <TextBlock Text="{x:Bind helpers:DurationHelper.FormatDuration(Duration)}" />
-                                        </Border>
-                                    </Grid>
-
-                                    <PersonPicture 
-                                        Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" 
-                                        VerticalAlignment="Top"
-                                        Width="32" Height="32"
-                                        ProfilePicture="{x:Bind AuthorImageUrl}" />
-
-                                    <StackPanel Grid.Row="1" Grid.Column="1">
-                                        <TextBlock 
-                                            Text="{x:Bind Title}"
-                                            MaxLines="2"
-                                            TextWrapping="Wrap"
-                                            TextTrimming="CharacterEllipsis"
-                                            FontSize="14" />
-
-                                        <TextBlock 
-                                            TextWrapping="Wrap"
-                                            Opacity="0.75"
-                                            FontSize="12">
-                                            <Run Text="{x:Bind Author}" />
-                                            <Run Text="•" />
-                                            <Run Text="{x:Bind Views}" />
-                                            <Run Text="•" />
-                                            <Run Text="{x:Bind PublishedTime}" />
-                                        </TextBlock>
-                                    </StackPanel>
+                                    <Border 
+                                        VerticalAlignment="Bottom" 
+                                        HorizontalAlignment="Left" 
+                                        Background="Black"
+                                        Margin="5"
+                                        Padding="4,2"
+                                        CornerRadius="4">
+                                        <TextBlock Text="{x:Bind helpers:DurationHelper.FormatDuration(Duration)}" />
+                                    </Border>
                                 </Grid>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsRepeater>
-                </Grid>
+
+                                <PersonPicture 
+                                    Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" 
+                                    VerticalAlignment="Top"
+                                    Width="32" Height="32"
+                                    ProfilePicture="{x:Bind AuthorImageUrl}" />
+
+                                <StackPanel Grid.Row="1" Grid.Column="1">
+                                    <TextBlock 
+                                        Text="{x:Bind Title}"
+                                        MaxLines="2"
+                                        TextWrapping="Wrap"
+                                        TextTrimming="CharacterEllipsis"
+                                        FontSize="14" />
+
+                                    <TextBlock 
+                                        TextWrapping="Wrap"
+                                        Opacity="0.75"
+                                        FontSize="12">
+                                        <Run Text="{x:Bind Author}" />
+                                        <Run Text="•" />
+                                        <Run Text="{x:Bind Views}" />
+                                        <Run Text="•" />
+                                        <Run Text="{x:Bind PublishedTime}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                    </DataTemplate>
+                </ItemsRepeater>
+
+                <Button Visibility="Collapsed" Grid.Row="1" Content="More" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" />
             </Grid>
         </ScrollViewer>
     </Grid>

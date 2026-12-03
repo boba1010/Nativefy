@@ -119,7 +119,7 @@
                         </ItemsRepeater.ItemTemplate>
                     </ItemsRepeater>
 
-                    <Grid RowSpacing="15" HorizontalAlignment="Stretch" Grid.Row="2">
+                    <Grid RowSpacing="15" Padding="0, 0, 0, 65" HorizontalAlignment="Stretch" Grid.Row="2">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />

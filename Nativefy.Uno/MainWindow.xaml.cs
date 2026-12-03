@@ -28,6 +28,13 @@ public sealed partial class MainWindow : Window
     private void RootFrame_Navigated(object sender, NavigationEventArgs e)
     {
         BackButton.IsEnabled = RootFrame.CanGoBack;
+
+        if (e.SourcePageType == typeof(HomePage))
+            BottomTabBar.SelectedIndex = 0;
+        else if (e.SourcePageType == typeof(HistoryPage))
+            BottomTabBar.SelectedIndex = 4;
+        else
+            BottomTabBar.SelectedIndex = -1;
     }
 
     private void Searchbox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
@@ -60,8 +67,10 @@ public sealed partial class MainWindow : Window
 
     private void ListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (e.OriginalSource is not TabItem item)
+        if (BottomTabBar.SelectedIndex < 0)
             return;
+
+        var item = (TabItem)BottomTabBar.SelectedValue;
 
         switch (item.Tag)
         {
@@ -79,9 +88,17 @@ public sealed partial class MainWindow : Window
                 break;
 
             case "Playlists":
+                //if (RootFrame.CurrentSourcePageType == typeof(PlaylistsPage))
+                //    return;
+
+                //RootFrame.Navigate(typeof(PlaylistsPage));
                 break;
 
             case "History":
+                if (RootFrame.CurrentSourcePageType == typeof(HistoryPage))
+                    return;
+
+                RootFrame.Navigate(typeof(HistoryPage));
                 break;
         }
     }

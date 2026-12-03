@@ -195,13 +195,8 @@
             Height="64" Width="64"
             Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}"/>
 
-        <Grid Grid.Row="1" Visibility="{x:Bind ViewModel.IsNotLoading, Mode=OneWay}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-
-            <ScrollViewer Grid.Row="2">
+        <ScrollViewer Grid.Row="1" Visibility="{x:Bind ViewModel.IsNotLoading, Mode=OneWay}">
+            <StackPanel Padding="0, 0, 0, 65" Grid.Row="1">
                 <ItemsRepeater
                     HorizontalAlignment="Stretch"
                     SizeChanged="MediaRepeater_SizeChanged"
@@ -218,7 +213,7 @@
                             MinRowSpacing="8"/>
                     </ItemsRepeater.Layout>
                 </ItemsRepeater>
-            </ScrollViewer>
-        </Grid>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>

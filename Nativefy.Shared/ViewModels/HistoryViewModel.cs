@@ -1,4 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Messaging;
+using Nativefy.Shared.Messages;
 using Nativefy.Shared.Models.Media;
 using Nativefy.Shared.Services.LocalMetadata;
 using System.Collections.ObjectModel;
@@ -57,6 +59,19 @@ public sealed partial class HistoryViewModel(IHistoryService history, ILikedMedi
             _history.Add(item);
             FilteredHistory.Add(item);
         }
+    }
+
+    public void Play(HistoryMediaItem media)
+    {
+        WeakReferenceMessenger.Default.Send(new PlayItemMessage(new()
+        {
+            Id = media.Id,
+            Url = media.Url,
+            Author = media.Author,
+            Duration = media.Duration,
+            ImageUrl = media.ImageUrl,
+            Title = media.Title,
+        }));
     }
 
     public void LikeMedia(string id)
