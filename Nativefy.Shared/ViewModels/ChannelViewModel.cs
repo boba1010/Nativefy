@@ -236,7 +236,7 @@ public sealed partial class ChannelViewModel(NativefyEngine nativefy, ILikedChan
 
         if (!IsChannelLiked)
         {
-            likedChannels.AddToLikes(new(Id, Title, ImageUrl, Url));
+            likedChannels.AddToLikes(new(Id, Title, ImageUrl, Url, Subscribers, Handle, Description));
             IsChannelLiked = true;
         }
     }

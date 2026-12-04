@@ -212,46 +212,49 @@
             SearchTemplate="{StaticResource SearchTemplate}" />
     </Page.Resources>
 
-    <Grid Padding="10" RowSpacing="15">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+    <ItemsRepeaterScrollHost>
+        <ScrollViewer>
+            <Grid Padding="10" RowSpacing="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Horizontal" Spacing="10">
-            <RadioButton 
-                Content="All" 
-                GroupName="Filter" 
-                Style="{StaticResource PillRadioButtonStyle}" 
-                Height="40" Tag="All"
-                IsChecked="True" 
-                Checked="OnRadioFilterButtonChecked"/>
+                <TextBlock Text="History" FontSize="30"/>
 
-            <RadioButton
-                Content="Videos" 
-                GroupName="Filter" 
-                Style="{StaticResource PillRadioButtonStyle}" 
-                Height="40" Tag="Videos"
-                Checked="OnRadioFilterButtonChecked"/>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+                    <RadioButton 
+                        Content="All" 
+                        GroupName="Filter" 
+                        Style="{StaticResource PillRadioButtonStyle}" 
+                        Height="40" Tag="All"
+                        IsChecked="True" 
+                        Checked="OnRadioFilterButtonChecked"/>
 
-            <RadioButton 
-                Height="40" Tag="Playlists"
-                Content="Playlists"
-                Style="{StaticResource PillRadioButtonStyle}" 
-                GroupName="Filter" 
-                Checked="OnRadioFilterButtonChecked"/>
+                    <RadioButton
+                        Content="Videos" 
+                        GroupName="Filter" 
+                        Style="{StaticResource PillRadioButtonStyle}" 
+                        Height="40" Tag="Videos"
+                        Checked="OnRadioFilterButtonChecked"/>
 
-            <RadioButton 
-                Height="40" Tag="Searches"
-                Content="Searches"
-                Style="{StaticResource PillRadioButtonStyle}" 
-                GroupName="Filter" 
-                Checked="OnRadioFilterButtonChecked"/>
-        </StackPanel>
+                    <RadioButton 
+                        Height="40" Tag="Playlists"
+                        Content="Playlists"
+                        Style="{StaticResource PillRadioButtonStyle}" 
+                        GroupName="Filter" 
+                        Checked="OnRadioFilterButtonChecked"/>
 
-        <ItemsRepeaterScrollHost Grid.Row="2">
-            <ScrollViewer>
-                <StackPanel Padding="0,0,0,65">
+                    <RadioButton 
+                        Height="40" Tag="Searches"
+                        Content="Searches"
+                        Style="{StaticResource PillRadioButtonStyle}" 
+                        GroupName="Filter" 
+                        Checked="OnRadioFilterButtonChecked"/>
+                </StackPanel>
+
+                <Border Grid.Row="2" Padding="0, 0, 0, 65">
                     <ItemsRepeater
                         SizeChanged="MediaRepeater_SizeChanged"
                         HorizontalAlignment="Stretch"
@@ -267,9 +270,9 @@
                                 MinColumnSpacing="8"
                                 MinRowSpacing="8"/>
                         </ItemsRepeater.Layout>
-                    </ItemsRepeater>                
-                </StackPanel>
-            </ScrollViewer>            
-        </ItemsRepeaterScrollHost>
-    </Grid>
+                    </ItemsRepeater>
+                </Border>
+            </Grid>
+        </ScrollViewer>            
+    </ItemsRepeaterScrollHost>
 </Page>

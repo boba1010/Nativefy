@@ -1,0 +1,15 @@
+﻿<Page
+    x:Class="Nativefy.Uno.Views.MediaPlayerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Nativefy.Uno.Views">
+
+    <Grid>
+        <MediaPlayerElement
+            x:Name="MediaPlayerElement"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Stretch="Uniform" 
+            PointerReleased="MediaPlayerElement_PointerReleased"/>
+    </Grid>
+</Page>

@@ -7,91 +7,101 @@
     xmlns:unohelpers="using:Nativefy.Uno.Helpers">
 
     <Grid Padding="10">
-        <ScrollView>
-            <Border Padding="0, 0, 0, 65">
-                <ItemsRepeater
-                    HorizontalAlignment="Stretch"
-                    ItemsSource="{x:Bind ViewModel.Playlists, Mode=OneWay}"
-                    SizeChanged="ItemsRepeater_SizeChanged">
+        <ItemsRepeaterScrollHost>
+            <ScrollViewer>
+                <Grid RowSpacing="15" Padding="0, 0, 0, 65">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-                    <ItemsRepeater.Layout>
-                        <UniformGridLayout
-                            x:Name="MediaLayout"
-                            Orientation="Horizontal"
-                            ItemsStretch="Fill"
-                            MinItemWidth="360"
-                            MinItemHeight="300"
-                            MinColumnSpacing="5"
-                            MinRowSpacing="5"/>
-                    </ItemsRepeater.Layout>
-                    <ItemsRepeater.ItemTemplate>
-                        <DataTemplate x:DataType="models:Playlist">
-                            <Button Padding="10" Click="Playlist_Clicked" Tag="{x:Bind}">
-                                <Grid RowSpacing="10" ColumnSpacing="5">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
+                    <TextBlock Text="Playlists" FontSize="30"/>
 
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                    <ItemsRepeater
+                        Grid.Row="1"
+                        HorizontalAlignment="Stretch"
+                        ItemsSource="{x:Bind ViewModel.Playlists, Mode=OneWay}"
+                        SizeChanged="ItemsRepeater_SizeChanged">
 
-                                    <Grid Grid.ColumnSpan="3">
-                                        <Viewbox Stretch="Uniform">
-                                            <Border Width="16" Height="9" />
-                                        </Viewbox>
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout
+                                x:Name="MediaLayout"
+                                Orientation="Horizontal"
+                                ItemsStretch="Fill"
+                                MinItemWidth="360"
+                                MinItemHeight="300"
+                                MinColumnSpacing="5"
+                                MinRowSpacing="5"/>
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="models:Playlist">
+                                <Button Padding="10" Click="Playlist_Clicked" Tag="{x:Bind}">
+                                    <Grid RowSpacing="10" ColumnSpacing="5">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
 
-                                        <Image 
-                                            Stretch="UniformToFill"
-                                            HorizontalAlignment="Center" 
-                                            VerticalAlignment="Center" 
-                                            unohelpers:ImageHelper.AsyncSource="{x:Bind ImageUrl, Mode=OneWay}"
-                                            unohelpers:ImageHelper.DecodeWidth="320" />
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
 
-                                        <Border 
-                                            VerticalAlignment="Bottom" 
-                                            HorizontalAlignment="Left" 
-                                            Background="Black"
-                                            Margin="5"
-                                            Padding="2, 0" CornerRadius="4">
-                                            <FontIcon Glyph="&#xE768;" FontSize="12"/>
-                                        </Border>
+                                        <Grid Grid.ColumnSpan="3">
+                                            <Viewbox Stretch="Uniform">
+                                                <Border Width="16" Height="9" />
+                                            </Viewbox>
+
+                                            <Image 
+                                                Stretch="UniformToFill"
+                                                HorizontalAlignment="Center" 
+                                                VerticalAlignment="Center" 
+                                                unohelpers:ImageHelper.AsyncSource="{x:Bind ImageUrl, Mode=OneWay}"
+                                                unohelpers:ImageHelper.DecodeWidth="320" />
+
+                                            <Border 
+                                                VerticalAlignment="Bottom" 
+                                                HorizontalAlignment="Left" 
+                                                Background="Black"
+                                                Margin="5"
+                                                Padding="2, 0" CornerRadius="4">
+                                                <FontIcon Glyph="&#xE768;" FontSize="12"/>
+                                            </Border>
+                                        </Grid>
+
+                                        <StackPanel Grid.Column="1" Grid.Row="1" Spacing="2">
+                                            <TextBlock 
+                                                Text="{x:Bind Title}" 
+                                                TextWrapping="Wrap"
+                                                FontSize="14" />
+
+                                            <TextBlock TextWrapping="Wrap" Text="{x:Bind Author}" FontSize="12"/>
+                                        </StackPanel>
+
+                                        <Button
+                                            Background="#01000000"
+                                            BorderThickness="0"
+                                            Grid.Column="2" Grid.Row="1"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center">
+                                            <SymbolIcon Symbol="More" />
+
+                                            <Button.Flyout>
+                                                <MenuFlyout>
+                                                    <MenuFlyoutItem Tag="{x:Bind Id}" Click="Delete_Click" Text="Delete" />
+                                                    <MenuFlyoutItem Tag="{x:Bind Id}" Click="Rename_Click" Text="Rename" />
+                                                </MenuFlyout>
+                                            </Button.Flyout>
+                                        </Button>
                                     </Grid>
-
-                                    <StackPanel Grid.Column="1" Grid.Row="1" Spacing="2">
-                                        <TextBlock 
-                                            Text="{x:Bind Title}" 
-                                            TextWrapping="Wrap"
-                                            FontSize="14" />
-
-                                        <TextBlock TextWrapping="Wrap" Text="{x:Bind Author}" FontSize="12"/>
-                                    </StackPanel>
-
-                                    <Button
-                                        Background="#01000000"
-                                        BorderThickness="0"
-                                        Grid.Column="2" Grid.Row="1"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center">
-                                        <SymbolIcon Symbol="More" />
-
-                                        <Button.Flyout>
-                                            <MenuFlyout>
-                                                <MenuFlyoutItem Tag="{x:Bind Id}" Click="Delete_Click" Text="Delete" />
-                                                <MenuFlyoutItem Tag="{x:Bind Id}" Click="Rename_Click" Text="Rename" />
-                                            </MenuFlyout>
-                                        </Button.Flyout>
-                                    </Button>
-                                </Grid>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsRepeater.ItemTemplate>
-                </ItemsRepeater>
-            </Border>
-        </ScrollView>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </Grid>                
+            </ScrollViewer>
+        </ItemsRepeaterScrollHost>
 
         <Button
             Click="Add_Click"

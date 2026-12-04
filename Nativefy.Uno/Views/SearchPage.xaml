@@ -142,7 +142,7 @@
             <Button
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Left"
-                MinHeight="190" Padding="10"
+                Padding="10"
                 Click="Result_ItemInvoked"
                 Tag="{x:Bind}">
                 <Grid HorizontalAlignment="Left" RowSpacing="10" ColumnSpacing="5">
