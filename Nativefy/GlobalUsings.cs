@@ -21,3 +21,4 @@ global using Nativefy.ViewModels;
 global using Nativefy.Shared.Models;
 global using Nativefy.Shared.Models.Media;
 global using Nativefy.Models;
+global using Nativefy.Shared.Messages;

@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.Messaging;
 using FluentIcons.Common;
-using Nativefy.Messages;
 using Nativefy.ViewModels.Shell;
 using Nativefy.Views;
 

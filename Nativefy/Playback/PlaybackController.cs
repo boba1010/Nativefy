@@ -1,6 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Controls;
-using Nativefy.Services.Playback;
 using Nativefy.Shared.Models.Media;
 using System.Diagnostics;
 using System.Threading.Tasks;

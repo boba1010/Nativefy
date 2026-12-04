@@ -1,5 +1,4 @@
 ﻿using Nativefy.Controls;
-using Nativefy.Shared.Models.Media;
 
 namespace Nativefy.Playback;
 

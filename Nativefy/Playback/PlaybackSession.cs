@@ -1,5 +1,4 @@
-﻿using Nativefy.Shared.Models.Media;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using Windows.Media.Playback;
 
 namespace Nativefy.Playback;

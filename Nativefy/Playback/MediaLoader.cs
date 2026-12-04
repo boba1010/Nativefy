@@ -1,23 +1,30 @@
-﻿using Nativefy.Shared.Models.Media;
-using Nativefy.Shared.Services.Playback;
+﻿using Nativefy.Shared.Services.Playback;
 using System.Threading;
 using System.Threading.Tasks;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
 
-namespace Nativefy.Services.Playback;
+namespace Nativefy.Playback;
 
 public enum MediaReportStage
 {
     Loading,
+
     Downloading,
+    
     DownloadProgress,
+    
     Downloaded,
+    
     Loaded,
+    
     Opening,
+    
     Opened,
+    
     Failed,
+    
     Cancelled
 }
 
