@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="TubeSharp" Version="26.12.10-ea" />
+    <PackageReference Include="TubeSharp" Version="26.12.12-ea" />
   </ItemGroup>
 
 </Project>
