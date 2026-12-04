@@ -8,9 +8,9 @@ public sealed record class FeedResult(
     string Author, string AuthorImageUrl, 
     string ImageUrl, string Url, 
     TimeSpan Duration, string Views, 
-    string PublishedTime)
+    string UploadDate)
 {
-    public string FormatedDetails => $"{Author} • {Views} • {PublishedTime}";
+    public string FormatedDetails => $"{Author} • {Views} • {UploadDate}";
 }
 
 public sealed class FeedEngine(SearchEngine searchEngine)

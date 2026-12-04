@@ -1,5 +1,3 @@
-using Nativefy.Shared.Models.Media;
-
 namespace Nativefy.Controls;
 
 public sealed partial class NewPlaylistDialog : ContentDialog

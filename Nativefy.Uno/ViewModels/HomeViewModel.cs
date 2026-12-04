@@ -1,14 +1,14 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.Messaging;
-using Nativefy.Engine;
 using Nativefy.Shared.Messages;
+using Nativefy.Shared.Models.Media;
 using Nativefy.Shared.Services.Feed;
 
 namespace Nativefy.Uno.ViewModels;
 
 public sealed partial class HomeViewModel(IFeedService feedService) : BaseViewModel
 {
-    public ObservableCollection<FeedResult> Feed { get; } = [];
+    public ObservableCollection<MediaItem> Feed { get; } = [];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsFeedNotEmpty))]
@@ -32,7 +32,7 @@ public sealed partial class HomeViewModel(IFeedService feedService) : BaseViewMo
             }
 
             foreach (var feedResult in feed)
-                Feed.Add(feedResult);
+                Feed.Add(new(feedResult));
         }
         finally
         {
@@ -40,20 +40,8 @@ public sealed partial class HomeViewModel(IFeedService feedService) : BaseViewMo
         }
     }
 
-    [RelayCommand]
-    public void Play(string id)
+    public void Play(MediaItem media)
     {
-        var selectedItem = Feed.FirstOrDefault(f => f.Id == id) ?? throw new InvalidDataException();
-
-        WeakReferenceMessenger.Default.Send(new PlayItemMessage(new()
-        {
-            Id = id,
-            Author = selectedItem.Author,
-            ImageUrl = selectedItem.ImageUrl,
-            Title = selectedItem.Title,
-            Url = selectedItem.Url,
-            Duration = selectedItem.Duration,
-            AddedDate = DateTime.Now,
-        }));
+        WeakReferenceMessenger.Default.Send(new PlayItemMessage(media));
     }
 }

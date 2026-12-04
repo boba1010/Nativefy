@@ -3,8 +3,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Nativefy.Controls;
-using Nativefy.Messages;
-using Nativefy.Shared.Models.Media;
+using Nativefy.Shared.Messages;
 using Nativefy.Views;
 using System.Threading.Tasks;
 
@@ -54,10 +53,6 @@ public sealed partial class MainWindow : Window
         var dialog = new NewPlaylistDialog
         {
             XamlRoot = Content.XamlRoot,
-            Title = "Create a new playlist",
-            PrimaryButtonText = "Create",
-            CloseButtonText = "Cancel",
-            DefaultButton = ContentDialogButton.Primary
         };
 
         var result = await dialog.ShowAsync();
@@ -141,7 +136,7 @@ public sealed partial class MainWindow : Window
             Text = playlistTitle
         };
 
-        var deleteDialog = new ContentDialog
+        var renameDialog = new ContentDialog
         {
             XamlRoot = Root.XamlRoot,
             Title = "Rename playlist",
@@ -150,7 +145,7 @@ public sealed partial class MainWindow : Window
             SecondaryButtonText = "Cancel"
         };
 
-        var result = await deleteDialog.ShowAsync();
+        var result = await renameDialog.ShowAsync();
         if (result is ContentDialogResult.Secondary)
             return;
 

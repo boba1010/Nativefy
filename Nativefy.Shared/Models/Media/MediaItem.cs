@@ -1,4 +1,5 @@
-﻿using Nativefy.Engine.Playable;
+﻿using Nativefy.Engine;
+using Nativefy.Engine.Playable;
 
 namespace Nativefy.Shared.Models.Media;
 
@@ -26,6 +27,32 @@ public sealed class MediaItem
 
     public MediaItem()
     {
+    }
+
+    public MediaItem(HistoryMediaItem item)
+    {
+        Id = item.Id;
+        Url = item.Url;
+        ImageUrl = item.ImageUrl ?? "ms-appx:///image.png";
+        Title = item.Title;
+        Author = item.Author;
+        Duration = item.Duration;
+        Views = item.Views;
+        UploadDate = item.UploadDate;
+        AuthorImageUrl = item.AuthorImageUrl;
+    }
+
+    public MediaItem(FeedResult feed)
+    {
+        Id = feed.Id;
+        Url = feed.Url;
+        ImageUrl = feed.ImageUrl ?? "ms-appx:///image.png";
+        Title = feed.Title;
+        Author = feed.Author;
+        Duration = feed.Duration;
+        Views = feed.Views;
+        UploadDate = feed.UploadDate;
+        AuthorImageUrl = feed.AuthorImageUrl;
     }
 
     public MediaItem(PlayableVideo video)

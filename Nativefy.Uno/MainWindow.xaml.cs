@@ -3,18 +3,9 @@ using Nativefy.Shared.Messages;
 
 namespace Nativefy.Uno;
 
-public sealed record class TabItem(string Tag, string Glyph);
-
 public sealed partial class MainWindow : Window
 {
-    public List<TabItem> TabItems { get; } =
-    [
-        new("Home", "\uE80F"),          // Home
-        new("LikedMedia", "\uEB51"),    // Heart (Like)
-        new("LikedChannels", "\uE728"), // FavoriteList (Star + List)
-        new("Playlists", "\uE8FD"),     // BulletedList (or "\uE90B" for Music/Media List)
-        new("History", "\uE81C")        // History (Clock with back arrow)
-    ];
+    private bool _isSyncingNav;
 
     public MainWindow()
     {
@@ -29,12 +20,36 @@ public sealed partial class MainWindow : Window
     {
         BackButton.IsEnabled = RootFrame.CanGoBack;
 
-        if (e.SourcePageType == typeof(HomePage))
-            BottomTabBar.SelectedIndex = 0;
-        else if (e.SourcePageType == typeof(HistoryPage))
-            BottomTabBar.SelectedIndex = 4;
-        else
-            BottomTabBar.SelectedIndex = -1;
+        RadioButton? target = e.SourcePageType switch
+        {
+            var t when t == typeof(HomePage) => HomeNav,
+            var t when t == typeof(LikedMediaPage) => LikedMediaNav,
+            var t when t == typeof(LikedChannelsPage) => LikedChannelsNav,
+            var t when t == typeof(PlaylistsPage) => PlaylistsNav,
+            var t when t == typeof(HistoryPage) => HistoryNav,
+            _ => null // Sub-pages like VideoPlayerPage or ChannelPage uncheck all tabs
+        };
+
+        _isSyncingNav = true;
+        try
+        {
+            if (target is not null)
+            {
+                target.IsChecked = true;
+            }
+            else
+            {
+                HomeNav.IsChecked = false;
+                LikedMediaNav.IsChecked = false;
+                LikedChannelsNav.IsChecked = false;
+                PlaylistsNav.IsChecked = false;
+                HistoryNav.IsChecked = false;
+            }
+        }
+        finally
+        {
+            _isSyncingNav = false;
+        }
     }
 
     private void Searchbox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
@@ -65,41 +80,22 @@ public sealed partial class MainWindow : Window
             RootFrame.GoBack();
     }
 
-    private void ListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void BottomNav_Checked(object sender, RoutedEventArgs e)
     {
-        if (BottomTabBar.SelectedIndex < 0)
+        if (_isSyncingNav || RootFrame is null || sender is not RadioButton { Tag: string tag })
             return;
 
-        var item = (TabItem)BottomTabBar.SelectedValue;
-
-        switch (item.Tag)
+        Type? targetPage = tag switch
         {
-            case "Home":
-                if (RootFrame.CurrentSourcePageType == typeof(HomePage))
-                    return;
+            "Home" => typeof(HomePage),
+            "LikedMedia" => typeof(LikedMediaPage),
+            "LikedChannels" => typeof(LikedChannelsPage),
+            "Playlists" => typeof(PlaylistsPage),
+            "History" => typeof(HistoryPage),
+            _ => null
+        };
 
-                RootFrame.Navigate(typeof(HomePage));
-                break;
-
-            case "LikedMedia":
-                break;
-
-            case "LikedChannels":
-                break;
-
-            case "Playlists":
-                //if (RootFrame.CurrentSourcePageType == typeof(PlaylistsPage))
-                //    return;
-
-                //RootFrame.Navigate(typeof(PlaylistsPage));
-                break;
-
-            case "History":
-                if (RootFrame.CurrentSourcePageType == typeof(HistoryPage))
-                    return;
-
-                RootFrame.Navigate(typeof(HistoryPage));
-                break;
-        }
+        if (targetPage is not null && RootFrame.CurrentSourcePageType != targetPage)
+            RootFrame.Navigate(targetPage);
     }
 }

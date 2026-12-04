@@ -26,6 +26,7 @@ public partial class App : Application
         services.AddNativefyServices();
         services.AddNativefyViewModels();
         services.AddTransient<HomeViewModel>();
+        services.AddTransient<PlaylistsViewModel>();
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)

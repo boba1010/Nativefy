@@ -50,6 +50,23 @@ internal sealed class PlaylistsService : IPlaylistsService
         return playlists;
     }
 
+    public List<LocalPlaylist> GetPlaylistsMetadata()
+    {
+        var metadata = NativefyDatabaseProvider.Playlists.Select(p => new LocalPlaylist()
+        {
+            Id = p.Id,
+            Author = p.Author,
+            CreatedAt = p.CreatedAt,
+            ImageUrl = p.ImageUrl,
+            Items = [],
+            Title = p.Title,
+            UpdatedAt = p.UpdatedAt,
+            Url = p.Url,
+        }).ToList();
+
+        return metadata;
+    }
+
     public void UpdatePlaylist(LocalPlaylist playlist)
     {
         if (string.IsNullOrEmpty(playlist.Title))
