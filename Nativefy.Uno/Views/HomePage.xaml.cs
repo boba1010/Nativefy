@@ -11,11 +11,26 @@ public sealed partial class HomePage : Page
         ViewModel = App.Services.GetRequiredService<HomeViewModel>();
     }
 
-    protected override void OnNavigatedTo(NavigationEventArgs e)
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
 
-        _ = ViewModel.LoadHomeFeedAsync();
+        try
+        {
+            await ViewModel.LoadHomeFeedAsync();
+        }
+        catch (Exception ex)
+        {
+            var dialog = new ContentDialog()
+            {
+                XamlRoot = XamlRoot,
+                Title = "Error",
+                Content = ex,
+                CloseButtonText = "OK"
+            };
+
+            await dialog.ShowAsync();
+        }
     }
 
     private void VideosView_PlayClicked(Shared.Models.Media.MediaItem media)

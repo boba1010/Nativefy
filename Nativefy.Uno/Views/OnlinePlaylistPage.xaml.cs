@@ -13,12 +13,27 @@ public sealed partial class OnlinePlaylistPage : Page
         ViewModel = App.Services.GetRequiredService<OnlinePlaylistViewModel>();
     }
 
-    protected override void OnNavigatedTo(NavigationEventArgs e)
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        
+        try
+        {
+            if (e.Parameter is string id)
+                await ViewModel.LoadPlaylistAsync(id);
+        }
+        catch (Exception ex)
+        {
+            var dialog = new ContentDialog()
+            {
+                XamlRoot = XamlRoot,
+                Title = "Error",
+                Content = ex,
+                CloseButtonText = "OK"
+            };
 
-        if (e.Parameter is string id)
-            _ = ViewModel.LoadPlaylistAsync(id);
+            await dialog.ShowAsync();
+        }
     }
 
     private void SharePlaylist_Click(object sender, RoutedEventArgs e)

@@ -1,6 +1,4 @@
-﻿using Nativefy.Shared.Models.Media;
-
-namespace Nativefy.Playback;
+﻿namespace Nativefy.Playback;
 
 public sealed class PlaybackContext
 {

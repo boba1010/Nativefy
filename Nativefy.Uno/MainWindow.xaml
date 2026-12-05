@@ -3,7 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Nativefy.Uno"
-    xmlns:utu="using:Uno.Toolkit.UI">
+    xmlns:controls="using:Nativefy.Uno.Views.Controls">
 
     <Grid RowDefinitions="30,Auto,*,Auto" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
@@ -121,7 +121,7 @@
                     Style="{StaticResource BottomNavRadioButtonStyle}">
                     <SymbolIcon Symbol="List" />
                 </RadioButton>
-                
+
                 <RadioButton
                     x:Name="HistoryNav"
                     Grid.Column="4"
@@ -131,8 +131,9 @@
                     Style="{StaticResource BottomNavRadioButtonStyle}">
                     <SymbolIcon Symbol="Clock" />
                 </RadioButton>
-
             </Grid>
         </Border>
+
+        <controls:PlayerBarView Grid.RowSpan="3" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
     </Grid>
 </Window>

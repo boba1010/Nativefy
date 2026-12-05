@@ -20,12 +20,27 @@ public sealed partial class SearchPage : Page
         });
     }
 
-    protected override void OnNavigatedTo(NavigationEventArgs e)
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
 
-        if (e.Parameter is string searchQuery)
-            _ = ViewModel.ExecuteSearchAsync(searchQuery);
+        try
+        {
+            if (e.Parameter is string searchQuery)
+                await ViewModel.ExecuteSearchAsync(searchQuery);
+        }
+        catch (Exception ex)
+        {
+            var dialog = new ContentDialog()
+            {
+                XamlRoot = XamlRoot,
+                Title = "Error",
+                Content = ex,
+                CloseButtonText = "OK"
+            };
+
+            await dialog.ShowAsync();
+        }
     }
 
     private void MediaRepeater_SizeChanged(object sender, SizeChangedEventArgs e)

@@ -13,12 +13,27 @@ public sealed partial class ChannelPage : Page
         ViewModel = App.Services.GetRequiredService<ChannelViewModel>();
     }
 
-    protected override void OnNavigatedTo(NavigationEventArgs e)
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
 
-        if (e.Parameter is string id)
-            _ = ViewModel.LoadChannelAsync(id);
+        try
+        {
+            if (e.Parameter is string id)
+                await ViewModel.LoadChannelAsync(id);
+        }
+        catch (Exception ex)
+        {
+            var dialog = new ContentDialog()
+            {
+                XamlRoot = XamlRoot,
+                Title = "Error",
+                Content = ex,
+                CloseButtonText = "OK"
+            };
+
+            await dialog.ShowAsync();
+        }
     }
 
     private void Play_Clicked(string id)

@@ -1,6 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Controls;
-using Nativefy.Shared.Models.Media;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Windows.Media.Playback;
@@ -55,6 +54,8 @@ public sealed partial class PlaybackController : IDisposable
         Session.PositionChanged += OnPositionChanged;
         Session.DurationChanged += OnDurationChanged;
         Session.SeekCompleted += OnSeekCompleted;
+
+        Session.Volume = 1;
     }
 
     private void OnCurrentItemChanged(MediaItem? item)
@@ -317,11 +318,6 @@ public sealed partial class PlaybackController : IDisposable
             return;
 
         await SelectPlaylistItemAsync(previousIndex);
-    }
-
-    public void SetVolume(double volume)
-    {
-        Session.Volume = volume / 100.0;
     }
 
     public void Dispose()

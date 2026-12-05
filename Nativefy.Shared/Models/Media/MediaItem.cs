@@ -5,6 +5,13 @@ namespace Nativefy.Shared.Models.Media;
 
 public sealed class MediaItem
 {
+#if WINDOWS || __UNO__
+    private const string FallbackImage = "ms-appx:///image.png";
+#else
+    private const string FallbackImage = "image.png";
+#endif
+
+
     public string Id { get; set; } = null!;
 
     public string Url { get; set; } = null!;
@@ -33,7 +40,7 @@ public sealed class MediaItem
     {
         Id = item.Id;
         Url = item.Url;
-        ImageUrl = item.ImageUrl ?? "ms-appx:///image.png";
+        ImageUrl = item.ImageUrl ?? FallbackImage;
         Title = item.Title;
         Author = item.Author;
         Duration = item.Duration;
@@ -46,7 +53,7 @@ public sealed class MediaItem
     {
         Id = feed.Id;
         Url = feed.Url;
-        ImageUrl = feed.ImageUrl ?? "ms-appx:///image.png";
+        ImageUrl = feed.ImageUrl ?? FallbackImage;
         Title = feed.Title;
         Author = feed.Author;
         Duration = feed.Duration;
@@ -59,7 +66,7 @@ public sealed class MediaItem
     {
         Id = video.Id;
         Url = video.Url;
-        ImageUrl = video.ImageUrl ?? "ms-appx:///image.png";
+        ImageUrl = video.ImageUrl ?? FallbackImage;
         Title = video.Title;
         Author = video.Author;
         Duration = video.Duration;

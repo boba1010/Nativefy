@@ -6,7 +6,7 @@ namespace Nativefy.Uno;
 public sealed partial class MainWindow : Window
 {
     private bool _isSyncingNav;
-
+    
     public MainWindow()
     {
         InitializeComponent();

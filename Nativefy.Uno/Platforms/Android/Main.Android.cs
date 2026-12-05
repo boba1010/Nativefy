@@ -15,7 +15,8 @@ namespace Nativefy.Uno.Droid;
 
 [global::Android.App.ApplicationAttribute(
     Label = "@string/ApplicationName",
-    Icon = "@mipmap/icon",
+    Icon = "@mipmap/nativefy",
+    RoundIcon = "@mipmap/nativefy",
     LargeHeap = true,
     HardwareAccelerated = true,
     Theme = "@style/Theme.App.Starting"
