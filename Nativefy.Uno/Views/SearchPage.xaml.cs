@@ -35,7 +35,15 @@ public sealed partial class SearchPage : Page
             {
                 XamlRoot = XamlRoot,
                 Title = "Error",
-                Content = ex,
+                Content = new ScrollViewer
+                {
+                    Content = new TextBlock
+                    {
+                        Text = ex.ToString(),
+                        TextWrapping = TextWrapping.Wrap,
+                        IsTextSelectionEnabled = true
+                    }
+                },
                 CloseButtonText = "OK"
             };
 
