@@ -135,6 +135,8 @@ public sealed partial class OnlinePlaylistViewModel(NativefyEngine nativefy, IPl
             Items = [.. Items],
             ImageUrl = ImageUrl,
             Title = Title,
+            Author = Author,
+            Url = Url,
         }));
     }
 

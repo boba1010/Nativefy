@@ -13,7 +13,7 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <ScrollViewer Padding="10   " Grid.Column="1">
+        <ScrollViewer Padding="10" Grid.Column="1">
             <ItemsRepeater ItemsSource="{x:Bind ViewModel.Items, Mode=OneWay}">
                 <ItemsRepeater.Layout>
                     <StackLayout Spacing="5"/>
@@ -103,9 +103,7 @@
                     CornerRadius="12" 
                     Background="{ThemeResource CardBackgroundFillColorDefault}"
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Top">
-                    <Image Source="{x:Bind ViewModel.Playlist.ImageUrl}" Stretch="UniformToFill" />
-                </Border>
+                    VerticalAlignment="Top"/>
 
                 <StackPanel Grid.Row="1" Spacing="10">
                     <TextBlock Text="Liked Media" FontSize="32"/>

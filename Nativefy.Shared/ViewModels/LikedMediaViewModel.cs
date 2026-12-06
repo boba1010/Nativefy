@@ -73,7 +73,7 @@ public sealed partial class LikedMediaViewModel(ILikedMediaService likedMedia) :
             Items = Playlist.Items,
             Title = Playlist.Title,
             UpdatedAt = Playlist.UpdatedAt,
-            Url = Playlist.Url
+            Url = Playlist.Url,
         }));
     }
 }

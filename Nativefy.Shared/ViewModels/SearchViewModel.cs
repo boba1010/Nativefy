@@ -78,6 +78,9 @@ public sealed partial class SearchViewModel(
                 Duration = video.Duration,
                 ImageUrl = video.ImageUrl,
                 Title = video.Title,
+                AuthorImageUrl = video.AuthorImageUrl,
+                UploadDate = video.PublishedTime,
+                Views = video.Views,
             });
         }
     }
