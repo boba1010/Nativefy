@@ -24,10 +24,10 @@
         Grid.Row="1"
         VerticalAlignment="Bottom"
         HorizontalAlignment="Stretch"
+        BorderBrush="#14FFFFFF"
+        Background="{ThemeResource LayerFillColorDefaultBrush}"
+        BorderThickness="0,1,0,0"
         ColumnSpacing="20">
-        <Grid.Background>
-            <brushes:BlurredImageBrush ImageUrl="{x:Bind ViewModel.ImageUrl, Mode=OneWay}" BlurAmount="25"/>
-        </Grid.Background>
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
