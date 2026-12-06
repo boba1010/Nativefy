@@ -45,7 +45,7 @@ public sealed partial class HistoryPage : Page
             source = VisualTreeHelper.GetParent(source);
         }
 
-        var tag = (sender as ItemContainer)?.Tag;
+        var tag = (sender as Button)?.Tag;
 
         if (tag is HistoryItem historyItem)
         {

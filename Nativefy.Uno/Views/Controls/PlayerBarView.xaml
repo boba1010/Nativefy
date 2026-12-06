@@ -3,8 +3,35 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Nativefy.Uno.Views.Controls"
+    xmlns:converters="using:Nativefy.Uno.Convertors"
+    xmlns:sys="using:System"
     SizeChanged="RootContainer_SizeChanged"
     Visibility="Collapsed">
+
+    <UserControl.Resources>
+        <converters:DownloadStatusToVisiblityConvertor x:Name="DownloadStatusToVisiblityConvertor"/>
+        <converters:InverseDownloadStatusToVisiblityConvertor x:Name="InverseDownloadStatusToVisiblityConvertor"/>
+        <converters:DownloadStatusToBrushConvertor x:Name="DownloadStatusToBrushConvertor"/>
+        
+        <Style x:Key="PlainIconButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter
+                            Background="Transparent"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
 
     <Border
         x:Name="MiniPlayerBox"
@@ -37,40 +64,74 @@
 
             <Grid Padding="10" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                 <Button
-                    Background="#01000000"
+                    Style="{StaticResource PlainIconButton}"
                     BorderThickness="0"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top"
-                    ManipulationMode="System"
                     Click="Close_Click">
                     <SymbolIcon Symbol="Cancel"/>
                 </Button>
 
                 <Button
-                    Background="#01000000"
+                    Style="{StaticResource PlainIconButton}"
                     BorderThickness="0"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
-                    ManipulationMode="System">
-                    <SymbolIcon Symbol="Next" />
+                    IsEnabled="{x:Bind ViewModel.IsForwardEnabled, Mode=OneWay}">
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE893;" />
                 </Button>
             
                 <Button
-                    Background="#01000000"
+                    Style="{StaticResource PlainIconButton}"
                     BorderThickness="0"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Bottom"
-                    ManipulationMode="System">
-                    <SymbolIcon Symbol="Play" />
+                    Visibility="{x:Bind ViewModel.DownloadStatus, Mode=OneWay, Converter={StaticResource InverseDownloadStatusToVisiblityConvertor}}"
+                    Command="{x:Bind ViewModel.TogglePlayCommand}">
+                    <FontIcon Glyph="{x:Bind ViewModel.PlayPauseGlyph, Mode=OneWay}"/>
                 </Button>
-            
+
                 <Button
-                    Background="#01000000"
+                    Width="48"
+                    Height="48"
+                    Padding="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Style="{StaticResource PlainIconButton}"
+                    BorderThickness="0"
+                    CornerRadius="24"
+                    Visibility="{x:Bind ViewModel.DownloadStatus, Mode=OneWay, Converter={StaticResource DownloadStatusToVisiblityConvertor}}">
+                    <Button.Flyout>
+                        <Flyout Placement="Top">
+                            <StackPanel Spacing="8" Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Text="{x:Bind sys:String.Format('{0:0}%', ViewModel.DownloadProgress), Mode=OneWay}"/>
+                                <Button
+                                    Content="Cancel"
+                                    Command="{x:Bind ViewModel.CancelDownloadCommand}"/>
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+
+                    <ProgressRing
+                        x:Name="DownloadProgressRing"
+                        Width="32"
+                        Height="32"
+                        IsHitTestVisible="False"
+                        Background="Gray"
+                        Foreground="{x:Bind ViewModel.DownloadStatus, Mode=OneWay, Converter={StaticResource DownloadStatusToBrushConvertor}}"
+                        IsIndeterminate="False"
+                        Value="{x:Bind ViewModel.DownloadProgress, Mode=OneWay}"/>
+                </Button>
+                
+                <Button
+                    Style="{StaticResource PlainIconButton}"
                     BorderThickness="0"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Bottom"
-                    ManipulationMode="System">
-                    <SymbolIcon Symbol="Previous" />
+                    IsEnabled="{x:Bind ViewModel.IsBackwardEnabled, Mode=OneWay}">
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE892;" />
                 </Button>                
             </Grid>
         </Grid>

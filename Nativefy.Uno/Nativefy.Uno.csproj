@@ -27,6 +27,7 @@
             Configuration;
             ThemeService;
             Skia;
+            MediaPlayerElement;
         </UnoFeatures>
     </PropertyGroup>
 

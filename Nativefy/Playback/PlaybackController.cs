@@ -320,6 +320,8 @@ public sealed partial class PlaybackController : IDisposable
         await SelectPlaylistItemAsync(previousIndex);
     }
 
+    public void SetVolume(double volume) => Session.Volume = volume / 100.0D;
+
     public void Dispose()
     {
         Session.CurrentItemChanged -= OnCurrentItemChanged;

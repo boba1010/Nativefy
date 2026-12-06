@@ -119,7 +119,7 @@
                 Foreground="{x:Bind ViewModel.DownloadStatus, Mode=OneWay, Converter={StaticResource DownloadStatusToBrushConvertor}}"
                 IsIndeterminate="False"
                 Value="{x:Bind ViewModel.DownloadProgress, Mode=OneWay}"
-                PointerEntered="ProgressRing_PointerEntered"/>
+                PointerEntered="ProgressRing_PointerEntered" />
 
             <Button 
                 Padding="5"
@@ -205,7 +205,7 @@
                 Grid.Column="1"
                 Minimum="0" 
                 Maximum="100" 
-                Value="50"
+                Value="100"
                 Width="100"
                 HorizontalAlignment="Stretch"
                 ValueChanged="Volume_ValueChanged"/>

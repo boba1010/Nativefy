@@ -1,4 +1,6 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Xaml.Input;
+using Nativefy.Shared.Messages;
 
 namespace Nativefy.Uno.Views.Controls;
 
@@ -9,9 +11,17 @@ public sealed partial class PlayerBarView : UserControl
     private double _normX = 1.0; // 1.0 = right edge, 0.0 = left edge
     private double _normY = 1.0; // 1.0 = bottom edge, 0.0 = top edge
 
+    public PlayerBarViewModel ViewModel { get; }
+
     public PlayerBarView()
     {
         InitializeComponent();
+
+        ViewModel = App.Services.GetRequiredService<PlayerBarViewModel>();
+
+        WeakReferenceMessenger.Default.Register<PlayerBarVisiblityChangedMessage>(this, (_, m) => Show());
+
+        MediaPlayerElement.SetMediaPlayer(ViewModel.PlaybackController.Session.Player);
     }
 
     private void RootContainer_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -73,6 +83,7 @@ public sealed partial class PlayerBarView : UserControl
     {
         _ignoreNextTap = true;
         Visibility = Visibility.Collapsed;
+        ViewModel.PlaybackController.Pause();
     }
 
     public void Show()

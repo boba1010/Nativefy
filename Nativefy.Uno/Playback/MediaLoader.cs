@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Nativefy.Shared.Models.Media;
 using Nativefy.Shared.Services.Playback;
 using Windows.Media.Core;
@@ -46,7 +47,8 @@ public sealed class MediaLoader(IStreamingBackend streaming)
 
         string url = await streaming.CreateSourceAsync(item, resolution, progress, cancellationToken);
 
-        var source = MediaSource.CreateFromUri(new(url));
+        var uri = new Uri(url);
+        var source = MediaSource.CreateFromUri(uri);
 
         cancellationToken.ThrowIfCancellationRequested();
 

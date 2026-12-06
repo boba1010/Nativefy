@@ -1,5 +1,6 @@
 using Nativefy.Engine.DI;
 using Nativefy.Shared.DI;
+using Nativefy.Uno.Playback;
 
 namespace Nativefy.Uno;
 
@@ -27,6 +28,10 @@ public partial class App : Application
         services.AddNativefyViewModels();
         services.AddTransient<HomeViewModel>();
         services.AddTransient<PlaylistsViewModel>();
+        services.AddTransient<PlayerBarViewModel>();
+        services.AddTransient<PlaybackController>();
+        services.AddTransient<PlaybackMediaController>();
+        services.AddTransient<MediaLoader>();
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)

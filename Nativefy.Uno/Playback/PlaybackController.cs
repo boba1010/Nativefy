@@ -274,7 +274,7 @@ public sealed partial class PlaybackController : IDisposable
 
     public void Pause() => Session.Pause();
 
-    public void TogglePlayPause()
+    public void TogglePlay()
     {
         if (Context.IsPlaying)
             Pause();
