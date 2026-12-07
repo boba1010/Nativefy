@@ -9,13 +9,6 @@
     xmlns:selectors="using:Nativefy.Uno.Templates">
 
     <Page.Resources>
-        <Style x:Key="ItemStyle" TargetType="Grid">
-            <Setter Property="CornerRadius" Value="5" />
-            <Setter Property="ColumnSpacing" Value="8" />
-            <Setter Property="Height" Value="80" />
-            <Setter Property="Padding" Value="10" />
-        </Style>
-
         <DataTemplate x:Key="MediaTemplate" x:DataType="models:HistoryMediaItem">
             <Button
                 VerticalAlignment="Stretch" 

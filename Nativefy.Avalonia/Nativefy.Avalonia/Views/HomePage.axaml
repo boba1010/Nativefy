@@ -1,0 +1,32 @@
+<ContentPage 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:Nativefy.Avalonia.Views.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Nativefy.Avalonia.ViewModels"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="Nativefy.Avalonia.Views.HomePage"
+    x:DataType="vm:HomeViewModel"
+    Background="Transparent">
+
+    <Border Padding="10">
+        <Grid>
+            <TextBlock 
+                HorizontalAlignment="Center" 
+                VerticalAlignment="Center"
+                Text="Please search for something to enable the home feed"
+                TextWrapping="Wrap"
+                FontSize="20" 
+                IsVisible="{Binding IsFeedEmpty}"/>
+
+            <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsLoading}" />
+
+            <ScrollViewer VerticalAlignment="Top">
+                <Border Padding="0, 0, 0, 75">
+                    <controls:VideosView Videos="{Binding Feed}" PlayItem="VideosView_PlayItem" />
+                </Border>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</ContentPage>

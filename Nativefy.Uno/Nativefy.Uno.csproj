@@ -10,7 +10,7 @@
         <!-- App Identifier -->
         <ApplicationId>com.MetalStudio.Nativefy</ApplicationId>
         <!-- Versions -->
-        <ApplicationDisplayVersion>26.12.2-ea</ApplicationDisplayVersion>
+        <ApplicationDisplayVersion>26.12.2</ApplicationDisplayVersion>
         <ApplicationVersion>261202</ApplicationVersion>
         <!-- Package Publisher -->
         <ApplicationPublisher>Boba</ApplicationPublisher>

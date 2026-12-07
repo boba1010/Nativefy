@@ -24,10 +24,15 @@ public sealed partial class SearchPage : Page
     {
         base.OnNavigatedTo(e);
 
+        if (e.Parameter is string searchQuery)
+            await SearchAsync(searchQuery);
+    }
+
+    public async Task SearchAsync(string query)
+    {
         try
         {
-            if (e.Parameter is string searchQuery)
-                await ViewModel.ExecuteSearchAsync(searchQuery);
+            await ViewModel.ExecuteSearchAsync(query);
         }
         catch (Exception ex)
         {
@@ -64,8 +69,7 @@ public sealed partial class SearchPage : Page
         const double horizontalChrome = 22; // Button padding + border
         const double belowThumbnail = 92;   // padding, border, row spacing, text
 
-        double height = Math.Ceiling(
-            (itemWidth - horizontalChrome) * 9 / 16 + belowThumbnail);
+        double height = Math.Ceiling((itemWidth - horizontalChrome) * 9 / 16 + belowThumbnail);
 
         if (Math.Abs(MediaLayout.MinItemHeight - height) > 0.5)
             MediaLayout.MinItemHeight = height;
@@ -79,18 +83,21 @@ public sealed partial class SearchPage : Page
         {
             if (playable is Playlist playlist)
                 Frame.Navigate(typeof(OnlinePlaylistPage), playlist.Id);
-            //else if (playable is Video video)
-            //{
-            //    WeakReferenceMessenger.Default.Send(new PlayItemMessage(new()
-            //    {
-            //        Id = video.Id,
-            //        Url = video.Url,
-            //        Author = video.Author,
-            //        Duration = video.Duration,
-            //        ImageUrl = video.ImageUrl,
-            //        Title = video.Title,
-            //    }));
-            //}
+            else if (playable is Video video)
+            {
+                WeakReferenceMessenger.Default.Send(new PlayItemMessage(new()
+                {
+                    Id = video.Id,
+                    Url = video.Url,
+                    Author = video.Author,
+                    Duration = video.Duration,
+                    ImageUrl = video.ImageUrl,
+                    Title = video.Title,
+                    AuthorImageUrl = video.AuthorImageUrl,
+                    UploadDate = video.PublishedTime,
+                    Views = video.Views,
+                }));
+            }
         }
         else if (result is Channel channel)
             Frame.Navigate(typeof(ChannelPage), channel.Id);

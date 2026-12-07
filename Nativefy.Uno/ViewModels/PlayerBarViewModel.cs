@@ -32,6 +32,9 @@ public sealed partial class PlayerBarViewModel : ObservableObject
     private string? _itemTitle;
 
     [ObservableProperty]
+    public partial string ImageUrl { get; set; } = "ms-appx:///image.png";
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(PlayPauseGlyph))]
     public partial bool IsPlaying { get; set; }
 
@@ -77,6 +80,7 @@ public sealed partial class PlayerBarViewModel : ObservableObject
 
             var firstItem = playlist.Items[0];
             _itemTitle = firstItem.Title;
+            ImageUrl = firstItem.ImageUrl;
 
             Show();
 
@@ -102,6 +106,7 @@ public sealed partial class PlayerBarViewModel : ObservableObject
 
             item.Duration = item.Duration.Subtract(new(0, 0, 1));
             _itemTitle = item.Title;
+            ImageUrl = item.ImageUrl;
             Show();
 
             _history.UpdateOrAdd(new HistoryMediaItem(item.Id, item.Url, item.ImageUrl, item.Title, item.Author, item.AuthorImageUrl,
@@ -190,6 +195,7 @@ public sealed partial class PlayerBarViewModel : ObservableObject
             _dispatcherQueue.TryEnqueue(() =>
             {
                 _itemTitle = item.Title;
+                ImageUrl = item.ImageUrl;
             });
 
             _dispatcherQueue.TryEnqueue(UpdateQueueState);

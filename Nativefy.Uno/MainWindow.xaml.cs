@@ -20,6 +20,11 @@ public sealed partial class MainWindow : Window
     {
         BackButton.IsEnabled = RootFrame.CanGoBack;
 
+        if (e.SourcePageType == typeof(MediaPlayerPage))
+            BottomNavBarRoot.Visibility = Visibility.Collapsed;
+        else
+            BottomNavBarRoot.Visibility = Visibility.Visible;
+
         RadioButton? target = e.SourcePageType switch
         {
             var t when t == typeof(HomePage) => HomeNav,
@@ -97,5 +102,11 @@ public sealed partial class MainWindow : Window
 
         if (targetPage is not null && RootFrame.CurrentSourcePageType != targetPage)
             RootFrame.Navigate(targetPage);
+    }
+
+    private void PlayerBarView_Tapped()
+    {
+        RootFrame.Navigate(typeof(MediaPlayerPage));
+        PlayerBar.Hide();
     }
 }

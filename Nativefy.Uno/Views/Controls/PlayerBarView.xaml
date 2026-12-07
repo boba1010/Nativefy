@@ -53,16 +53,14 @@
         </Border.RenderTransform>
 
         <Grid
+            x:Name="Root"
             CornerRadius="8"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch">
-            <MediaPlayerElement
-                x:Name="MediaPlayerElement"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                Stretch="Uniform"/>
-
+            <Image Source="{x:Bind ViewModel.ImageUrl, Mode=OneWay}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            
             <Grid Padding="10" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+
                 <Button
                     Style="{StaticResource PlainIconButton}"
                     BorderThickness="0"
@@ -77,6 +75,7 @@
                     BorderThickness="0"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
+                    Click="IgnoreClick"
                     IsEnabled="{x:Bind ViewModel.IsForwardEnabled, Mode=OneWay}">
                     <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE893;" />
                 </Button>
@@ -87,6 +86,7 @@
                     HorizontalAlignment="Center"
                     VerticalAlignment="Bottom"
                     Visibility="{x:Bind ViewModel.DownloadStatus, Mode=OneWay, Converter={StaticResource InverseDownloadStatusToVisiblityConvertor}}"
+                    Click="IgnoreClick"
                     Command="{x:Bind ViewModel.TogglePlayCommand}">
                     <FontIcon Glyph="{x:Bind ViewModel.PlayPauseGlyph, Mode=OneWay}"/>
                 </Button>
@@ -100,6 +100,7 @@
                     Style="{StaticResource PlainIconButton}"
                     BorderThickness="0"
                     CornerRadius="24"
+                    Click="IgnoreClick"
                     Visibility="{x:Bind ViewModel.DownloadStatus, Mode=OneWay, Converter={StaticResource DownloadStatusToVisiblityConvertor}}">
                     <Button.Flyout>
                         <Flyout Placement="Top">
@@ -130,6 +131,7 @@
                     BorderThickness="0"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Bottom"
+                    Click="IgnoreClick"
                     IsEnabled="{x:Bind ViewModel.IsBackwardEnabled, Mode=OneWay}">
                     <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE892;" />
                 </Button>                

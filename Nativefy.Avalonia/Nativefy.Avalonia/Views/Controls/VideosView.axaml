@@ -1,0 +1,126 @@
+<UserControl 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:asyncImageLoader="using:AsyncImageLoader"
+    xmlns:convertors="using:Nativefy.Avalonia.Converters"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Nativefy.Avalonia.Views.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:media="using:Nativefy.Shared.Models.Media"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="Nativefy.Avalonia.Views.Controls.VideosView"
+    x:Name="This"
+    Background="Transparent">
+
+    <UserControl.Resources>
+        <convertors:ImageUrlFallbackConverter x:Key="ImageFallback" />
+        <convertors:DurationConverter x:Key="DurationConverter" />
+    </UserControl.Resources>
+
+    <ItemsControl
+        x:Name="ResultsControl"
+        ItemsSource="{Binding #This.Videos}"
+        SizeChanged="ResultsControl_SizeChanged">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <UniformGrid
+                    Columns="1"
+                    ColumnSpacing="6"
+                    RowSpacing="8" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="media:MediaItem">
+                <Button 
+                    Padding="10" 
+                    Click="Result_ItemInvoked" 
+                    Tag="{Binding}" 
+                    HorizontalAlignment="Stretch" 
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" RowSpacing="10" ColumnSpacing="8">
+                    <Grid Grid.ColumnSpan="3" ClipToBounds="True">
+                        <Image
+                            Stretch="UniformToFill"
+                            asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+
+                        <Border
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Left"
+                            Background="Black"
+                            Margin="5, 15"
+                            Padding="4,1"
+                            CornerRadius="4">
+                            <TextBlock 
+                                Text="{Binding Duration, Converter={StaticResource DurationConverter}}"
+                                Foreground="White"
+                                FontSize="12" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Channel Avatar -->
+                    <Border
+                        Grid.Row="1" Grid.Column="0"
+                        Width="32" Height="32"
+                        VerticalAlignment="Top"
+                        CornerRadius="16"
+                        ClipToBounds="True"
+                        Background="#25FFFFFF">
+                        <Image
+                            Stretch="UniformToFill"
+                            asyncImageLoader:ImageLoader.Source="{Binding AuthorImageUrl}" />
+                    </Border>
+
+                    <!-- Title (max 2 lines x 18 = 36) + metadata (1 line x 16) + spacing 2 = 54 max -->
+                    <StackPanel Grid.Column="1" Grid.Row="1" Spacing="2">
+                        <TextBlock
+                            Text="{Binding Title}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap"
+                            MaxLines="2"
+                            LineHeight="18"
+                            FontSize="14" />
+
+                        <TextBlock
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap"
+                            MaxLines="1"
+                            LineHeight="16"
+                            FontSize="12"
+                            Opacity="0.75">
+                            <Run Text="{Binding Author}" />
+                            <Run Text=" • " />
+                            <Run Text="{Binding Views}" />
+                            <Run Text=" • " />
+                            <Run Text="{Binding UploadDate}" />
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!-- Like Button -->
+                    <Button
+                        Grid.Column="2"
+                        Grid.Row="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Click="Like_Click"
+                        Tag="{Binding}"
+                        IsVisible="{Binding $parent[local:VideosView].EnableLikeButton}"
+                        Classes="HeartHoverButton" />
+
+                    <!-- Unlike Button -->
+                    <Button
+                        Grid.Column="2"
+                        Grid.Row="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Click="Unlike_Click"
+                        Tag="{Binding}"
+                        IsVisible="{Binding $parent[local:VideosView].EnableUnlikeButton}"
+                        Classes="InversedHeartHoverButton" />
+                </Grid>
+            </Button>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

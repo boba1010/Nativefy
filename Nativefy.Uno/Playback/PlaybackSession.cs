@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Nativefy.Shared.Models.Media;
+using Nativefy.Uno.Views.Controls;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using WinMediaPlayer = Windows.Media.Playback.MediaPlayer;
@@ -19,6 +20,17 @@ public sealed partial class PlaybackSession : IDisposable
     private bool _disposed;
     private TimeSpan? _pendingSeek;
     private CancellationTokenSource? _seekTimeoutCts;
+
+    private PlayerTransportControls _transportControls = new();
+
+    public MediaPlayerElement PlayerElement { get; } = new()
+    {
+        VerticalAlignment = VerticalAlignment.Stretch,
+        HorizontalAlignment = HorizontalAlignment.Stretch,
+        Stretch = Stretch.Uniform,
+        AreTransportControlsEnabled = true,
+        AutoPlay = true,
+    };
 
     public WinMediaPlayer Player { get; } = new();
 
@@ -55,6 +67,9 @@ public sealed partial class PlaybackSession : IDisposable
         Player.MediaOpened += Player_MediaOpened;
         Player.MediaFailed += Player_MediaFailed;
         Player.MediaEnded += Player_MediaEnded;
+
+        PlayerElement.TransportControls = _transportControls;
+        PlayerElement.SetMediaPlayer(Player);
     }
 
     /// <summary>Loads one item. Replaces Enqueue + Queue.CurrentItemChanged.</summary>
@@ -68,6 +83,7 @@ public sealed partial class PlaybackSession : IDisposable
         CurrentItem = item;
         Player.Source = source;
 
+        _transportControls.Duration = item.Duration;
         CurrentItemChanged?.Invoke(item);
     }
 

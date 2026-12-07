@@ -1,0 +1,229 @@
+<ContentPage 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:asyncImageLoader="using:AsyncImageLoader"
+    xmlns:convertors="using:Nativefy.Avalonia.Converters"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Nativefy.Shared.ViewModels"
+    xmlns:search="using:Nativefy.Engine.Search"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="Nativefy.Avalonia.Views.SearchPage"
+    x:DataType="vm:SearchViewModel"
+    NavigationPage.HasNavigationBar="False"
+    Background="Transparent">
+    
+    <ContentPage.Resources>
+        <convertors:ImageUrlFallbackConverter x:Key="ImageFallback" />
+        <convertors:DurationConverter x:Key="DurationConverter" />
+    </ContentPage.Resources>
+
+    <ContentPage.DataTemplates>
+
+        <!-- 1. Video Template -->
+        <DataTemplate DataType="search:Video">
+            <Button 
+                Padding="10" 
+                Click="Result_ItemInvoked" 
+                Tag="{Binding}" 
+                HorizontalAlignment="Stretch" 
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" RowSpacing="10" ColumnSpacing="8">
+                    <Grid Grid.ColumnSpan="3" ClipToBounds="True">
+                        <Image
+                            Stretch="UniformToFill"
+                            asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+
+                        <Border
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Left"
+                            Background="Black"
+                            Margin="5, 15"
+                            Padding="4,1"
+                            CornerRadius="4">
+                            <TextBlock 
+                                Text="{Binding Duration, Converter={StaticResource DurationConverter}}"
+                                Foreground="White"
+                                FontSize="12" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Channel Avatar -->
+                    <Border
+                        Grid.Row="1" Grid.Column="0"
+                        Width="32" Height="32"
+                        VerticalAlignment="Top"
+                        CornerRadius="16"
+                        ClipToBounds="True"
+                        Background="#25FFFFFF">
+                        <Image
+                            Stretch="UniformToFill"
+                            asyncImageLoader:ImageLoader.Source="{Binding AuthorImageUrl}" />
+                    </Border>
+
+                    <!-- Title (max 2 lines x 18 = 36) + metadata (1 line x 16) + spacing 2 = 54 max -->
+                    <StackPanel Grid.Column="1" Grid.Row="1" Spacing="2">
+                        <TextBlock
+                            Text="{Binding Title}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap"
+                            MaxLines="2"
+                            LineHeight="18"
+                            FontSize="14" />
+
+                        <TextBlock
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap"
+                            MaxLines="1"
+                            LineHeight="16"
+                            FontSize="12"
+                            Opacity="0.75">
+                            <Run Text="{Binding Author}" />
+                            <Run Text=" • " />
+                            <Run Text="{Binding Views}" />
+                            <Run Text=" • " />
+                            <Run Text="{Binding PublishedTime}" />
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!-- Like Button -->
+                    <Button
+                        Grid.Column="2"
+                        Grid.Row="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Click="Like_Click"
+                        Tag="{Binding Id}"
+                        Classes="HeartHoverButton" />
+                </Grid>
+            </Button>
+        </DataTemplate>
+
+        <!-- 2. Playlist Template -->
+        <DataTemplate DataType="search:Playlist">
+            <Button 
+                Padding="10" 
+                Click="Result_ItemInvoked" 
+                Tag="{Binding}" 
+                HorizontalAlignment="Stretch" 
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" RowSpacing="10" ColumnSpacing="8">
+
+                    <Grid Grid.ColumnSpan="3" ClipToBounds="True">
+                        <Image
+                            Stretch="UniformToFill"
+                            asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+
+                        <Border
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Left"
+                            Background="Black"
+                            Margin="5, 15"
+                            Padding="4,2"
+                            CornerRadius="4">
+                            <PathIcon Data="M8,5.14V19.14L19,12.14L8,5.14Z" Width="12" Height="12" Foreground="White" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Column 0 is intentionally empty (no avatar for playlists), so span the text across it -->
+                    <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Spacing="2">
+                        <TextBlock
+                            Text="{Binding Title}"
+                            TextWrapping="Wrap"
+                            TextTrimming="CharacterEllipsis"
+                            MaxLines="2"
+                            LineHeight="18"
+                            FontSize="14" />
+
+                        <TextBlock
+                            Text="{Binding Author}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap"
+                            MaxLines="1"
+                            LineHeight="16"
+                            FontSize="12"
+                            Opacity="0.75" />
+                    </StackPanel>
+
+                    <Button
+                        Grid.Column="2"
+                        Grid.Row="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Click="Like_Click"
+                        Tag="{Binding Id}"
+                        Classes="HeartHoverButton" />
+                </Grid>
+            </Button>
+        </DataTemplate>
+
+        <!-- 3. Channel Template -->
+        <DataTemplate DataType="search:Channel">
+            <Button
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Left"
+                Padding="10"
+                Click="Result_ItemInvoked"
+                Tag="{Binding}">
+                <Grid HorizontalAlignment="Left" ColumnDefinitions="Auto,*" RowSpacing="10" ColumnSpacing="12">
+
+                    <Border
+                        HorizontalAlignment="Left"
+                        Width="128"
+                        Height="128"
+                        CornerRadius="64"
+                        ClipToBounds="True"
+                        Background="{DynamicResource SystemChromeMediumLowColor}">
+                        <Image
+                            asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" 
+                            Stretch="UniformToFill"
+                            VerticalAlignment="Center" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                        <TextBlock TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxLines="2" Text="{Binding Title}" FontSize="18" />
+                        <TextBlock TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" MaxLines="1" FontSize="14" Opacity="0.75">
+                            <Run Text="{Binding Subscribers}" />
+                            <Run Text=" • " />
+                            <Run Text="{Binding Handle}" />
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+            </Button>
+        </DataTemplate>
+    </ContentPage.DataTemplates>
+    
+    <Border Padding="10, 10, 10, 75">
+        <Grid RowDefinitions="Auto,*" RowSpacing="12">
+            <ProgressBar
+                Grid.Row="0"
+                Width="64"
+                Height="3"
+                HorizontalAlignment="Center"
+                IsIndeterminate="True"
+                IsVisible="{Binding IsLoading}" />
+
+            <ScrollViewer
+                Grid.Row="1"
+                IsVisible="{Binding IsNotLoading}"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto">
+                <ItemsControl
+                    x:Name="ResultsControl"
+                    ItemsSource="{Binding Results}"
+                    SizeChanged="ResultsControl_SizeChanged">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid
+                                Columns="1"
+                                ColumnSpacing="6"
+                                RowSpacing="8" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</ContentPage>

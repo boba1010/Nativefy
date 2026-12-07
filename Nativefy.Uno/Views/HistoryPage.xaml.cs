@@ -1,5 +1,4 @@
 using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Input;
 using Nativefy.Shared.Models.Media;
 
 namespace Nativefy.Uno.Views;

@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.Messaging;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Nativefy.Shared.Messages;
 
@@ -13,6 +14,8 @@ public sealed partial class PlayerBarView : UserControl
 
     public PlayerBarViewModel ViewModel { get; }
 
+    public new event Action? Tapped;
+
     public PlayerBarView()
     {
         InitializeComponent();
@@ -20,8 +23,6 @@ public sealed partial class PlayerBarView : UserControl
         ViewModel = App.Services.GetRequiredService<PlayerBarViewModel>();
 
         WeakReferenceMessenger.Default.Register<PlayerBarVisiblityChangedMessage>(this, (_, m) => Show());
-
-        MediaPlayerElement.SetMediaPlayer(ViewModel.PlaybackController.Session.Player);
     }
 
     private void RootContainer_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -73,10 +74,18 @@ public sealed partial class PlayerBarView : UserControl
 
     private void MiniPlayerBox_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        if (_isDragging || _ignoreNextTap)
+        DependencyObject? source = e.OriginalSource as DependencyObject;
+        while (source != null && !ReferenceEquals(source, sender))
+        {
+            if (source is ButtonBase)
+                return;
+            source = VisualTreeHelper.GetParent(source);
+        }
+
+        if (_isDragging)
             return;
 
-        // Expand back to full player here
+        Tapped?.Invoke();
     }
 
     private void Close_Click(object sender, RoutedEventArgs e)
@@ -90,5 +99,16 @@ public sealed partial class PlayerBarView : UserControl
     {
         _ignoreNextTap = false;
         Visibility = Visibility.Visible;
+    }
+
+    public void Hide()
+    {
+        _ignoreNextTap = true;
+        Visibility = Visibility.Collapsed;
+    }
+
+    private void IgnoreClick(object sender, RoutedEventArgs e)
+    {
+        _ignoreNextTap = true;
     }
 }

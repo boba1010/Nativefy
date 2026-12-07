@@ -28,10 +28,10 @@ public partial class App : Application
         services.AddNativefyViewModels();
         services.AddTransient<HomeViewModel>();
         services.AddTransient<PlaylistsViewModel>();
-        services.AddTransient<PlayerBarViewModel>();
-        services.AddTransient<PlaybackController>();
-        services.AddTransient<PlaybackMediaController>();
-        services.AddTransient<MediaLoader>();
+        services.AddSingleton<PlayerBarViewModel>();
+        services.AddSingleton<PlaybackController>();
+        services.AddSingleton<PlaybackMediaController>();
+        services.AddSingleton<MediaLoader>();
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)

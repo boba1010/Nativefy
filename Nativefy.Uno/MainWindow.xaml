@@ -70,7 +70,8 @@
             Padding="0" Height="48"
             HorizontalAlignment="Center"
             VerticalAlignment="Bottom"
-            Margin="0,0,0,16">
+            Margin="0,0,0,16"
+            x:Name="BottomNavBarRoot">
 
             <Grid x:Name="BottomNavBar">
                 <Grid.ColumnDefinitions>
@@ -134,6 +135,11 @@
             </Grid>
         </Border>
 
-        <controls:PlayerBarView Grid.RowSpan="3" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+        <controls:PlayerBarView
+            x:Name="PlayerBar"
+            Tapped="PlayerBarView_Tapped"
+            Grid.RowSpan="3" Grid.Row="1"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch" />
     </Grid>
 </Window>

@@ -11,6 +11,11 @@
     <File Path=".gitignore" />
     <File Path="global.json" />
   </Folder>
+  <Project Path="Nativefy.Avalonia/Nativefy.Avalonia.Android/Nativefy.Avalonia.Android.csproj" Id="6863ee3d-9a05-4880-8d8c-5004a27c202d">
+    <Deploy />
+  </Project>
+  <Project Path="Nativefy.Avalonia/Nativefy.Avalonia.Desktop/Nativefy.Avalonia.Desktop.csproj" Id="2a377ebc-378f-4800-bb7a-af87d2a0c444" />
+  <Project Path="Nativefy.Avalonia/Nativefy.Avalonia/Nativefy.Avalonia.csproj" Id="5af7b87a-fcaf-453b-8655-c27851a5d6f1" />
   <Project Path="Nativefy.Engine/Nativefy.Engine.csproj" Id="2ae0fd5c-d83c-4ccf-87c1-8ebde4c1941f" />
   <Project Path="Nativefy.Shared/Nativefy.Shared.csproj" Id="5052cc19-ab93-421d-b8ad-71cc39533fcf" />
   <Project Path="Nativefy.Uno/Nativefy.Uno.csproj">
