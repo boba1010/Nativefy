@@ -4,7 +4,7 @@ using Avalonia.Interactivity;
 using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Avalonia.Views;
 using Nativefy.Shared.Messages;
-using System.Threading.Tasks;
+using System;
 
 namespace Nativefy.Avalonia;
 
@@ -16,53 +16,22 @@ public partial class MainView : UserControl
     {
         InitializeComponent();
 
-        RootFrame.Pushed += RootFrame_Navigated;
-        RootFrame.Popped += RootFrame_Navigated;
-        RootFrame.PoppedToRoot += RootFrame_Navigated;
+        RootFrame.Navigate(typeof(HomePage));
 
-        _ = NavigateToAsync(new HomePage(), isRoot: true);
+        RootFrame.Navigated += RootFrame_Navigated;
     }
 
-    public async Task NavigateToAsync(ContentPage page, bool isRoot = false)
+    private void RootFrame_Navigated(object sender, FluentAvalonia.UI.Navigation.FANavigationEventArgs e)
     {
-        NavigationPage.SetHasNavigationBar(page, false);
+        BackButton.IsEnabled = RootFrame.CanGoBack;
 
-        if (isRoot)
+        RadioButton? target = e.SourcePageType switch
         {
-            if (RootFrame.StackDepth > 1)
-                await RootFrame.PopToRootAsync();
-
-            await RootFrame.ReplaceAsync(page);
-        }
-        else
-        {
-            await RootFrame.PushAsync(page);
-        }
-
-        SyncNavigationState();
-    }
-
-    private void RootFrame_Navigated(object? sender, NavigationEventArgs e)
-    {
-        SyncNavigationState();
-    }
-
-    private void SyncNavigationState()
-    {
-        var currentPage = RootFrame.CurrentPage;
-
-        // Replaces RootFrame.CanGoBack
-        BackButton.IsEnabled = RootFrame.StackDepth > 1;
-
-        //BottomNavBarRoot.IsVisible = currentPage is not MediaPlayerPage;
-
-        RadioButton? target = currentPage switch
-        {
-            HomePage => HomeNav,
-            //LikedMediaPage => LikedMediaNav,
-            //LikedChannelsPage => LikedChannelsNav,
-            //PlaylistsPage => PlaylistsNav,
-            HistoryPage => HistoryNav,
+            var t when t == typeof(HomePage) => HomeNav,
+            //var t when t == typeof(LikedMediaPage) => LikedMediaNav,
+            //var t when t == typeof(LikedChannelsPage) => LikedChannelsNav,
+            var t when t == typeof(PlaylistsPage) => PlaylistsNav,
+            var t when t == typeof(HistoryPage) => HistoryNav,
             _ => null // Sub-pages like VideoPlayerPage or ChannelPage uncheck all tabs
         };
 
@@ -97,57 +66,48 @@ public partial class MainView : UserControl
 
         if (string.IsNullOrEmpty(searchQuery))
         {
-            if (RootFrame.CurrentPage is HomePage)
+            if (RootFrame.CurrentSourcePageType == typeof(HomePage))
                 return;
 
-            await NavigateToAsync(new HomePage());
+            RootFrame.Navigate(typeof(HomePage));
             return;
         }
 
-        if (RootFrame.CurrentPage is SearchPage)
+        if (RootFrame.CurrentSourcePageType == typeof(SearchPage))
         {
-            WeakReferenceMessenger.Default.Send(new SearchMessage(searchQuery));
+            WeakReferenceMessenger.Default.Send<SearchMessage>(new(searchQuery));
             return;
         }
 
-        await NavigateToAsync(new SearchPage(searchQuery));
+        RootFrame.Navigate(typeof(SearchPage), searchQuery);
     }
 
     private async void BackButton_Click(object? sender, RoutedEventArgs e)
     {
-        if (RootFrame.StackDepth > 1)
-            await RootFrame.PopAsync();
+        if (RootFrame.CanGoBack)
+            RootFrame.GoBack();
     }
 
     private async void BottomNav_Checked(object? sender, RoutedEventArgs e)
     {
-        if (_isSyncingNav || RootFrame is null || sender is not RadioButton { IsChecked: true, Tag: string tag })
+        if (_isSyncingNav || RootFrame is null || sender is not RadioButton radioButton)
             return;
 
-        bool alreadyOnPage = tag switch
-        {
-            "Home" => RootFrame.CurrentPage is HomePage,
-            //"LikedMedia" => RootFrame.CurrentPage is LikedMediaPage,
-            //"LikedChannels" => RootFrame.CurrentPage is LikedChannelsPage,
-            //"Playlists" => RootFrame.CurrentPage is PlaylistsPage,
-            "History" => RootFrame.CurrentPage is HistoryPage,
-            _ => true
-        };
-
-        if (alreadyOnPage)
+        var isChecked = radioButton.IsChecked.HasValue && radioButton.IsChecked.Value;
+        if (!isChecked)
             return;
 
-        ContentPage? targetPage = tag switch
+        Type? targetPage = radioButton.Tag switch
         {
-            "Home" => new HomePage(),
-            //"LikedMedia" => new LikedMediaPage(),
-            //"LikedChannels" => new LikedChannelsPage(),
-            //"Playlists" => new PlaylistsPage(),
-            "History" => new HistoryPage(),
+            "Home" => typeof(HomePage),
+            //"LikedMedia" => typeof(LikedMediaPage),
+            //"LikedChannels" => typeof(LikedChannelsPage),
+            "Playlists" => typeof(PlaylistsPage),
+            "History" => typeof(HistoryPage),
             _ => null
         };
 
-        if (targetPage is not null)
-            await NavigateToAsync(targetPage);
+        if (targetPage is not null && RootFrame.CurrentSourcePageType != targetPage)
+            RootFrame.Navigate(targetPage);
     }
 }

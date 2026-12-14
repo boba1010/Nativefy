@@ -1,0 +1,85 @@
+<ContentPage 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:asyncImageLoader="using:AsyncImageLoader"
+    xmlns:controls="using:Nativefy.Avalonia.Views.Controls"
+    xmlns:converters="using:Nativefy.Avalonia.Converters"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:icons="using:FluentIcons.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    xmlns:vm="using:Nativefy.Shared.ViewModels"
+    x:DataType="vm:PlaylistViewModel"
+    x:Class="Nativefy.Avalonia.Views.PlaylistPage"
+    Background="Transparent"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <converters:PlaylistDurationConverter x:Key="PlaylistDurationConverter" />
+    </ContentPage.Resources>
+
+    <ScrollViewer Padding="10">
+        <Border Padding="0, 0, 0, 75">
+            <Grid RowSpacing="15" IsVisible="{Binding IsNotLoading}" RowDefinitions="Auto,*">
+                <Border Grid.Row="0" Padding="12">
+                    <Grid
+                        MinHeight="400" RowSpacing="20"
+                        Background="{DynamicResource LayerFillColorAltBrush}"
+                        x:Name="PlaylistSideView">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border
+                            ClipToBounds="True"
+                            MinWidth="360" MaxHeight="400"
+                            MaxWidth=""
+                            CornerRadius="12" 
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top">
+                            <Image Stretch="Uniform" asyncImageLoader:ImageLoader.Source="{Binding Playlist.ImageUrl}" />
+                        </Border>
+
+                        <StackPanel Grid.Row="1" Spacing="10">
+                            <TextBlock TextWrapping="Wrap" Text="{Binding Playlist.Title}" FontSize="32"/>
+
+                            <TextBlock FontSize="14" Foreground="LightGray">
+                                <Run Text="{Binding Items.Count}" />
+                                <Run Text="items" />
+                                <Run Text="•" />
+                                <Run Text="{Binding Playlist.Items, Converter={StaticResource PlaylistDurationConverter}}" />
+                            </TextBlock>
+
+                            <Button
+                                MinWidth="200"
+                                HorizontalAlignment="Stretch" 
+                                Background="{DynamicResource SystemAccentColor}"
+                                CommandParameter="{Binding Playlist.Id}"
+                                Command="{Binding PlayPlaylistCommand}">
+                                <Button.Resources>
+                                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{DynamicResource SystemAccentColorDark1}"/>
+                                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{DynamicResource SystemAccentColorDark2}"/>
+                                </Button.Resources>
+
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <icons:SymbolIcon Symbol="Play" />
+                                    <TextBlock Text="Play" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>                    
+                </Border>
+
+                <Border Padding="10" Grid.Row="1">
+                    <controls:VideosView
+                        EnableLikeButton="True"
+                        Videos="{Binding Items}"
+                        LikeItem="VideosView_LikeItem"
+                        PlayItem="VideosView_PlayItem"/>
+                </Border>
+            </Grid>
+        </Border>
+    </ScrollViewer>
+</ContentPage>

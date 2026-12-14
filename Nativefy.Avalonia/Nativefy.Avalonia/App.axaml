@@ -1,6 +1,8 @@
 ﻿<Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:FluentIcons.Avalonia"
              xmlns:local="using:Nativefy.Avalonia"
+             xmlns:sty="using:FluentAvalonia.Styling"
              x:Class="Nativefy.Avalonia.App"
              RequestedThemeVariant="Dark">
 
@@ -13,17 +15,81 @@
             FallbackColor="#080808"
             TintOpacity=".95"
             MaterialOpacity=".98" />
+
+        <LinearGradientBrush x:Key="AccentPillBorderBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.0" Color="{DynamicResource SystemAccentColorLight2}" />
+            <GradientStop Offset="0.25" Color="{DynamicResource SystemAccentColor}" />
+            <GradientStop Offset="1.0" Color="{DynamicResource SystemAccentColorDark2}" />
+        </LinearGradientBrush>
     </Application.Resources>
 
     <Application.Styles>
-        <FluentTheme />
+        <sty:FluentAvaloniaTheme PreferUserAccentColor="True"/>
+
+        <Style Selector="Button.HeartHoverButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <icons:SymbolIcon 
+                            x:Name="PART_HeartIcon"
+                            Symbol="Heart"
+                            IconVariant="Regular"
+                            FontSize="20"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.HeartHoverButton:pointerover /template/ icons|SymbolIcon#PART_HeartIcon">
+            <Setter Property="IconVariant" Value="Filled" />
+            <Setter Property="Foreground" Value="{DynamicResource SystemAccentColor}" />
+        </Style>
+
+        <Style Selector="Button.HeartHoverButton:pressed /template/ icons|SymbolIcon#PART_HeartIcon">
+            <Setter Property="IconVariant" Value="Filled" />
+            <Setter Property="Foreground" Value="{DynamicResource SystemAccentColorDark1}" />
+        </Style>
+
+        <Style Selector="Button.InversedHeartHoverButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <icons:SymbolIcon 
+                            x:Name="HeartIcon"
+                            Symbol="Heart"
+                            IconVariant="Filled"
+                            FontSize="20"
+                            Foreground="{DynamicResource SystemAccentColor}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.InversedHeartHoverButton:pointerover /template/ icons|SymbolIcon#HeartIcon">
+            <Setter Property="IconVariant" Value="Regular" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+
+        <Style Selector="Button.InversedHeartHoverButton:pressed /template/ icons|SymbolIcon#HeartIcon">
+            <Setter Property="IconVariant" Value="Regular" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
 
         <Style Selector="RadioButton.BottomNavButton">
             <Setter Property="Theme" Value="{StaticResource {x:Type ToggleButton}}" />
 
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Foreground" Value="{DynamicResource SystemBaseMediumColor}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="VerticalAlignment" Value="Stretch" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -42,9 +108,9 @@
 
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="BorderThickness" Value="1" />
             
-            <Setter Property="Foreground" Value="{DynamicResource SystemBaseMediumColor}" />
+            <Setter Property="Foreground" Value="White" />
             
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -55,6 +121,40 @@
 
             <Setter Property="CornerRadius" Value="20" />
             <Setter Property="Padding" Value="14,0" />
+
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <!-- Hover (Desktop) -->
+        <Style Selector="RadioButton.PillRadioButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#14FFFFFF" />
+            <Setter Property="BorderBrush" Value="#24FFFFFF" />
+        </Style>
+
+        <!-- Active / Selected Tab -->
+        <Style Selector="RadioButton.PillRadioButton:checked /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SystemAccentColor}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentPillBorderBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <!-- Active + Hover -->
+        <Style Selector="RadioButton.PillRadioButton:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SystemAccentColorLight1}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentPillBorderBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <!-- Pressed (Touch & Click feedback) -->
+        <Style Selector="RadioButton.PillRadioButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SystemAccentColorDark1}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColorDark2}" />
+            <Setter Property="Foreground" Value="White" />
         </Style>
     </Application.Styles>
 </Application>

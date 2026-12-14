@@ -1,0 +1,119 @@
+<ContentPage 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:asyncImageLoader="using:AsyncImageLoader"
+    xmlns:avalonia="using:FluentIcons.Avalonia"
+    xmlns:controls="using:Nativefy.Avalonia.Views.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:facontrols="using:FluentAvalonia.UI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Nativefy.Shared.ViewModels"
+    x:DataType="vm:OnlinePlaylistViewModel"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="Nativefy.Avalonia.Views.OnlinePlaylistPage"
+    Background="Transparent"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <facontrols:FAProgressRing 
+            Width="64" Height="64"
+            HorizontalAlignment="Center" 
+            VerticalAlignment="Center" 
+            IsIndeterminate="True" 
+            IsVisible="{Binding IsLoading}" />
+
+        <ScrollViewer Padding="10">
+            <Border Padding="0, 0, 0, 75">
+                <Grid RowSpacing="15" IsVisible="{Binding IsNotLoading}" RowDefinitions="Auto,*">
+                    <Border Grid.Row="0" Padding="12">
+                        <Grid
+                            MinHeight="400" RowSpacing="20"
+                            Background="{DynamicResource LayerFillColorAltBrush}"
+                            x:Name="PlaylistSideView">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Border
+                                ClipToBounds="True"
+                                MinWidth="360" MaxHeight="400"
+                                MaxWidth=""
+                                CornerRadius="12" 
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top">
+                                <Image Stretch="Uniform" asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+                            </Border>
+
+                            <StackPanel Grid.Row="1" Spacing="10">
+                                <TextBlock TextWrapping="Wrap" Text="{Binding Title}" FontSize="32"/>
+
+                                <TextBlock FontSize="14" Foreground="LightGray">
+                                    <Run Text="{Binding ItemsCount}" />
+                                    <Run Text="items" />
+                                    <Run Text="•" />
+                                    <Run Text="{Binding FormattedDuration}" />
+                                </TextBlock>
+
+                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                    <Button
+                                        MinWidth="200"
+                                        HorizontalAlignment="Stretch" 
+                                        Background="{DynamicResource SystemAccentColor}"
+                                        CommandParameter="{Binding Id}"
+                                        Command="{Binding PlayPlaylistCommand}">
+                                        <Button.Resources>
+                                            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{DynamicResource SystemAccentColorDark1}"/>
+                                            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{DynamicResource SystemAccentColorDark2}"/>
+                                        </Button.Resources>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <avalonia:SymbolIcon Symbol="Play" />
+                                            <TextBlock Text="Play" />
+                                        </StackPanel>
+                                    </Button>
+                                
+                                    <Button 
+                                        Classes="HeartHoverButton" 
+                                        Width="50"
+                                        Command="{Binding LikePlaylistCommand}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>                    
+                    </Border>
+
+                    <Border Padding="10" Grid.Row="1">
+                        <Grid RowSpacing="8">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <controls:VideosView
+                                EnableLikeButton="True"
+                                Videos="{Binding Items}"
+                                LikeItem="VideosView_LikeClicked"
+                                PlayItem="VideosView_PlayClicked"/>
+
+                            <Button 
+                                Grid.Row="1" 
+                                HorizontalAlignment="Stretch" 
+                                HorizontalContentAlignment="Center"
+                                Content="More" 
+                                Command="{Binding LoadMoreCommand}" 
+                                IsVisible="{Binding CanLoadMore}" />
+
+                            <ProgressBar 
+                                Grid.Row="1"
+                                IsIndeterminate="True"
+                                IsVisible="{Binding IsMoreLoading}" 
+                                HorizontalAlignment="Center" 
+                                Width="64" Height="64" />
+                        </Grid>
+                    </Border>
+                </Grid>                
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</ContentPage>

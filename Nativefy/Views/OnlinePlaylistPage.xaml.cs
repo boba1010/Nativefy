@@ -34,6 +34,6 @@ public sealed partial class OnlinePlaylistPage : Page
     {
         var btn = (Button)sender;
         var url = (string)btn.Tag;
-        _ = ViewModel.LikeItemAsync(url);
+        _ = ViewModel.LikeItem(url);
     }
 }

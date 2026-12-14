@@ -1,11 +1,10 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
 using CommunityToolkit.Mvvm.Messaging;
+using FluentAvalonia.UI.Navigation;
 using Microsoft.Extensions.DependencyInjection;
+using Nativefy.Avalonia.Helpers;
 using Nativefy.Engine.Search;
 using Nativefy.Shared.Messages;
 using Nativefy.Shared.ViewModels;
@@ -14,23 +13,16 @@ using System.Threading.Tasks;
 
 namespace Nativefy.Avalonia.Views;
 
-public partial class SearchPage : ContentPage
+public partial class SearchPage : FAPage
 {
-    private readonly string? _initialQuery;
-    private bool _hasSearched;
-
     public SearchViewModel ViewModel { get; }
 
-    public SearchPage() : this("") { }
-
-    public SearchPage(string searchQuery)
+    public SearchPage()
     {
         ViewModel = AppServices.Services.GetRequiredService<SearchViewModel>();
         DataContext = ViewModel;
 
         InitializeComponent();
-
-        _initialQuery = searchQuery;
 
         WeakReferenceMessenger.Default.Register<SearchMessage>(this, (r, m) =>
         {
@@ -38,22 +30,16 @@ public partial class SearchPage : ContentPage
         });
     }
 
-    protected override async void OnNavigatedTo(NavigatedToEventArgs e)
+    protected override async Task OnFAFrameNavigatedTo(object? sender, FANavigationEventArgs args)
     {
-        base.OnNavigatedTo(e);
-
-        if (_hasSearched || string.IsNullOrWhiteSpace(_initialQuery))
-            return;
-
-        _hasSearched = true;
-
         try
         {
-            await ViewModel.ExecuteSearchAsync(_initialQuery);
+            if (args.Parameter is string query && !string.IsNullOrEmpty(query))
+                await ViewModel.ExecuteSearchAsync(query);
         }
         catch (Exception ex)
         {
-            await ShowErrorDialogAsync("Error", ex.ToString());
+            await ErrorHelpers.ShowErrorDialogAsync("Error", ex.ToString());
         }
     }
 
@@ -63,51 +49,6 @@ public partial class SearchPage : ContentPage
 
         if (e.NavigationType == NavigationType.Pop)
             WeakReferenceMessenger.Default.UnregisterAll(this);
-    }
-
-    private async Task ShowErrorDialogAsync(string title, string message)
-    {
-        var okButton = new Button
-        {
-            Content = "OK",
-            HorizontalAlignment = HorizontalAlignment.Right,
-            MinWidth = 80
-        };
-
-        var dialog = new Window
-        {
-            Title = title,
-            Width = 420,
-            Height = 280,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            CanResize = true,
-            Content = new Grid
-            {
-                RowDefinitions = new("*,Auto"),
-                Margin = new Thickness(16),
-                RowSpacing = 12,
-                Children =
-                {
-                    new ScrollViewer
-                    {
-                        Content = new SelectableTextBlock
-                        {
-                            Text = message,
-                            TextWrapping = TextWrapping.Wrap
-                        }
-                    },
-                    okButton
-                }
-            }
-        };
-
-        Grid.SetRow(okButton, 1);
-        okButton.Click += (_, _) => dialog.Close();
-
-        if (TopLevel.GetTopLevel(this) is Window owner)
-            await dialog.ShowDialog(owner);
-        else
-            dialog.Show();
     }
 
     private void ResultsControl_SizeChanged(object? sender, SizeChangedEventArgs e)
@@ -131,23 +72,23 @@ public partial class SearchPage : ContentPage
 
         if (result is IPlayableSearchResult playable)
         {
-            //if (playable is Playlist playlist && Navigation is not null)
-            //    await Navigation.PushAsync(new OnlinePlaylistPage(playlist.Id));
-            //else if (playable is Video video)
-            //{
-            //    WeakReferenceMessenger.Default.Send(new PlayItemMessage(new()
-            //    {
-            //        Id = video.Id,
-            //        Url = video.Url,
-            //        Author = video.Author,
-            //        Duration = video.Duration,
-            //        ImageUrl = video.ImageUrl,
-            //        Title = video.Title,
-            //        AuthorImageUrl = video.AuthorImageUrl,
-            //        UploadDate = video.PublishedTime,
-            //        Views = video.Views,
-            //    }));
-            //}
+            if (playable is Playlist playlist)
+                Frame.Navigate(typeof(OnlinePlaylistPage), playlist.Id);
+            else if (playable is Video video)
+            {
+                WeakReferenceMessenger.Default.Send(new PlayItemMessage(new()
+                {
+                    Id = video.Id,
+                    Url = video.Url,
+                    Author = video.Author,
+                    Duration = video.Duration,
+                    ImageUrl = video.ImageUrl,
+                    Title = video.Title,
+                    AuthorImageUrl = video.AuthorImageUrl,
+                    UploadDate = video.PublishedTime,
+                    Views = video.Views,
+                }));
+            }
         }
         //else if (result is Channel channel && Navigation is not null)
         //    await Navigation.PushAsync(new ChannelPage(channel.Id));

@@ -10,6 +10,11 @@ public static class AppServices
 {
     public static IServiceProvider Services { get; private set; } = null!;
 
+    public static TService GetService<TService>() where TService : notnull
+    {
+        return Services.GetRequiredService<TService>();
+    }
+
     public static void Build()
     {
         var services = new ServiceCollection();
@@ -26,6 +31,7 @@ public static class AppServices
         services.AddNativefyViewModels();
 
         services.AddTransient<HomeViewModel>();
+        services.AddTransient<PlaylistsViewModel>();
 
         services.AddTransient<MainWindow>();
         services.AddTransient<MainView>();

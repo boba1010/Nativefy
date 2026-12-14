@@ -1,5 +1,6 @@
 <UserControl 
     xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:FluentAvalonia.UI.Controls"
     xmlns:icons="using:FluentIcons.Avalonia"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -26,7 +27,7 @@
                         x:Name="SearchBox"
                         Grid.Column="1"
                         Height="35"
-                        CornerRadius="10"
+                        CornerRadius="6"
                         Padding="14,8,36,6"
                         PlaceholderText="What do you want to play?"
                         KeyDown="SearchBox_KeyDown" />
@@ -44,29 +45,30 @@
                             <icons:SymbolIcon Symbol="Alert" Width="18" Height="20"/>
 
                             <!-- Badge -->
-                            <Border Background="{DynamicResource SystemAccentColor}"
-                                    CornerRadius="8"
-                                    Width="15" Height="15"
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Bottom">
-                                <TextBlock Text="5" FontSize="10" Foreground="White"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Border 
+                                Background="{DynamicResource SystemAccentColor}"
+                                CornerRadius="8"
+                                Width="15" Height="15"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom">
+                                <TextBlock 
+                                    Text="5" FontSize="10" 
+                                    Foreground="White"
+                                    HorizontalAlignment="Center" 
+                                    VerticalAlignment="Center" />
                             </Border>
                         </Grid>
                     </Button>
                 </Grid>            
             </Border>
 
-            <NavigationPage
-                x:Name="RootFrame"
-                Grid.Row="2"
-                Grid.RowSpan="2" />
+            <controls:FAFrame x:Name="RootFrame" Grid.Row="2" Grid.RowSpan="2" />
 
             <Border
                 x:Name="BottomNavBarRoot"
                 Grid.Row="3"
-                Background="{DynamicResource SystemChromeMediumLowColor}"
-                BorderBrush="{DynamicResource SystemBaseLowColor}"
+                Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
+                BorderBrush="{DynamicResource SolidBackgroundFillColorBaseBrush}"
                 BorderThickness="1"
                 CornerRadius="30"
                 Padding="0"

@@ -97,7 +97,7 @@
                         VerticalAlignment="Center"
                         Click="Like_Click"
                         Tag="{Binding Id}"
-                        Classes="HeartHoverButtonStyle" />
+                        Classes="HeartHoverButton" />
                 </Grid>
             </Button>
         </DataTemplate>
@@ -156,7 +156,7 @@
                         VerticalAlignment="Center"
                         Click="Like_Click"
                         Tag="{Binding Id}"
-                        Classes="HeartHoverButtonStyle" />
+                        Classes="HeartHoverButton" />
                 </Grid>
             </Button>
         </DataTemplate>

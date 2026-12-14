@@ -24,6 +24,8 @@ public sealed partial class HomeViewModel(IFeedService feedService) : BaseViewMo
         IsLoading = true;
         try
         {
+            Feed.Clear();
+
             var feed = await feedService.GetFeedAsync();
 
             IsFeedEmpty = feed.Count == 0;

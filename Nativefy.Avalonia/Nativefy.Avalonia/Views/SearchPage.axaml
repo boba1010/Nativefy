@@ -1,6 +1,7 @@
 <ContentPage 
     xmlns="https://github.com/avaloniaui"
     xmlns:asyncImageLoader="using:AsyncImageLoader"
+    xmlns:controls="using:FluentAvalonia.UI.Controls"
     xmlns:convertors="using:Nativefy.Avalonia.Converters"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -39,7 +40,7 @@
                             VerticalAlignment="Bottom"
                             HorizontalAlignment="Left"
                             Background="Black"
-                            Margin="5, 15"
+                            Margin="15, 15"
                             Padding="4,1"
                             CornerRadius="4">
                             <TextBlock 
@@ -120,7 +121,7 @@
                             VerticalAlignment="Bottom"
                             HorizontalAlignment="Left"
                             Background="Black"
-                            Margin="5, 15"
+                            Margin="15, 15"
                             Padding="4,2"
                             CornerRadius="4">
                             <PathIcon Data="M8,5.14V19.14L19,12.14L8,5.14Z" Width="12" Height="12" Foreground="White" />
@@ -195,34 +196,37 @@
         </DataTemplate>
     </ContentPage.DataTemplates>
     
-    <Border Padding="10, 10, 10, 75">
+    <Border>
         <Grid RowDefinitions="Auto,*" RowSpacing="12">
-            <ProgressBar
+            <controls:FAProgressRing
                 Grid.Row="0"
-                Width="64"
-                Height="3"
+                Width="64" Height="64"
                 HorizontalAlignment="Center"
+                VerticalAlignment="Center"
                 IsIndeterminate="True"
                 IsVisible="{Binding IsLoading}" />
 
             <ScrollViewer
+                Padding="10, 10, 10, 0"
                 Grid.Row="1"
                 IsVisible="{Binding IsNotLoading}"
                 HorizontalScrollBarVisibility="Disabled"
                 VerticalScrollBarVisibility="Auto">
-                <ItemsControl
-                    x:Name="ResultsControl"
-                    ItemsSource="{Binding Results}"
-                    SizeChanged="ResultsControl_SizeChanged">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <UniformGrid
-                                Columns="1"
-                                ColumnSpacing="6"
-                                RowSpacing="8" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                </ItemsControl>
+                <Border Padding="0, 0, 0, 75">
+                    <ItemsControl
+                        x:Name="ResultsControl"
+                        ItemsSource="{Binding Results}"
+                        SizeChanged="ResultsControl_SizeChanged">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid
+                                    Columns="1"
+                                    ColumnSpacing="6"
+                                    RowSpacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </Border>
             </ScrollViewer>
         </Grid>
     </Border>

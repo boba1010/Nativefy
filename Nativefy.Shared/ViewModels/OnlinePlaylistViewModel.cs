@@ -161,7 +161,7 @@ public sealed partial class OnlinePlaylistViewModel(NativefyEngine nativefy, IPl
         WeakReferenceMessenger.Default.Send(new RefreshPlaylistsMessage());
     }
 
-    public async Task LikeItemAsync(string id)
+    public void LikeItem(string id)
     {
         var item = Items.FirstOrDefault(i => i.Id == id) ?? throw new InvalidDataException();
         likedMedia.AddToLikes(item);

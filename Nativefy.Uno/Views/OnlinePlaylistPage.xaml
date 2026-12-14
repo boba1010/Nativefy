@@ -28,6 +28,7 @@
                         <controls:VideosView
                             EnableLikeButton="True"
                             Videos="{x:Bind ViewModel.Items, Mode=OneWay}"
+                            LikeClicked="VideosView_LikeClicked"
                             PlayClicked="VideosView_PlayClicked"/>
 
                         <Button 

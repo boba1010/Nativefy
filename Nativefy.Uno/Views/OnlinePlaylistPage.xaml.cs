@@ -44,19 +44,13 @@ public sealed partial class OnlinePlaylistPage : Page
         }
     }
 
-    private void SharePlaylist_Click(object sender, RoutedEventArgs e)
-    {
-    }
-
-    private void LikeItem_Click(object sender, RoutedEventArgs e)
-    {
-        var btn = (Button)sender;
-        var url = (string)btn.Tag;
-        _ = ViewModel.LikeItemAsync(url);
-    }
-
     private void VideosView_PlayClicked(MediaItem item)
     {
         ViewModel.PlayItem(item);
+    }
+
+    private void VideosView_LikeClicked(MediaItem item)
+    {
+        ViewModel.LikeItem(item.Id);
     }
 }

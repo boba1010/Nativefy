@@ -53,6 +53,9 @@ public sealed partial class HistoryViewModel(IHistoryService history, ILikedMedi
 
     public void LoadHistory()
     {
+        _history.Clear();
+        FilteredHistory.Clear();
+
         var items = history.GetItems().OrderByDescending(i => i.UpdatedAt).ToArray();
         foreach (var item in items)
         {
