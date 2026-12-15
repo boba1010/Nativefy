@@ -1,286 +1,161 @@
 # Nativefy
 
-**A serverless, local-first, anonymous YouTube client for Windows.**
+**A serverless, local-first, anonymous YouTube client for Windows and Android.**
 
-Nativefy is a native Windows application built with C# and WinUI 3. It brings YouTube discovery, channels, playlists, music and video playback into one desktop experience, with all of your personal data kept on your own device.
+Nativefy is a native application built with C# and .NET that brings YouTube discovery, channels, playlists, and media playback into a desktop and mobile experience.
 
-Nativefy has no backend of its own and no accounts. Everything it knows about you (liked media, playlists, history, liked channels, settings) is stored locally.
+It is designed around local data ownership: personal information stays on the user's device rather than depending on a Nativefy account or backend.
 
-> **Generation 2.** Nativefy gen 2 starts at **v26.11.8.0-alpha**. It replaces YoutubeExplode with [TubeSharp](https://github.com/boba1010/TubeSharp), a metadata library written specifically for Nativefy that talks to YouTube's InnerTube API directly. TubeSharp exposes far more metadata than before, which makes Nativefy feel much closer to YouTube itself, and it enabled the new notification center.
+## Project Status
 
-> 📱 **Coming soon to Android.** Nativefy is on its way to Android, bringing the same serverless, local-first experience to your phone.
+| Platform | Application | Status |
+|---|---|---|
+| Windows | Nativefy | Alpha |
+| Android | Nativefy.Avalonia | Mobile Early Access |
 
-## Core Features
+## Core Principles
 
-### 🔎 YouTube Search
+- **No account required:** Use Nativefy without signing in to a Nativefy account.
+- **Local-first:** Personal data and application state are stored locally.
+- **Serverless:** Nativefy does not require its own backend service.
+- **Privacy-focused:** No centralized user profiles or server-side recommendation system.
+- **Native applications:** Built with platform-oriented UI frameworks rather than a web-based application shell.
 
-Discover videos, playlists and channels without a YouTube account.
+## Features
 
-- Search for videos, playlists and channels.
-- Distinguish between playable media, playlists and channels in the results.
-- Deduplicate results by ID.
-- Remember your search queries locally (they also feed your Home feed).
-- Convert results into Nativefy's internal media models.
+### YouTube Discovery
 
-### 🏠 Home Feed
+- Search for videos and channels.
+- Browse video information and metadata.
+- Explore channels and their content.
+- Browse playlists.
+- Access a locally maintained home feed.
 
-A personalized, locally generated feed.
+### Media Playback
 
-- Built from your saved search queries; no Nativefy server or YouTube account is involved.
-- Hero carousel with featured picks and "You might like this instead" side cards.
-- Shuffled, de-duplicated feed of videos below the hero.
-- Each entry shows the channel, its avatar, thumbnail, duration, view count and publish time.
+- Integrated video playback.
+- Playback controls and media navigation.
+- Support for media extraction through `yt-dlp`.
+- Local media caching.
+- Playback state management.
 
-### 📺 Channels
+### Personal Library
 
-Full channel pages, powered by TubeSharp's richer metadata.
+- Local watch history.
+- Local application data.
+- Recently accessed content.
+- Persistent settings.
 
-- Channel header with avatar, banner, handle, verified badge, subscriber count, video count and description.
-- **Home** tab with the channel's shelves of videos.
-- **Videos** tab with continuation-based paging.
-- Like a channel to add it to **Liked Channels**.
+### Privacy
 
-### ▶️ Audio and Video Playback
+Nativefy does not require users to create a Nativefy account.
 
-- Play YouTube media directly in the app, with a dedicated player page and a persistent player bar.
-- Playback controls: play, pause, previous, next, shuffle and repeat.
-- Playlist-based playback, coordinated by a central `PlaybackController`.
-- Selectable default video quality from **144p up to 1440p**.
-- Ambient glow backdrop and image viewer that adapt to the current artwork.
-- Rich media info: title, channel, channel avatar, thumbnail, duration, views and upload date.
-
-### 🔔 Notification Center
-
-A bell in the title bar collects what's going on in the app.
-
-- Notifications have a severity: **Info**, **Success**, **Warning** or **Failure**, so information, warnings and errors are easy to tell apart.
-- An unread badge shows how many notifications you haven't seen; opening the center marks them as read.
-- Notifications update in place, so a single entry can show live progress rather than flooding the list.
-- Currently used for download progress (speed and ETA), completion, cancellation and failure, with the plumbing in place for the rest of the app to report through.
-
-### 💾 Media Cache
-
-Streams are fetched once and kept on your device.
-
-- Downloaded media is stored in a local cache and replayed from disk without downloading it again.
-- Configurable cache size (1 GB to 100 GB, 5 GB by default); the least recently used entries are evicted when the limit is reached.
-- Optional cleanup of duplicate videos that were cached at different resolutions.
-
-### 📚 Library
-
-Manage personal collections locally.
-
-- Create and manage your own playlists.
-- Save online YouTube playlists locally.
-- Like media into the dedicated **Liked Media** collection.
-- **Liked Channels** for the channels you follow (the heart unlikes).
-- **History** of what you've watched, which you can clear from Settings.
-- A collapsible sidebar with groups and your playlists.
-
-### ⚙️ Settings
-
-- Default video quality.
-- Browser selection (Edge, Chrome, Firefox or Brave), used to pass cookies to yt-dlp for streams that need them.
-- Media cache size and duplicate cleanup.
-- Clear watch history.
-
-### 🔒 Privacy and Architecture
-
-- No Nativefy-owned servers.
-- No Nativefy account system or cloud profile.
-- All user data lives in local files under `%LOCALAPPDATA%\Nativefy`.
-- No YouTube sign-in is required for search, browsing or playback.
-
-Nativefy still communicates with YouTube to fetch metadata and media. "Serverless" describes Nativefy's own infrastructure; it does not mean the application works without a network connection.
-
----
+Personal application data is stored locally, including history and other user-specific information. Nativefy does not operate a centralized backend to collect and synchronize this information.
 
 ## Technology Stack
+
+### Windows
 
 | Technology | Purpose |
 |---|---|
 | C# | Primary programming language |
-| .NET 11 | Application runtime |
+| .NET 11 | Application runtime and framework |
 | WinUI 3 | Native Windows UI |
-| Windows App SDK 2.x | Windows application platform |
-| [TubeSharp](https://github.com/boba1010/TubeSharp) | YouTube metadata (search, videos, playlists, channels) via InnerTube |
-| yt-dlp | Stream download for playback (bundled with the app) |
-| Windows Media APIs (`MediaPlayer`) | Media playback |
-| System.Text.Json (source generated) | Local data and settings storage |
-| CommunityToolkit.Mvvm | MVVM infrastructure and messaging |
-| CommunityToolkit.WinUI controls | Settings controls, segmented control, shimmer loading |
-| Win2D | Blurred and ambient image effects |
-| FluentIcons.WinUI | Iconography |
-| Microsoft.Extensions.DependencyInjection | Dependency injection |
-| Native AOT | Publish target for fast startup and small footprint |
+| Windows App SDK | Windows application APIs |
+| TubeSharp | YouTube metadata retrieval |
+| yt-dlp | Media extraction |
+| Windows Media APIs | Media playback |
+| System.Text.Json | JSON serialization |
+| CommunityToolkit.Mvvm | MVVM infrastructure |
+| Dependency Injection | Application service composition |
+| Native AOT | Native compilation |
+
+### Android
+
+| Technology | Purpose |
+|---|---|
+| C# | Primary programming language |
+| .NET | Application runtime |
+| Avalonia UI | Cross-platform UI framework |
+| TubeSharp | YouTube metadata retrieval |
 
 ## Architecture
 
-Nativefy is split into separate projects so the UI and the YouTube logic stay independent.
+Nativefy is organized into separate projects to keep application interfaces, shared infrastructure, and YouTube functionality independent.
 
-### Nativefy
+```text
+Nativefy
+│
+├── Nativefy.Shared
+│
+├── Nativefy.Engine
+│
+├── Nativefy
+│
+└── Nativefy.Avalonia
+```
 
-The main WinUI 3 application.
+### Nativefy.Shared
 
-- Views, controls and navigation.
-- ViewModels and application state.
-- Dependency injection and service registration.
-- Local data storage and settings.
-- Playlist, liked media, liked channels and history management.
-- Playback coordination and the media cache.
-- The notification center.
+Contains shared models, abstractions, and infrastructure used across application projects.
 
 ### Nativefy.Engine
 
-The YouTube layer. It wraps TubeSharp and exposes Nativefy-shaped models to the app through a single `NativefyEngine`.
+Contains the YouTube-related functionality built around TubeSharp, separating metadata retrieval from the application interfaces.
 
-| Engine | Responsibility |
-|---|---|
-| `SearchEngine` | Search for videos, playlists and channels |
-| `PlaylistEngine` | Playlist details and paged playlist videos |
-| `ChannelEngine` | Channel info, Home shelves and paged Videos |
-| `FeedEngine` | Builds the Home feed from search queries |
+### Nativefy
 
-It targets metadata only. Stream download is handled in the app by yt-dlp, not by the engine.
+The Windows application, built with WinUI 3.
 
-### Nativefy.Test
+### Nativefy.Avalonia
 
-A small console project for exercising the engine by hand (channel, videos, and so on).
+The Android application, built with Avalonia UI.
 
----
+## YouTube Integration
 
-## Playback Pipeline
+Nativefy uses [TubeSharp](https://github.com/boba1010/TubeSharp), a .NET library built around YouTube's InnerTube interface.
 
-```text
-          YouTube (InnerTube)
-                  |
-            TubeSharp
-                  |
-                  v
-          Nativefy.Engine
-        (metadata, models)
-                  |
-                  v
-         PlaybackController
-                  |
-                  v
-             MediaLoader
-                  |
-                  v
-        StreamingBackend ---> MediaCache
-           (yt-dlp)         (cache hit: skip download)
-                  |
-                  v
-        Windows MediaPlayer
-```
+Starting with version `26.11.8.0-alpha`, Nativefy moved away from YouTubeExplode and adopted TubeSharp.
 
-`MediaLoader` reports each stage (loading, downloading, progress, downloaded, opening, opened, failed, cancelled). The player bar turns those reports into UI state and notification-center entries.
+This migration provides access to richer YouTube metadata while allowing Nativefy to keep its own application logic separate from the underlying data retrieval implementation.
 
-### Progressive Playlist Loading
+Media extraction is handled through `yt-dlp`.
 
-Playlists are loaded in pages instead of all at once.
+## Local Data and Storage
 
-1. The first page of playlist items is fetched.
-2. Playback can begin right away.
-3. Further pages are requested with continuation tokens as needed.
+Nativefy keeps user-specific application data on the local device.
 
-Media that fails to load is reported without stopping the rest of the playlist.
+The Windows application uses local JSON storage for persistent data such as history and application state.
 
----
+Media caching is handled locally through the application's media infrastructure.
 
-## Local Data Storage
-
-Nativefy stores its data as JSON files, serialized with source-generated `System.Text.Json` for AOT compatibility. There is no database server and no SQL.
-
-Everything lives under `%LOCALAPPDATA%\Nativefy`:
-
-| File / folder | Contents |
-|---|---|
-| `nativefy.config` | Settings (cache size, duplicate cleanup, browser) |
-| `nativefy.userplaylists` | Your playlists |
-| `nativefy.userlikedmedia` | Liked Media |
-| `nativefy.userlikedchannels` | Liked Channels |
-| `nativefy.userhistory` | Watch history |
-| `nativefy.searchqueries` | Saved search queries |
-| `Videos/` | Media cache and its index |
-
----
-
-## Project Structure
+The Windows video cache is stored under:
 
 ```text
-Nativefy/
-├── Nativefy/                  # WinUI 3 app
-│   ├── Views/                 # Pages (Home, Search, Channel, Playlist, History, Settings, ...)
-│   ├── ViewModels/
-│   ├── Models/                # Media, notifications, sidebar models
-│   ├── Services/              # Local metadata, feed, playback backend, media cache
-│   ├── Playback/              # PlaybackController, session, navigator
-│   ├── Controls/              # LibraryNavigationView, PlaybackControlBar, ambient visuals, ...
-│   ├── Messages/              # Messenger messages (navigation, notifications, ...)
-│   ├── DbContexts/            # Local JSON data provider
-│   ├── Settings/              # Config
-│   └── ...
-│
-├── Nativefy.Engine/           # TubeSharp-backed YouTube layer
-│   ├── SearchEngine.cs
-│   ├── PlaylistEngine.cs
-│   ├── ChannelEngine.cs
-│   ├── FeedEngine.cs
-│   └── ...
-│
-├── Nativefy.Test/             # Manual engine test console
-│
-└── Nativefy.slnx
+%LocalAppData%\Nativefy\Videos
 ```
 
----
+## Development
 
-## Design Philosophy
+Nativefy is developed primarily in C# using the .NET ecosystem.
 
-**1. Privacy first**
+The repository contains multiple application and infrastructure projects, allowing shared functionality to remain separate from platform-specific UI implementations.
 
-No Nativefy backend, no accounts, no tracking infrastructure.
+### Building from Source
 
-**2. Local-first**
-
-Personal organization and application data belong on the user's device.
-
-**3. Native performance**
-
-Built with C# and WinUI 3 and published with Native AOT, rather than wrapping a web app in a desktop shell.
-
-**4. A real YouTube experience**
-
-Rich metadata (channels, avatars, banners, views, upload dates) so Nativefy feels like YouTube, without needing a YouTube account.
-
-**5. Simplicity**
-
-No Nativefy account, no Nativefy cloud service, and no unnecessary infrastructure.
-
----
-
-## Building from Source
-
-### Requirements
-
-- Windows 10 (1809) or later; Windows 11 recommended
-- Visual Studio with the WinUI / Windows App SDK workload
-- .NET 11 SDK
-- Windows SDK 10.0.26100
-
-### Build
-
-Clone the repository:
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/boba1010/Nativefy.git
 ```
 
-Open `Nativefy.slnx` in Visual Studio and build the solution. TubeSharp is restored from NuGet; yt-dlp is bundled with the app project.
+2. Open the solution in Visual Studio.
+3. Restore the NuGet packages.
+4. Select the desired application project and target platform.
+5. Build and run the application.
 
-> Nativefy is in alpha, and TubeSharp is in early access, so expect things to change.
+The Windows application requires the Windows development workload and the appropriate Windows App SDK tooling.
 
----
+## License
 
-**Nativefy — Your media, your device, your experience.**``code``
+See the [LICENSE](https://github.com/boba1010/Nativefy/blob/Nativefy-main/LICENSE.txt)
