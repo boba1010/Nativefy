@@ -7,7 +7,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:icons="using:FluentIcons.Avalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:media="using:Nativefy.Shared.Models.Media"
     xmlns:vm="using:Nativefy.Shared.ViewModels"
     mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
     x:DataType="vm:PlaylistViewModel"
@@ -49,8 +48,7 @@
                             </TextBlock>
 
                             <Button
-                                HorizontalAlignment="Stretch" 
-                                Background="{DynamicResource SystemAccentColor}"
+                                Classes="PlayButton"
                                 CommandParameter="{Binding Playlist.Id}"
                                 Command="{Binding PlayPlaylistCommand}">
                                 <Button.Resources>

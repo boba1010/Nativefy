@@ -1,0 +1,20 @@
+<UserControl 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:converters="using:Nativefy.Avalonia.Converters"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Nativefy.Avalonia.Views.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="Nativefy.Avalonia.Views.Controls.ChannelVideosView"
+    x:Name="This">
+
+    <UserControl.Resources>
+        <converters:VideosTabConvertor x:Key="VideosTabConvertor" />
+    </UserControl.Resources>
+
+    <local:VideosView
+        Videos="{Binding #This.Videos, Mode=OneWay}"
+        IsVisible="{Binding #This.Tab, Mode=OneWay, Converter={StaticResource VideosTabConvertor}}"
+        PlayItem="VideosView_PlayClicked"/>
+</UserControl>

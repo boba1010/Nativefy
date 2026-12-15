@@ -55,8 +55,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="5">
                                     <Button
                                         MinWidth="200"
-                                        HorizontalAlignment="Stretch" 
-                                        Background="{DynamicResource SystemAccentColor}"
+                                        Classes="PlayButton"
                                         CommandParameter="{Binding Id}"
                                         Command="{Binding PlayPlaylistCommand}">
                                         <Button.Resources>

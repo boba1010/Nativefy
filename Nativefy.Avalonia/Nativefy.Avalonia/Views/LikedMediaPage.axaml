@@ -1,0 +1,59 @@
+<ContentPage 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:Nativefy.Avalonia.Views.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:icons="using:FluentIcons.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Nativefy.Shared.ViewModels"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:DataType="vm:LikedMediaViewModel"
+    x:Class="Nativefy.Avalonia.Views.LikedMediaPage"
+    Background="Transparent">
+
+    <ScrollViewer>
+        <Border Padding="0, 0, 0, 75">
+            <StackPanel Spacing="15">
+                <Border Grid.Row="0" Padding="12" Background="{DynamicResource LayerFillColorAltBrush}">
+                    <Grid RowSpacing="20" x:Name="PlaylistSideView" RowDefinitions="Auto, *">
+                        <Border
+                            ClipToBounds="True"
+                            Width="320" Height="180"
+                            CornerRadius="12" 
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"/>
+
+                        <StackPanel Grid.Row="1" Spacing="10">
+                            <TextBlock TextWrapping="Wrap" Text="Liked Media" FontSize="32"/>
+
+                            <TextBlock FontSize="14" Foreground="LightGray">
+                                <Run Text="{Binding ItemsCount}" />
+                                <Run Text="items" />
+                                <Run Text="•" />
+                                <Run Text="{Binding FormattedDuration}" />
+                            </TextBlock>
+
+                            <Button
+                                Classes="PlayButton"
+                                CommandParameter="{Binding Playlist.Id}"
+                                Command="{Binding PlayPlaylistCommand}">
+                                <Button.Resources>
+                                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{DynamicResource SystemAccentColorDark1}"/>
+                                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{DynamicResource SystemAccentColorDark2}"/>
+                                </Button.Resources>
+
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <icons:SymbolIcon Symbol="Play" />
+                                    <TextBlock Text="Play" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>                    
+                </Border>
+
+                <controls:PlaylistVideosView Videos="{Binding Items}" PlayItem="PlaylistVideosView_PlayItem" Grid.Row="1" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</ContentPage>

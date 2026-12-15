@@ -1,0 +1,169 @@
+<ContentPage 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:asyncImageLoader="using:AsyncImageLoader"
+    xmlns:channels="using:Nativefy.Engine.Channels"
+    xmlns:controls="using:Nativefy.Avalonia.Views.Controls"
+    xmlns:facontrols="using:FluentAvalonia.UI.Controls"
+    xmlns:converters="using:Nativefy.Avalonia.Converters"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Nativefy.Shared.ViewModels"
+    x:DataType="vm:ChannelViewModel"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="Nativefy.Avalonia.Views.ChannelPage">
+
+    <ContentPage.Resources>
+        <converters:BoolToStringConverter x:Key="BoolToString"/>
+    </ContentPage.Resources>
+
+    <ScrollViewer>
+        <Grid>
+            <facontrols:FAProgressRing Width="64" Height="64" IsVisible="{Binding IsLoading}"/>
+
+            <Border Padding="10">
+                <Grid RowSpacing="30" IsVisible="{Binding IsNotLoading}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border HorizontalAlignment="Left">
+                        <Grid RowSpacing="15" ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Border 
+                                Grid.ColumnSpan="2" 
+                                CornerRadius="8"
+                                Background="{DynamicResource CardBackgroundFillColorDefault}" 
+                                HorizontalAlignment="Stretch"
+                                Height="110">
+                                <Image 
+                                    asyncImageLoader:ImageLoader.Source="{Binding BannerUrl}"
+                                    Stretch="UniformToFill"
+                                    HorizontalAlignment="Center"/>
+                            </Border>
+
+                            <Border
+                                Grid.Row="1"
+                                Width="80" Height="80"
+                                VerticalAlignment="Bottom"
+                                CornerRadius="40"
+                                ClipToBounds="True"
+                                Background="#25FFFFFF">
+                                <Image
+                                    Stretch="UniformToFill"
+                                    asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+                            </Border>
+
+                            <StackPanel Spacing="5" Grid.Row="1" Grid.Column="1">
+                                <TextBlock
+                                    VerticalAlignment="Top" 
+                                    Margin="0, 20, 0, 0" 
+                                    FontSize="20"
+                                    FontWeight="Bold"
+                                    Text="{Binding Title}" />
+
+                                <TextBlock Text="{Binding Handle}" FontSize="12" />
+
+                                <TextBlock>
+                                    <Run Text="{Binding Subscribers}" FontSize="12" />
+                                    <Run Text="•" FontSize="12" />
+                                    <Run Text="{Binding VideoCount}" FontSize="12" />
+                                </TextBlock>
+                            </StackPanel>
+                            
+                            <Button
+                                Grid.Row="2"
+                                Grid.ColumnSpan="2"
+                                Click="Description_Click"
+                                Padding="5"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch"
+                                Background="Transparent" 
+                                BorderThickness="0"
+                                Tag="{Binding Description, Mode=OneWay}">
+                                <TextBlock
+                                    Text="{Binding Description, Mode=OneWay}"
+                                    TextTrimming="CharacterEllipsis"
+                                    MaxLines="2"
+                                    TextWrapping="Wrap" />
+                            </Button>
+                            
+                            <Button
+                                Grid.Row="3"
+                                Grid.ColumnSpan="2"
+                                HorizontalAlignment="Stretch"
+                                Content="{Binding IsChannelLiked, Mode=OneWay, Converter={StaticResource BoolToString}}"
+                                VerticalAlignment="Bottom" 
+                                CornerRadius="12" 
+                                Command="{Binding ToggleLikeChannelCommand}" />
+                        </Grid>
+                    </Border>
+
+                    <ItemsRepeater Grid.Row="1" ItemsSource="{Binding Tabs, Mode=OneWay}">
+                        <ItemsRepeater.Layout>
+                            <StackLayout Orientation="Horizontal" Spacing="8" />
+                        </ItemsRepeater.Layout>
+
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="channels:ChannelTab">
+                                <RadioButton
+                                    Height="40"
+                                    Content="{Binding Title}"
+                                    IsChecked="{Binding IsSelected}"
+                                    IsCheckedChanged="Tab_Changed"
+                                    Tag="{Binding}"
+                                    Classes="PillRadioButton" />
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+
+                    <Border Padding="0, 0, 0, 75">
+                        <Grid RowSpacing="15" HorizontalAlignment="Stretch" Grid.Row="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <controls:ChannelVideosView 
+                                PlayClick="Play_Clicked"
+                                Tab="{Binding Tab}"
+                                Videos="{Binding Videos}" />
+
+                            <controls:ChannelHomeView 
+                                PlayClick="Play_Clicked"
+                                Tab="{Binding Tab}" 
+                                Shelves="{Binding Shelves}" />
+
+                            <Button
+                                Command="{Binding LoadMoreCommand}" 
+                                Grid.Row="1" Content="More"
+                                HorizontalAlignment="Stretch"
+                                IsVisible="{Binding CanLoadMore}" />
+
+                            <facontrols:FAProgressRing 
+                                IsIndeterminate="True"
+                                IsVisible="{Binding IsMoreLoading}" 
+                                Grid.Row="1"
+                                HorizontalAlignment="Center" 
+                                Width="64" Height="64" />
+                        </Grid>                    
+                    </Border>
+                </Grid>                
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</ContentPage>

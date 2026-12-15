@@ -1,0 +1,142 @@
+<UserControl 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:asyncImageLoader="using:AsyncImageLoader"
+    xmlns:channels="using:Nativefy.Engine.Channels"
+    xmlns:converters="using:Nativefy.Avalonia.Converters"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Nativefy.Engine.Playable"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="Nativefy.Avalonia.Views.Controls.ChannelHomeView"
+    x:Name="This">
+
+    <UserControl.Resources>
+        <converters:HomeTabConvertor x:Key="HomeTabConvertor" />
+        <converters:DurationConverter x:Key="DurationConverter" />
+    </UserControl.Resources>
+
+    <ItemsControl 
+        IsVisible="{Binding #This.Tab, Mode=OneWay, Converter={StaticResource HomeTabConvertor}}" 
+        ItemsSource="{Binding #This.Shelves, Mode=OneWay}">
+
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Spacing="10" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="channels:ChannelHomeShelf">
+                <StackPanel Spacing="15">
+                    <StackPanel>
+                        <TextBlock
+                            Text="{Binding Title}"
+                            FontSize="24"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap"/>
+                        <TextBlock
+                            Text="{Binding Subtitle}"
+                            Foreground="LightGray"
+                            TextWrapping="Wrap"
+                            TextTrimming="CharacterEllipsis"
+                            MaxLines="2"
+                            MaxWidth="1000"
+                            HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <ScrollViewer
+                        VerticalScrollBarVisibility="Hidden" 
+                        HorizontalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Videos}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="10" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:PlayableVideo">
+                                    <Button 
+                                        Width="360" Height="300"
+                                        VerticalAlignment="Stretch" 
+                                        HorizontalAlignment="Stretch" 
+                                        HorizontalContentAlignment="Stretch"
+                                        VerticalContentAlignment="Stretch"
+                                        Tag="{Binding Id}" Padding="10"
+                                        Click="Play_Clicked">
+                                        <Grid VerticalAlignment="Center" RowSpacing="6" ColumnSpacing="8">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Grid Grid.Row="0" Grid.ColumnSpan="3">
+                                                <Viewbox Stretch="Uniform">
+                                                    <Border Width="16" Height="9" />
+                                                </Viewbox>
+
+                                                <Image 
+                                                    Stretch="UniformToFill"
+                                                    HorizontalAlignment="Stretch" 
+                                                    VerticalAlignment="Stretch" 
+                                                    asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+
+                                                <Border 
+                                                    VerticalAlignment="Bottom" 
+                                                    HorizontalAlignment="Left" 
+                                                    Background="Black"
+                                                    Margin="5"
+                                                    Padding="4,2"
+                                                    CornerRadius="4">
+                                                    <TextBlock Text="{Binding Duration, Converter={StaticResource DurationConverter}}" />
+                                                </Border>
+                                            </Grid>
+
+                                            <Border
+                                                Grid.Row="1" Grid.Column="0"
+                                                Width="32" Height="32"
+                                                VerticalAlignment="Top"
+                                                CornerRadius="16"
+                                                ClipToBounds="True"
+                                                Background="#25FFFFFF">
+                                                <Image
+                                                    Stretch="UniformToFill"
+                                                    asyncImageLoader:ImageLoader.Source="{Binding AuthorImageUrl}" />
+                                            </Border>
+
+                                            <StackPanel Grid.Row="1" Grid.Column="1">
+                                                <TextBlock 
+                                                    Text="{Binding Title}"
+                                                    MaxLines="2"
+                                                    TextWrapping="Wrap"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    FontSize="14" />
+
+                                                <TextBlock 
+                                                    TextWrapping="Wrap"
+                                                    Opacity="0.75"
+                                                    FontSize="12">
+                                                    <Run Text="{Binding Author}" />
+                                                    <Run Text="•" />
+                                                    <Run Text="{Binding Views}" />
+                                                    <Run Text="•" />
+                                                    <Run Text="{Binding UploadDate}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </DataTemplate>            
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

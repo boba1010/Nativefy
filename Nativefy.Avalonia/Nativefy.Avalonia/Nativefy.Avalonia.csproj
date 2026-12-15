@@ -33,4 +33,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Nativefy.Shared\Nativefy.Shared.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Views\LikedMediaPage.axaml.cs">
+      <DependentUpon>LikedMediaPage.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
 </Project>

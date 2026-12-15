@@ -28,7 +28,7 @@ public partial class MainView : UserControl
         RadioButton? target = e.SourcePageType switch
         {
             var t when t == typeof(HomePage) => HomeNav,
-            //var t when t == typeof(LikedMediaPage) => LikedMediaNav,
+            var t when t == typeof(LikedMediaPage) => LikedMediaNav,
             //var t when t == typeof(LikedChannelsPage) => LikedChannelsNav,
             var t when t == typeof(PlaylistsPage) => PlaylistsNav,
             var t when t == typeof(HistoryPage) => HistoryNav,
@@ -100,7 +100,7 @@ public partial class MainView : UserControl
         Type? targetPage = radioButton.Tag switch
         {
             "Home" => typeof(HomePage),
-            //"LikedMedia" => typeof(LikedMediaPage),
+            "LikedMedia" => typeof(LikedMediaPage),
             //"LikedChannels" => typeof(LikedChannelsPage),
             "Playlists" => typeof(PlaylistsPage),
             "History" => typeof(HistoryPage),

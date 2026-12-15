@@ -90,8 +90,8 @@ public partial class SearchPage : FAPage
                 }));
             }
         }
-        //else if (result is Channel channel && Navigation is not null)
-        //    await Navigation.PushAsync(new ChannelPage(channel.Id));
+        else if (result is Channel channel)
+            Frame.Navigate(typeof(ChannelPage), channel.Id);
     }
 
     private void Like_Click(object? sender, RoutedEventArgs e)
