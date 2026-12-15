@@ -29,7 +29,7 @@ public partial class MainView : UserControl
         {
             var t when t == typeof(HomePage) => HomeNav,
             var t when t == typeof(LikedMediaPage) => LikedMediaNav,
-            //var t when t == typeof(LikedChannelsPage) => LikedChannelsNav,
+            var t when t == typeof(LikedChannelsPage) => LikedChannelsNav,
             var t when t == typeof(PlaylistsPage) => PlaylistsNav,
             var t when t == typeof(HistoryPage) => HistoryNav,
             _ => null // Sub-pages like VideoPlayerPage or ChannelPage uncheck all tabs
@@ -101,7 +101,7 @@ public partial class MainView : UserControl
         {
             "Home" => typeof(HomePage),
             "LikedMedia" => typeof(LikedMediaPage),
-            //"LikedChannels" => typeof(LikedChannelsPage),
+            "LikedChannels" => typeof(LikedChannelsPage),
             "Playlists" => typeof(PlaylistsPage),
             "History" => typeof(HistoryPage),
             _ => null

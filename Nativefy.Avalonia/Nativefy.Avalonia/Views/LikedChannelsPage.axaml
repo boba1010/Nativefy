@@ -1,0 +1,80 @@
+<ContentPage 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:asyncImageLoader="using:AsyncImageLoader"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Nativefy.Shared.ViewModels"
+    xmlns:models="using:Nativefy.Shared.Models.Media"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:DataType="vm:LikedChannelsViewModel"
+    x:Class="Nativefy.Avalonia.Views.LikedChannelsPage">
+
+    <ScrollViewer Padding="10">
+        <Border Padding="0, 0, 0, 75">
+            <Grid RowSpacing="15" RowDefinitions="Auto, *">
+                <TextBlock Text="Liked Channels" FontSize="30"/>
+
+                <ItemsRepeater Grid.Row="1" ItemsSource="{Binding Channels, Mode=OneWay}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Spacing="10" />
+                    </ItemsRepeater.Layout>
+
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="models:Channel">
+                            <Button 
+                                Click="LikedChannel_Click"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                CornerRadius="12"
+                                Tag="{Binding Id}">
+
+                                <Border Padding="10">
+                                    <Grid ColumnSpacing="12" Height="120" ColumnDefinitions="Auto, *">
+                                        <Border
+                                            Width="80" Height="80"
+                                            CornerRadius="40"
+                                            ClipToBounds="True"
+                                            Background="#25FFFFFF">
+                                            <Image
+                                                Stretch="UniformToFill"
+                                                asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" Spacing="5">
+                                            <TextBlock Text="{Binding Title}" FontSize="18" />
+
+                                            <TextBlock Opacity=".75">
+                                                <Run Text="{Binding Handle}" FontSize="14"/>
+                                                <Run Text="•" FontSize="14"/>
+                                                <Run Text="{Binding Subscribers}" FontSize="14"/>
+                                            </TextBlock>
+                                            
+                                            <TextBlock
+                                                Text="{Binding Description}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="Wrap"
+                                                Opacity=".75"
+                                                MaxLines="2" FontSize="14" />
+                                        </StackPanel>
+
+                                        <Button 
+                                            Grid.Column="1"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center"
+                                            Click="Unlike_Click"
+                                            Tag="{Binding Id}"
+                                            Classes="InversedHeartHoverButton"/>
+                                    </Grid>                                    
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>                
+            </Grid>            
+        </Border>
+    </ScrollViewer>
+</ContentPage>

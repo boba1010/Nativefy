@@ -131,8 +131,8 @@
                         </ItemsRepeater.ItemTemplate>
                     </ItemsRepeater>
 
-                    <Border Padding="0, 0, 0, 75">
-                        <Grid RowSpacing="15" HorizontalAlignment="Stretch" Grid.Row="2">
+                    <Border Padding="0, 0, 0, 75" Grid.Row="2">
+                        <Grid RowSpacing="15" HorizontalAlignment="Stretch">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="Auto" />
