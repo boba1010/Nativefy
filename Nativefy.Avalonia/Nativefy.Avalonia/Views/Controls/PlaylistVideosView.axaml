@@ -1,0 +1,92 @@
+<UserControl 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:asyncImageLoader="using:AsyncImageLoader"
+    xmlns:converters="using:Nativefy.Avalonia.Converters"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:media="using:Nativefy.Shared.Models.Media"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="Nativefy.Avalonia.Views.Controls.PlaylistVideosView"
+    x:Name="This"
+    Background="Transparent">
+
+    <UserControl.Resources>
+        <converters:ImageUrlFallbackConverter x:Key="ImageFallback" />
+        <converters:DurationConverter x:Key="DurationConverter" />
+    </UserControl.Resources>
+
+    <ItemsControl
+        x:Name="VideosControl"
+        ItemsSource="{Binding #This.Videos}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Spacing="5"/>
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="media:MediaItem">
+                <Button 
+                    Padding="6" 
+                    CornerRadius="14"
+                    MaxHeight="115"
+                    Tag="{Binding}" 
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    HorizontalAlignment="Stretch" 
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"
+                    Click="Video_ItemInvoked">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+
+                    <Grid MinWidth="120" HorizontalAlignment="Left" ClipToBounds="True">
+                        <Border ClipToBounds="True" CornerRadius="8">
+                            <Image
+                                Stretch="Uniform"
+                                asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+                        </Border>
+
+                        <Border
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Left"
+                            Background="Black"
+                            Margin="5, 5"
+                            Padding="4,1"
+                            CornerRadius="4">
+                            <TextBlock 
+                                Text="{Binding Duration, Converter={StaticResource DurationConverter}}"
+                                Foreground="White"
+                                FontSize="12" />
+                        </Border>
+                    </Grid>  
+
+                    <StackPanel HorizontalAlignment="Left" Grid.Column="1" Spacing="2">
+                        <TextBlock
+                            Text="{Binding Title}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap"
+                            MaxLines="3"
+                            LineHeight="18"
+                            FontSize="14" />
+
+                        <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Author}" Opacity=".80" FontSize="12" />
+
+                        <TextBlock
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap"
+                            MaxLines="1"
+                            LineHeight="16"
+                            FontSize="12"
+                            Opacity="0.75">
+                            <Run Text="{Binding Views}" />
+                            <Run Text=" • " />
+                            <Run Text="{Binding UploadDate}" />
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+            </Button>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

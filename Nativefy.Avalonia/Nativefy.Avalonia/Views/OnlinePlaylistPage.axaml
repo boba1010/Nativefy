@@ -79,35 +79,29 @@
                         </Grid>                    
                     </Border>
 
-                    <Border Padding="10" Grid.Row="1">
-                        <Grid RowSpacing="8">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="*" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
+                    <Grid RowSpacing="8" Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
 
-                            <controls:VideosView
-                                EnableLikeButton="True"
-                                Videos="{Binding Items}"
-                                LikeItem="VideosView_LikeClicked"
-                                PlayItem="VideosView_PlayClicked"/>
+                        <controls:PlaylistVideosView Videos="{Binding Items}" PlayItem="VideosView_PlayClicked"/>
 
-                            <Button 
-                                Grid.Row="1" 
-                                HorizontalAlignment="Stretch" 
-                                HorizontalContentAlignment="Center"
-                                Content="More" 
-                                Command="{Binding LoadMoreCommand}" 
-                                IsVisible="{Binding CanLoadMore}" />
+                        <Button 
+                            Grid.Row="1" 
+                            HorizontalAlignment="Stretch" 
+                            HorizontalContentAlignment="Center"
+                            Content="More" 
+                            Command="{Binding LoadMoreCommand}" 
+                            IsVisible="{Binding CanLoadMore}" />
 
-                            <ProgressBar 
-                                Grid.Row="1"
-                                IsIndeterminate="True"
-                                IsVisible="{Binding IsMoreLoading}" 
-                                HorizontalAlignment="Center" 
-                                Width="64" Height="64" />
-                        </Grid>
-                    </Border>
+                        <ProgressBar 
+                            Grid.Row="1"
+                            IsIndeterminate="True"
+                            IsVisible="{Binding IsMoreLoading}" 
+                            HorizontalAlignment="Center" 
+                            Width="64" Height="64" />
+                    </Grid>
                 </StackPanel>                
             </Border>
         </ScrollViewer>
