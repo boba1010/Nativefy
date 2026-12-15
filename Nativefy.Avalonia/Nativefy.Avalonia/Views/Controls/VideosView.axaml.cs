@@ -55,9 +55,9 @@ public partial class VideosView : UserControl
             throw new InvalidOperationException("Like and Unlike cannot be enabled at the same time");
     }
 
-    private void ResultsControl_SizeChanged(object? sender, SizeChangedEventArgs e)
+    private void VideosControl_SizeChanged(object? sender, SizeChangedEventArgs e)
     {
-        if (ResultsControl.ItemsPanelRoot is not UniformGrid panel)
+        if (VideosControl.ItemsPanelRoot is not UniformGrid panel)
             return;
 
         var width = e.NewSize.Width;
@@ -70,7 +70,7 @@ public partial class VideosView : UserControl
         };
     }
 
-    private async void Result_ItemInvoked(object? sender, RoutedEventArgs e)
+    private async void Video_ItemInvoked(object? sender, RoutedEventArgs e)
     {
         var item = (sender as Button)?.Tag as MediaItem;
         PlayItem?.Invoke(item);

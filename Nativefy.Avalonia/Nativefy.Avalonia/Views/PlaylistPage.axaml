@@ -7,25 +7,24 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:icons="using:FluentIcons.Avalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    xmlns:media="using:Nativefy.Shared.Models.Media"
     xmlns:vm="using:Nativefy.Shared.ViewModels"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
     x:DataType="vm:PlaylistViewModel"
     x:Class="Nativefy.Avalonia.Views.PlaylistPage"
-    Background="Transparent"
-    NavigationPage.HasNavigationBar="False">
+    Background="Transparent">
 
     <ContentPage.Resources>
         <converters:PlaylistDurationConverter x:Key="PlaylistDurationConverter" />
+        <converters:ImageUrlFallbackConverter x:Key="ImageFallback" />
+        <converters:DurationConverter x:Key="DurationConverter" />
     </ContentPage.Resources>
 
     <ScrollViewer Padding="10">
         <Border Padding="0, 0, 0, 75">
-            <Grid RowSpacing="15" IsVisible="{Binding IsNotLoading}" RowDefinitions="Auto,*">
-                <Border Grid.Row="0" Padding="12">
-                    <Grid
-                        MinHeight="400" RowSpacing="20"
-                        Background="{DynamicResource LayerFillColorAltBrush}"
-                        x:Name="PlaylistSideView">
+            <StackPanel Spacing="15">
+                <Border Grid.Row="0" Padding="12" Background="{DynamicResource LayerFillColorAltBrush}">
+                    <Grid RowSpacing="20" x:Name="PlaylistSideView">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
@@ -33,13 +32,12 @@
 
                         <Border
                             ClipToBounds="True"
-                            MinWidth="360" MaxHeight="400"
-                            MaxWidth=""
+                            Width="320" Height="180"
                             CornerRadius="12" 
                             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Top">
-                            <Image Stretch="Uniform" asyncImageLoader:ImageLoader.Source="{Binding Playlist.ImageUrl}" />
+                            <Image Stretch="UniformToFill" asyncImageLoader:ImageLoader.Source="{Binding Playlist.ImageUrl}" />
                         </Border>
 
                         <StackPanel Grid.Row="1" Spacing="10">
@@ -49,11 +47,10 @@
                                 <Run Text="{Binding Items.Count}" />
                                 <Run Text="items" />
                                 <Run Text="•" />
-                                <Run Text="{Binding Playlist.Items, Converter={StaticResource PlaylistDurationConverter}}" />
+                                <Run Text="{Binding Items, Converter={StaticResource PlaylistDurationConverter}}" />
                             </TextBlock>
 
                             <Button
-                                MinWidth="200"
                                 HorizontalAlignment="Stretch" 
                                 Background="{DynamicResource SystemAccentColor}"
                                 CommandParameter="{Binding Playlist.Id}"
@@ -73,13 +70,81 @@
                 </Border>
 
                 <Border Padding="10" Grid.Row="1">
-                    <controls:VideosView
-                        EnableLikeButton="True"
-                        Videos="{Binding Items}"
-                        LikeItem="VideosView_LikeItem"
-                        PlayItem="VideosView_PlayItem"/>
+                    <ItemsControl
+                        x:Name="VideosControl"
+                        ItemsSource="{Binding Items}"
+                        SizeChanged="VideosControl_SizeChanged">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="8"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="media:MediaItem">
+                                <Button 
+                                    Padding="6" 
+                                    MaxHeight="115"
+                                    Tag="{Binding}" 
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    HorizontalAlignment="Stretch" 
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    Click="Play_Click">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+
+                                    <Grid MinWidth="120" HorizontalAlignment="Left" ClipToBounds="True">
+                                        <Border ClipToBounds="True" CornerRadius="8">
+                                            <Image
+                                                Stretch="Uniform"
+                                                asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+                                        </Border>
+
+                                        <Border
+                                            VerticalAlignment="Bottom"
+                                            HorizontalAlignment="Left"
+                                            Background="Black"
+                                            Margin="5, 5"
+                                            Padding="4,1"
+                                            CornerRadius="4">
+                                            <TextBlock 
+                                                Text="{Binding Duration, Converter={StaticResource DurationConverter}}"
+                                                Foreground="White"
+                                                FontSize="12" />
+                                        </Border>
+                                    </Grid>  
+
+                                    <StackPanel HorizontalAlignment="Left" Grid.Column="1" Spacing="2">
+                                        <TextBlock
+                                            Text="{Binding Title}"
+                                            TextTrimming="CharacterEllipsis"
+                                            TextWrapping="Wrap"
+                                            MaxLines="3"
+                                            LineHeight="18"
+                                            FontSize="14" />
+
+                                        <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Author}" Opacity=".80" FontSize="12" />
+
+                                        <TextBlock
+                                            TextTrimming="CharacterEllipsis"
+                                            TextWrapping="NoWrap"
+                                            MaxLines="1"
+                                            LineHeight="16"
+                                            FontSize="12"
+                                            Opacity="0.75">
+                                            <Run Text="{Binding Views}" />
+                                            <Run Text=" • " />
+                                            <Run Text="{Binding UploadDate}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </Border>
-            </Grid>
+            </StackPanel>
         </Border>
     </ScrollViewer>
 </ContentPage>

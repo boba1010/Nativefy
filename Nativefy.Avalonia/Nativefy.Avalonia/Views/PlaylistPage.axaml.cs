@@ -1,3 +1,6 @@
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
 using FluentAvalonia.UI.Navigation;
 using Nativefy.Avalonia.Helpers;
 using Nativefy.Shared.Models.Media;
@@ -32,15 +35,27 @@ public partial class PlaylistPage : FAPage
         }
     }
 
-    private void VideosView_LikeItem(MediaItem? item)
+    private void VideosControl_SizeChanged(object? sender, SizeChangedEventArgs e)
     {
-        if (item is not null)
-            ViewModel.LikeMedia(item.Id);
+        if (VideosControl.ItemsPanelRoot is not UniformGrid panel)
+            return;
+
+        var width = e.NewSize.Width;
+
+        panel.Columns = width switch
+        {
+            < 600 => 1,
+            < 1050 => 2,
+            _ => 3
+        };
     }
 
-    private void VideosView_PlayItem(MediaItem? item)
+    private void Play_Click(object? sender, RoutedEventArgs e)
     {
-        if (item is not null)
-            ViewModel.PlayItem(item);
+        var item = (sender as Button)?.Tag as MediaItem;
+        if (item is null)
+            return;
+
+        ViewModel.PlayItem(item);
     }
 }

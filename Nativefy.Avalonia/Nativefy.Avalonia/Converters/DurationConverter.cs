@@ -19,7 +19,7 @@ public class DurationConverter : IValueConverter
 public class PlaylistDurationConverter : IValueConverter
 {
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-        => value is List<MediaItem> items ? DurationHelper.FormatTotalDuration(items) : "invalid";
+        => value is IEnumerable<MediaItem> items ? DurationHelper.FormatTotalDuration(items) : "invalid";
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         => throw new NotImplementedException();

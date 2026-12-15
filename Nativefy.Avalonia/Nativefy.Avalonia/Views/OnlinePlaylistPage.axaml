@@ -24,12 +24,9 @@
 
         <ScrollViewer Padding="10">
             <Border Padding="0, 0, 0, 75">
-                <Grid RowSpacing="15" IsVisible="{Binding IsNotLoading}" RowDefinitions="Auto,*">
-                    <Border Grid.Row="0" Padding="12">
-                        <Grid
-                            MinHeight="400" RowSpacing="20"
-                            Background="{DynamicResource LayerFillColorAltBrush}"
-                            x:Name="PlaylistSideView">
+                <StackPanel Spacing="15" IsVisible="{Binding IsNotLoading}">
+                    <Border Grid.Row="0" Padding="12" Background="{DynamicResource LayerFillColorAltBrush}">
+                        <Grid RowSpacing="20" x:Name="PlaylistSideView">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
@@ -37,13 +34,12 @@
 
                             <Border
                                 ClipToBounds="True"
-                                MinWidth="360" MaxHeight="400"
-                                MaxWidth=""
+                                Width="320" Height="180"
                                 CornerRadius="12" 
                                 Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Top">
-                                <Image Stretch="Uniform" asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
+                                <Image Stretch="UniformToFill" asyncImageLoader:ImageLoader.Source="{Binding ImageUrl}" />
                             </Border>
 
                             <StackPanel Grid.Row="1" Spacing="10">
@@ -112,7 +108,7 @@
                                 Width="64" Height="64" />
                         </Grid>
                     </Border>
-                </Grid>                
+                </StackPanel>                
             </Border>
         </ScrollViewer>
     </Grid>

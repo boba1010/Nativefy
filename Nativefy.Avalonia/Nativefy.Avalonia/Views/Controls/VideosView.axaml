@@ -18,9 +18,9 @@
     </UserControl.Resources>
 
     <ItemsControl
-        x:Name="ResultsControl"
+        x:Name="VideosControl"
         ItemsSource="{Binding #This.Videos}"
-        SizeChanged="ResultsControl_SizeChanged">
+        SizeChanged="VideosControl_SizeChanged">
         <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
                 <UniformGrid
@@ -34,7 +34,7 @@
             <DataTemplate x:DataType="media:MediaItem">
                 <Button 
                     Padding="10" 
-                    Click="Result_ItemInvoked" 
+                    Click="Video_ItemInvoked" 
                     Tag="{Binding}" 
                     HorizontalAlignment="Stretch" 
                     HorizontalContentAlignment="Stretch"
