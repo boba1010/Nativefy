@@ -1,12 +1,11 @@
 ﻿using Android.App;
 using Android.Content.PM;
-using Avalonia;
 using Avalonia.Android;
 
 namespace Nativefy.Avalonia.Android;
 
 [Activity(
-    Label = "Nativefy.Avalonia.Android",
+    Label = "Nativefy",
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@drawable/icon",
     MainLauncher = true,
