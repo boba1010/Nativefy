@@ -31,7 +31,7 @@ public partial class ChannelPage : FAPage
         }
         catch (Exception ex)
         {
-            await ErrorHelpers.ShowErrorDialogAsync("Error", ex.ToString());
+            await DialogHelpers.ShowErrorDialogAsync("Error", ex.ToString(), visual: this);
         }
     }
 
@@ -40,18 +40,10 @@ public partial class ChannelPage : FAPage
         ViewModel.Play(id);
     }
 
-    private void Description_Click(object sender, RoutedEventArgs e)
+    private async void Description_Click(object sender, RoutedEventArgs e)
     {
         var description = (sender as Button)?.Tag;
-
-        var dialog = new FAContentDialog
-        {
-            Content = description,
-            Title = ViewModel.Title,
-            PrimaryButtonText = "Close",
-        };
-
-        _ = dialog.ShowAsync();
+        await DialogHelpers.ShowContentDialogAsync(ViewModel.Title, description, "Close", visual: this);
     }
 
     private void Tab_Changed(object sender, RoutedEventArgs e)

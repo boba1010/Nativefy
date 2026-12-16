@@ -39,7 +39,7 @@ public partial class SearchPage : FAPage
         }
         catch (Exception ex)
         {
-            await ErrorHelpers.ShowErrorDialogAsync("Error", ex.ToString());
+            await DialogHelpers.ShowErrorDialogAsync("Error", ex.ToString(), visual: this);
         }
     }
 

@@ -9,9 +9,9 @@
     x:Class="Nativefy.Avalonia.MainView">
 
     <ExperimentalAcrylicBorder Material="{StaticResource AppAcrylicMaterial}">
-        <Grid RowDefinitions="30,Auto,*,Auto">
-            <Border Padding="10" Grid.Row="1">
-                <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+        <Grid RowDefinitions="Auto,*,Auto">
+            <Border Padding="10">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
                     <Button
                         x:Name="BackButton"
                         Grid.Column="0"
@@ -62,11 +62,11 @@
                 </Grid>            
             </Border>
 
-            <controls:FAFrame x:Name="RootFrame" Grid.Row="2" Grid.RowSpan="2" />
+            <controls:FAFrame x:Name="RootFrame" Grid.Row="1" Grid.RowSpan="2" />
 
             <Border
                 x:Name="BottomNavBarRoot"
-                Grid.Row="3"
+                Grid.Row="2"
                 Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
                 BorderBrush="{DynamicResource SolidBackgroundFillColorBaseBrush}"
                 BorderThickness="1"

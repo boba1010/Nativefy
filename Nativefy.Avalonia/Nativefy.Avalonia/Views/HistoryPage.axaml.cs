@@ -26,16 +26,9 @@ public partial class HistoryPage : FAPage
         Loaded += HistoryPage_Loaded;
     }
 
-    private async void HistoryPage_Loaded(object? sender, RoutedEventArgs e)
+    private void HistoryPage_Loaded(object? sender, RoutedEventArgs e)
     {
-        try
-        {
-            ViewModel.LoadHistory();
-        }
-        catch (Exception ex)
-        {
-            await ErrorHelpers.ShowErrorDialogAsync("Error", ex.ToString());
-        }
+        ViewModel.LoadHistory();
     }
 
     private void HistoryControl_SizeChanged(object? sender, SizeChangedEventArgs e)
@@ -53,7 +46,7 @@ public partial class HistoryPage : FAPage
         };
     }
 
-    private async void Result_ItemInvoked(object? sender, RoutedEventArgs e)
+    private void Result_ItemInvoked(object? sender, RoutedEventArgs e)
     {
         var result = (sender as Button)?.Tag as ISearchResult;
 

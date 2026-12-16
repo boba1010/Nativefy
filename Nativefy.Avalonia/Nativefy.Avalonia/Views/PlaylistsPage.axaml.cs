@@ -28,14 +28,7 @@ public partial class PlaylistsPage : FAPage
 
     private async void PlaylistsPage_Loaded(object? sender, RoutedEventArgs e)
     {
-        try
-        {
-            ViewModel.LoadPlaylists();
-        }
-        catch (Exception ex)
-        {
-            await ErrorHelpers.ShowErrorDialogAsync("Error", ex.ToString());
-        }
+        ViewModel.LoadPlaylists();
     }
 
     private void PlaylistsControl_SizeChanged(object? sender, SizeChangedEventArgs e)
@@ -57,10 +50,9 @@ public partial class PlaylistsPage : FAPage
     {
         var tag = (sender as Button)?.Tag;
 
-        var playlist = tag as Playlist;
-        if (playlist is null)
+        if (tag is not Playlist playlist)
         {
-            await ErrorHelpers.ShowErrorDialogAsync("Something wrong has happened", "");
+            await DialogHelpers.ShowErrorDialogAsync("Something wrong has happened", "", visual: this);
             return;
         }
 
@@ -77,7 +69,10 @@ public partial class PlaylistsPage : FAPage
     {
         var dialog = new NewPlaylistDialog();
 
-        var result = await dialog.ShowAsync();
+        FAContentDialogResult result = FAContentDialogResult.None;
+
+        if (TopLevel.GetTopLevel(this) is TopLevel topLevel)
+            result = await dialog.ShowAsync(topLevel);
 
         return result == FAContentDialogResult.Primary ? dialog.Playlist : null;
     }
@@ -102,15 +97,8 @@ public partial class PlaylistsPage : FAPage
         if (string.IsNullOrEmpty(playlistTitle))
             return;
 
-        var deleteDialog = new FAContentDialog
-        {
-            Title = "Are you sure you want to delete this playlist?",
-            Content = $"Playlist: {playlistTitle}",
-            PrimaryButtonText = "Delete",
-            SecondaryButtonText = "Cancel"
-        };
+       var result = await DialogHelpers.ShowContentDialogAsync("Are you sure you want to delete this playlist?", $"Playlist: {playlistTitle}", "Delete", "Cancel", visual: this);
 
-        var result = await deleteDialog.ShowAsync();
         if (result is FAContentDialogResult.Secondary)
             return;
 
@@ -133,15 +121,8 @@ public partial class PlaylistsPage : FAPage
             Text = playlistTitle
         };
 
-        var deleteDialog = new FAContentDialog
-        {
-            Title = "Rename playlist",
-            Content = titleBox,
-            PrimaryButtonText = "Save",
-            SecondaryButtonText = "Cancel"
-        };
+        var result = await DialogHelpers.ShowContentDialogAsync("Rename Playlist", titleBox, "Save", "Cancel", visual: this);
 
-        var result = await deleteDialog.ShowAsync();
         if (result is FAContentDialogResult.Secondary)
             return;
 
