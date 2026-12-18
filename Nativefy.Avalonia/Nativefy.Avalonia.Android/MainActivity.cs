@@ -1,6 +1,8 @@
 ﻿using Android.App;
 using Android.Content.PM;
+using Android.OS;
 using Avalonia.Android;
+using LibVLCSharp.Shared;
 
 namespace Nativefy.Avalonia.Android;
 
@@ -12,4 +14,9 @@ namespace Nativefy.Avalonia.Android;
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
 public class MainActivity : AvaloniaMainActivity
 {
+    protected override void OnCreate(Bundle? savedInstanceState)
+    {
+        Core.Initialize();
+        base.OnCreate(savedInstanceState);
+    }
 }

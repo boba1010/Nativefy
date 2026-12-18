@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Nativefy.Avalonia.Playback;
 using Nativefy.Avalonia.ViewModels;
 using Nativefy.Engine.DI;
 using Nativefy.Shared.DI;
@@ -29,9 +30,13 @@ public static class AppServices
         services.AddNativefyEngine();
         services.AddNativefyServices();
         services.AddNativefyViewModels();
+        services.AddSingleton<MediaLoader>();
+        services.AddSingleton<PlaybackController>();
+        services.AddSingleton<PlaybackMediaController>();
 
         services.AddTransient<HomeViewModel>();
         services.AddTransient<PlaylistsViewModel>();
+        services.AddSingleton<PlayerViewModel>();
 
         services.AddTransient<MainWindow>();
         services.AddTransient<MainView>();
