@@ -1,29 +1,41 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <RootNamespace>Nativefy.Avalonia</RootNamespace>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>net11.0-android</TargetFramework>
-    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
-    <Nullable>enable</Nullable>
-    <ApplicationId>com.MetalStudio.Nativefy</ApplicationId>
-    <ApplicationVersion>261203</ApplicationVersion>
-    <ApplicationDisplayVersion>26.12.3-ea</ApplicationDisplayVersion>
-    <AndroidPackageFormat>apk</AndroidPackageFormat>
-    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
-  </PropertyGroup>
+	<PropertyGroup>
+		<RootNamespace>Nativefy.Avalonia</RootNamespace>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net11.0-android</TargetFramework>
+		<SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+		<Nullable>enable</Nullable>
+		<ApplicationId>com.MetalStudio.Nativefy</ApplicationId>
+		<ApplicationVersion>261203</ApplicationVersion>
+		<ApplicationDisplayVersion>26.12.3-ea</ApplicationDisplayVersion>
+		<AndroidPackageFormat>apk</AndroidPackageFormat>
+		<AndroidEnableProfiledAot>false</AndroidEnableProfiledAot> 
+	</PropertyGroup>
 
-  <ItemGroup>
-    <AndroidResource Include="Icon.png">
-      <Link>Resources\drawable\Icon.png</Link>
-    </AndroidResource>
-  </ItemGroup>
+	<ItemGroup>
+		<AndroidResource Include="Icon.png">
+			<Link>Resources\drawable\Icon.png</Link>
+		</AndroidResource>
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Avalonia.Android" Version="$(AvaloniaVersion)" />
-    <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.2" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Avalonia.Android" Version="$(AvaloniaVersion)" />
+		<PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.2" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Nativefy.Avalonia\Nativefy.Avalonia.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Nativefy.Avalonia\Nativefy.Avalonia.csproj" />
+	</ItemGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<AndroidEnableProfiledAot>true</AndroidEnableProfiledAot>
+		<AndroidKeyStore>true</AndroidKeyStore>
+		<AndroidSigningKeyStore>C:\Users\Boba\nativefy.keystore</AndroidSigningKeyStore>
+		<AndroidSigningKeyAlias>nativefy</AndroidSigningKeyAlias>
+		<AndroidSigningKeyPass>$(NATIVEFY_KEY_PASS)</AndroidSigningKeyPass>
+		<AndroidSigningStorePass>$(NATIVEFY_KEY_PASS)</AndroidSigningStorePass>
+		<RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>full</TrimMode>
+	</PropertyGroup>
 </Project>

@@ -57,6 +57,15 @@ public partial class MainView : UserControl
         }
     }
 
+    private void Notifications_Click(object? sender, RoutedEventArgs e)
+    {
+    }
+
+    private void Settings_Click(object? sender, RoutedEventArgs e)
+    {
+        RootFrame.Navigate(typeof(SettingsPage));
+    }
+
     private async void SearchBox_KeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter)

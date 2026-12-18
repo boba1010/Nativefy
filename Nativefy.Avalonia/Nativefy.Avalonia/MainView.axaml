@@ -32,32 +32,30 @@
                         PlaceholderText="What do you want to play?"
                         KeyDown="SearchBox_KeyDown" />
 
-                    <Button
-                        Grid.Column="2"
-                        Background="Transparent"
-                        BorderBrush="Transparent"
-                        Padding="5,8"
-                        Width="40"
-                        Height="35"
-                        HorizontalContentAlignment="Stretch">
-                        <Grid>
-                            <!-- Notification Bell Icon -->
-                            <icons:SymbolIcon Symbol="Alert" Width="18" Height="20"/>
+                    <Button Grid.Column="2" Background="Transparent" BorderBrush="Transparent" Padding="5,8" Width="40" Height="35">
+                        <icons:SymbolIcon Symbol="MoreVertical" Width="18" Height="20"/>
 
-                            <!-- Badge -->
-                            <Border 
-                                Background="{DynamicResource SystemAccentColor}"
-                                CornerRadius="8"
-                                Width="15" Height="15"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Bottom">
-                                <TextBlock 
-                                    Text="5" FontSize="10" 
-                                    Foreground="White"
-                                    HorizontalAlignment="Center" 
-                                    VerticalAlignment="Center" />
-                            </Border>
-                        </Grid>
+                        <Button.Flyout>
+                            <controls:FAMenuFlyout>
+                                <controls:FAMenuFlyoutItem 
+                                    Tag="Notifications"
+                                    Click="Notifications_Click" 
+                                    Text="Notifications">
+                                    <controls:FAMenuFlyoutItem.IconSource>
+                                        <controls:FASymbolIconSource Symbol="Alert" />
+                                    </controls:FAMenuFlyoutItem.IconSource>
+                                </controls:FAMenuFlyoutItem>
+
+                                <controls:FAMenuFlyoutItem 
+                                    Tag="Settings"
+                                    Click="Settings_Click" 
+                                    Text="Settings">
+                                    <controls:FAMenuFlyoutItem.IconSource>
+                                        <controls:FASymbolIconSource Symbol="Settings" />
+                                    </controls:FAMenuFlyoutItem.IconSource>
+                                </controls:FAMenuFlyoutItem>
+                            </controls:FAMenuFlyout>
+                        </Button.Flyout>
                     </Button>
                 </Grid>            
             </Border>

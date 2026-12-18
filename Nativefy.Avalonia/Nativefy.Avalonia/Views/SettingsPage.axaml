@@ -1,0 +1,383 @@
+<ContentPage 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Nativefy.Shared.ViewModels"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:DataType="vm:SettingsViewModel"
+    x:Class="Nativefy.Avalonia.Views.SettingsPage">
+
+    <ContentPage.Styles>
+        <!-- Settings card -->
+        <Style Selector="Border.settings-card">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemControlForegroundBaseLowBrush}"/>
+        </Style>
+
+        <Style Selector="TextBlock.card-title">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style Selector="TextBlock.card-description">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Opacity" Value="0.65"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style Selector="Expander.settings-expander">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+    </ContentPage.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border Padding="0, 0, 0, 65">
+            <StackPanel Spacing="24" Margin="32">
+
+                <!-- Header -->
+                <StackPanel Spacing="4">
+                    <TextBlock
+                        Text="Settings"
+                        FontSize="32"
+                        FontWeight="SemiBold"/>
+
+                    <TextBlock
+                        Text="Customize your Nativefy experience."
+                        Opacity="0.65"/>
+                </StackPanel>
+
+                <!-- Playback -->
+                <TextBlock Text="Playback" FontSize="20" FontWeight="SemiBold"/>
+
+                <Expander Classes="settings-expander" IsExpanded="False">
+                    <Expander.Header>
+                        <Border Padding="10">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Playback" FontWeight="SemiBold" FontSize="16"/>
+                                <TextBlock 
+                                    Text="Video and audio playback preferences"
+                                    Opacity="0.65"
+                                    FontSize="12"/>
+                            </StackPanel>
+                        </Border>
+                    </Expander.Header>
+
+                    <StackPanel Spacing="10">
+                        <Border Classes="settings-card">
+                            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Default video quality" Classes="card-title"/>
+                                    <TextBlock
+                                        Text="Preferred resolution for video playback."
+                                        Classes="card-description"/>
+                                </StackPanel>
+
+                                <ComboBox 
+                                    Grid.Column="1"
+                                    Width="150"
+                                    IsEnabled="False"
+                                    SelectedIndex="2">
+                                    <ComboBoxItem Content="144p"/>
+                                    <ComboBoxItem Content="240p"/>
+                                    <ComboBoxItem Content="360p"/>
+                                    <ComboBoxItem Content="480p"/>
+                                    <ComboBoxItem Content="720p"/>
+                                    <ComboBoxItem Content="1080p"/>
+                                    <ComboBoxItem Content="1440p"/>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+
+                        <Border Classes="settings-card">
+                            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Select your browser" Classes="card-title"/>
+                                    <TextBlock
+                                        Text="Selecting a browser allows Nativefy to use its cookies and may help prevent playback errors."
+                                        Classes="card-description"/>
+                                </StackPanel>
+
+                                <ComboBox 
+                                    Grid.Column="1"
+                                    Width="200"
+                                    ItemsSource="{Binding Browsers}"
+                                    SelectedItem="{Binding SelectedBrowser, Mode=TwoWay}"/>
+                            </Grid>
+                        </Border>
+
+                    </StackPanel>
+                </Expander>
+
+                <!-- Storage -->
+                <TextBlock Text="Storage" FontSize="20" FontWeight="SemiBold"/>
+
+                <Expander Classes="settings-expander" IsExpanded="False">
+                    <Expander.Header>
+                        <Border Padding="10">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Media cache" FontWeight="SemiBold" FontSize="16"/>
+                                <TextBlock
+                                    Text="Manage how much disk space Nativefy can use."
+                                    Opacity="0.65"
+                                    FontSize="12"/>
+                            </StackPanel>
+                        </Border>
+                    </Expander.Header>
+
+                    <StackPanel Spacing="8">
+                        <Border Classes="settings-card">
+                            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Cache size" Classes="card-title"/>
+                                    <TextBlock
+                                        Text="Maximum disk space reserved for cached media."
+                                        Classes="card-description"/>
+                                </StackPanel>
+
+                                <StackPanel 
+                                    Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="12"
+                                    VerticalAlignment="Center">
+
+                                    <TextBlock
+                                        Text="{Binding MediaCacheSize}"
+                                        VerticalAlignment="Center"
+                                        MinWidth="35"
+                                        TextAlignment="Right"/>
+
+                                    <Slider
+                                        Width="180"
+                                        Minimum="{Binding MinMediaCacheSize}"
+                                        Maximum="{Binding MaxMediaCacheSize}"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"
+                                        Value="{Binding MediaCacheSize, Mode=TwoWay}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Classes="settings-card">
+                            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                <StackPanel Spacing="4">
+                                    <TextBlock
+                                        Text="Delete duplicate videos with different resolutions"
+                                        Classes="card-title"/>
+                                    <TextBlock
+                                        Text="Automatically remove older cached copies when you watch the same video in a different quality to save disk space."
+                                        Classes="card-description"/>
+                                </StackPanel>
+
+                                <ToggleSwitch
+                                    Grid.Column="1"
+                                    IsChecked="{Binding DeleteDuplicateVideosWithDifferentResolutions, Mode=TwoWay}"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Expander>
+
+                <!-- History & Privacy -->
+                <TextBlock Text="History &amp; Privacy" FontSize="20" FontWeight="SemiBold"/>
+
+                <StackPanel>
+                    <Expander Classes="settings-expander" IsExpanded="False">
+                        <Expander.Header>
+                            <Border Padding="10">
+                                <StackPanel Spacing="4">
+                                    <TextBlock 
+                                        Text="History"
+                                        FontWeight="SemiBold"
+                                        FontSize="16"/>
+                                    <TextBlock
+                                        Text="Manage your watch and search history."
+                                        Opacity="0.65"
+                                        FontSize="12"/>
+                                </StackPanel>
+                            </Border>
+                        </Expander.Header>
+
+                        <StackPanel Spacing="8">
+                            <Border Classes="settings-card">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Watch history" Classes="card-title"/>
+                                        <TextBlock
+                                            Text="Clear your recently watched videos and playlists."
+                                            Classes="card-description"/>
+                                    </StackPanel>
+
+                                    <Button 
+                                        Grid.Column="1"
+                                        Content="Clear"
+                                        Command="{Binding ClearWatchedHistoryCommand}"/>
+                                </Grid>
+                            </Border>
+
+                            <Border Classes="settings-card">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Search history" Classes="card-title"/>
+                                        <TextBlock
+                                            Text="Clear your previously entered search queries."
+                                            Classes="card-description"/>
+                                    </StackPanel>
+
+                                    <Button 
+                                        Grid.Column="1"
+                                        Content="Clear"
+                                        Command="{Binding ClearSearchHistoryCommand}"/>
+                                </Grid>
+                            </Border>
+
+                            <Border Classes="settings-card">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Clear all history" Classes="card-title"/>
+                                        <TextBlock
+                                            Text="Permanently clear all your watch and search history."
+                                            Classes="card-description"/>
+                                    </StackPanel>
+
+                                    <Button 
+                                        Grid.Column="1"
+                                        Content="Clear all"
+                                        Command="{Binding ClearHistoryCommand}"/>
+                                </Grid>
+                            </Border>
+
+                        </StackPanel>
+                    </Expander>
+
+                    <!-- Privacy -->
+                    <Expander Classes="settings-expander" IsExpanded="False">
+                        <Expander.Header>
+                            <Border Padding="10">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Privacy" FontWeight="SemiBold" FontSize="16"/>
+                                    <TextBlock
+                                        Text="Your data and privacy on Nativefy."
+                                        Opacity="0.65"
+                                        FontSize="12"/>
+                                </StackPanel>
+                            </Border>
+                        </Expander.Header>
+
+                        <StackPanel Spacing="8">
+                            <Border Classes="settings-card">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Local data storage" Classes="card-title"/>
+                                    <TextBlock
+                                        Text="Your history, playlists, and personal data are stored locally on your device."
+                                        Classes="card-description"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="settings-card">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="No Nativefy account" Classes="card-title"/>
+                                    <TextBlock
+                                        Text="Nativefy does not require an account or store your personal data on Nativefy servers."
+                                        Classes="card-description"/>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </Expander>                    
+                </StackPanel>
+
+                <!-- Feed -->
+                <TextBlock Text="Feed" FontSize="20" FontWeight="SemiBold"/>
+
+                <Expander Padding="10" Classes="settings-expander" IsExpanded="False">
+                    <Expander.Header>
+                        <Border Padding="10">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Feed" FontWeight="SemiBold" FontSize="16"/>
+                                <TextBlock
+                                    Text="Manage the search history used to personalize your discovery feed."
+                                    Opacity="0.65"
+                                    FontSize="12"/>
+                            </StackPanel>
+                        </Border>
+                    </Expander.Header>
+
+                    <Border Classes="settings-card">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Search history" Classes="card-title"/>
+                                <TextBlock Text="Clear your previously entered search queries." Classes="card-description"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="1" Content="Clear" Command="{Binding ClearSearchCommand}"/>
+                        </Grid>
+                    </Border>
+                </Expander>
+
+                <!-- About -->
+                <TextBlock Text="About" FontSize="20" FontWeight="SemiBold"/>
+
+                <Expander Classes="settings-expander" IsExpanded="True">
+                    <Expander.Header>
+                        <Border Padding="10">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Nativefy" FontWeight="SemiBold" FontSize="16"/>
+                                <TextBlock
+                                    Text="YouTube, without signing in."
+                                    Opacity="0.65"
+                                    FontSize="12"/>
+                            </StackPanel>
+                        </Border>
+                    </Expander.Header>
+
+                    <StackPanel Spacing="8">
+
+                        <Border Classes="settings-card">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Version" Classes="card-title"/>
+
+                                <TextBlock 
+                                    Grid.Column="1"
+                                    Text="26.12.4-EA"
+                                    Opacity="0.65"
+                                    VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Classes="settings-card">
+                            <Button 
+                                Background="Transparent" 
+                                BorderBrush="Transparent" 
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch" 
+                                Padding="0"
+                                Click="OnGitHubClick">
+                                <StackPanel Spacing="4" HorizontalAlignment="Left">
+                                    <TextBlock
+                                        Text="Source code &amp; releases"
+                                        FontWeight="SemiBold"/>
+                                    <TextBlock
+                                        Text="View updates, report issues, or contribute on GitHub."
+                                        FontSize="12"
+                                        Opacity="0.65"
+                                        TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Button>
+                        </Border>
+
+                    </StackPanel>
+                </Expander>
+
+                <!-- Save -->
+                <Button
+                    HorizontalAlignment="Stretch"
+                    Content="Save settings"
+                    Command="{Binding SaveConfigCommand}"/>
+            </StackPanel>            
+        </Border>
+    </ScrollViewer>
+</ContentPage>
