@@ -9,6 +9,8 @@ namespace Nativefy.Avalonia.Views;
 
 public partial class MediaPlayerPage : FAPage
 {
+    private IVideoSurface? _videoSurface;
+
     public static Action<bool>? OnFullscreenOrientationRequested { get; set; }
 
     public PlayerViewModel ViewModel { get; } = null!;
@@ -35,21 +37,34 @@ public partial class MediaPlayerPage : FAPage
             var player = AppServices.GetService<IMediaPlayer>();
             var surfaceFactory = AppServices.GetService<IVideoSurfaceFactory>();
 
-            VideoHostContainer.Child = surfaceFactory.CreateVideoView(
+            _videoSurface = surfaceFactory.CreateVideoView(
                 player,
+                true,
                 onTogglePlay: ViewModel.PlayPause,
                 onPrevious: ViewModel.SkipBackward,
                 onNext: ViewModel.SkipForward,
                 onFullscreen: ExitFullScreen);
+
+            _videoSurface.Title = ViewModel.ItemTitle;
+            VideoHostContainer.Child = _videoSurface.View;
+
+            ViewModel.PropertyChanged += ViewModel_PropertyChanged;
         }
+    }
+
+    private void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PlayerViewModel.ItemTitle) && _videoSurface is not null)
+            _videoSurface.Title = ViewModel.ItemTitle;
     }
 
     private void MediaPlayerPage_Unloaded(object? sender, RoutedEventArgs e)
     {
+        ViewModel.PropertyChanged -= ViewModel_PropertyChanged;
         VideoHostContainer.Child = null;
+        _videoSurface = null;
 
         SetImmersiveMode(false);
-
         WeakReferenceMessenger.Default.Send(new PlayerBarVisiblityChangedMessage(true));
     }
 
@@ -59,7 +74,7 @@ public partial class MediaPlayerPage : FAPage
             Frame.GoBack();
     }
 
-    private void SetImmersiveMode(bool fullscreen)
+    private static void SetImmersiveMode(bool fullscreen)
     {
         OnFullscreenOrientationRequested?.Invoke(fullscreen);
     }

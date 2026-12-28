@@ -1,12 +1,12 @@
-﻿using Avalonia.Controls;
-using System;
+﻿using System;
 
 namespace Nativefy.Avalonia.Playback;
 
 public interface IVideoSurfaceFactory
 {
-    Control CreateVideoView(
+    IVideoSurface CreateVideoView(
         IMediaPlayer backend,
+        bool isFullscreen = false,
         Action? onPrevious = null,
         Action? onNext = null,
         Action? onTogglePlay = null,

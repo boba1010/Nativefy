@@ -44,12 +44,15 @@ public partial class MiniPlayerView : UserControl
         {
             var player = AppServices.GetService<IMediaPlayer>();
             var surfaceFactory = AppServices.GetService<IVideoSurfaceFactory>();
-            VideoHostContainer.Child = surfaceFactory.CreateVideoView(player, 
+
+            var surface = surfaceFactory.CreateVideoView(player,
                 onTogglePlay: ViewModel.PlayPause,
-                onPrevious: ViewModel.SkipBackward, 
+                onPrevious: ViewModel.SkipBackward,
                 onNext: ViewModel.SkipForward,
                 onClose: Close,
                 onFullscreen: Fullscreen);
+
+            VideoHostContainer.Child = surface.View;
         }
     }
 

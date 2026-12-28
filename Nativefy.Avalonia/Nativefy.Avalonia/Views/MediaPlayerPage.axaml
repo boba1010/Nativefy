@@ -9,42 +9,5 @@
     x:DataType="vm:PlayerViewModel"
     Background="Transparent">
 
-    <Grid RowDefinitions="*,Auto">
-        <!-- Row 0: Native TextureView + Top-Left Exit Fullscreen / Top-Right Close / Bottom Transport -->
-        <Border x:Name="VideoHostContainer" Grid.Row="0" Background="Black" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-
-        <!-- Row 1: Pure Avalonia Scrub Bar & Video Info (below native host = zero Z-order conflict) -->
-        <Border Grid.Row="1"
-                Background="#141414"
-                Padding="16,10,16,16">
-            <StackPanel Spacing="6">
-                <TextBlock Text="{Binding ItemTitle}"
-                           Foreground="White"
-                           FontSize="15"
-                           FontWeight="SemiBold"
-                           MaxLines="1"
-                           TextTrimming="CharacterEllipsis" />
-
-                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
-                    <TextBlock Grid.Column="0"
-                               Text="{Binding PositionText}"
-                               Foreground="#B3B3B3"
-                               FontSize="12"
-                               VerticalAlignment="Center" />
-
-                    <Slider Grid.Column="1"
-                            Minimum="0"
-                            Maximum="{Binding Duration}"
-                            Value="{Binding Position, Mode=TwoWay}"
-                            VerticalAlignment="Center" />
-
-                    <TextBlock Grid.Column="2"
-                               Text="{Binding DurationText}"
-                               Foreground="#B3B3B3"
-                               FontSize="12"
-                               VerticalAlignment="Center" />
-                </Grid>
-            </StackPanel>
-        </Border>
-    </Grid>
+    <Border x:Name="VideoHostContainer" Grid.Row="0" Background="Black" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
 </ContentPage>

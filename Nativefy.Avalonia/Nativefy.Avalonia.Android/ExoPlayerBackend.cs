@@ -57,6 +57,7 @@ public sealed class ExoPlayerMediaPlayer : Java.Lang.Object, IMediaPlayer, IPlay
     public TimeSpan Position => Player.CurrentPosition > 0 ? TimeSpan.FromMilliseconds(Player.CurrentPosition) : TimeSpan.Zero;
     public double Volume => Player.Volume;
     public bool IsPlaying => Player.IsPlaying;
+    public bool IsBuffering { get; private set; }
 
     public event Action? Playing;
     public event Action? Paused;
@@ -66,6 +67,7 @@ public sealed class ExoPlayerMediaPlayer : Java.Lang.Object, IMediaPlayer, IPlay
     public event Action? EOF;
     public event Action<TimeSpan>? PositionChanged;
     public event Action? SeekCompleted;
+    public event Action<bool>? BufferingChanged;
 
     public void AttachTextureView(TextureView view, AspectRatioFrameLayout container)
     {
@@ -186,6 +188,13 @@ public sealed class ExoPlayerMediaPlayer : Java.Lang.Object, IMediaPlayer, IPlay
 
     public void OnPlaybackStateChanged(int playbackState)
     {
+        var buffering = playbackState == StateBuffering;
+        if (IsBuffering != buffering)
+        {
+            IsBuffering = buffering;
+            BufferingChanged?.Invoke(buffering);
+        }
+
         switch (playbackState)
         {
             case StateReady:
