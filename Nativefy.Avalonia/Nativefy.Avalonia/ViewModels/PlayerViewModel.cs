@@ -16,10 +16,6 @@ namespace Nativefy.Avalonia.ViewModels;
 
 public enum DownloadStatus
 {
-    Downloading,
-
-    Downloaded,
-
     Failed,
 
     Canceled,
@@ -30,13 +26,10 @@ public sealed partial class PlayerViewModel : BaseViewModel
     private readonly Dispatcher _dispatcherQueue;
     private readonly IHistoryService _history;
 
-    private Notification _downloadedNotification = new() { Severity = Severity.Info };
-    private Notification _downloadProgressNotification = new() { Severity = Severity.Info };
-    private Notification _downloadFailedNotification = new() { Severity = Severity.Failure };
-    private Notification _downloadCanceledNotification = new() { Severity = Severity.Warning };
+    private Notification _failedNotification = new() { Severity = Severity.Failure };
+    private Notification _canceledNotification = new() { Severity = Severity.Warning };
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(PlayPauseGlyph))]
     [NotifyPropertyChangedFor(nameof(PlayPauseTooltip))]
     public partial bool IsPlaying { get; set; }
 
@@ -70,7 +63,6 @@ public sealed partial class PlayerViewModel : BaseViewModel
     public bool IsBackwardEnabled => QueueCount > 0 && CurrentIndex > 0;
     public string PositionText => TimeSpan.FromMilliseconds(Position).ToString(@"mm\:ss");
     public string DurationText => TimeSpan.FromMilliseconds(Duration).ToString(@"mm\:ss");
-    public string PlayPauseGlyph => IsPlaying ? "\uE769" : "\uE768";
     public string PlayPauseTooltip => IsPlaying ? "Pause" : "Play";
 
     public PlaybackController PlaybackController { get; }
@@ -151,63 +143,24 @@ public sealed partial class PlayerViewModel : BaseViewModel
                 {
                     switch (m.Stage)
                     {
-                        case MediaReportStage.Downloading:
-                            DownloadStatus = DownloadStatus.Downloading;
-                            DownloadProgress = 0;
-
-                            UpdateNotifications();
-
-                            _downloadProgressNotification.Title = $"Downloading '{ItemTitle}'";
-                            WeakReferenceMessenger.Default.Send(new NotificationMessage(_downloadProgressNotification));
-                            break;
-
-                        case MediaReportStage.DownloadProgress:
-                            if (m.Progress is not { } progress)
-                                break;
-
-                            DownloadProgress = progress.Percentage;
-                            DownloadSpeed = progress.BytesPerSecond is { } speed ? $"{speed / 1024 / 1024:F2} MB/s" : string.Empty;
-                            DownloadEta = progress.EstimatedRemaining is { } eta ? eta.ToString(@"mm\:ss") : string.Empty;
-
-                            var message = $"Progress: {progress.Percentage:F1}%\n";
-                            message += $"Speed: {DownloadSpeed}\n";
-                            message += $"ETA: {DownloadEta}";
-
-                            _downloadProgressNotification.Message = message;
-                            WeakReferenceMessenger.Default.Send(new NotificationMessage(_downloadProgressNotification));
-                            break;
-
-                        case MediaReportStage.Downloaded:
-                            DownloadStatus = DownloadStatus.Downloaded;
-                            DownloadProgress = 100;
-                            DownloadSpeed = string.Empty;
-                            DownloadEta = string.Empty;
-
-                            _downloadedNotification.Title = $"Downloaded '{ItemTitle}' Successfully";
-                            WeakReferenceMessenger.Default.Send(new NotificationMessage(_downloadedNotification));
-                            break;
-
-                        case MediaReportStage.Loaded:
-                            DownloadStatus = DownloadStatus.Downloaded;
-                            break;
-
                         case MediaReportStage.Cancelled:
                             DownloadStatus = DownloadStatus.Canceled;
                             DownloadProgress = 100;
                             DownloadSpeed = string.Empty;
                             DownloadEta = string.Empty;
 
-                            _downloadCanceledNotification.Title = $"Download '{ItemTitle}' Canceled";
-                            WeakReferenceMessenger.Default.Send(new NotificationMessage(_downloadCanceledNotification));
+                            _canceledNotification.Title = $"Download '{ItemTitle}' Canceled";
+                            WeakReferenceMessenger.Default.Send(new NotificationMessage(_canceledNotification));
                             break;
+
                         case MediaReportStage.Failed:
                             DownloadStatus = DownloadStatus.Failed;
                             DownloadProgress = 100;
                             DownloadSpeed = string.Empty;
                             DownloadEta = string.Empty;
 
-                            _downloadFailedNotification.Title = $"Download '{ItemTitle}' Failed";
-                            WeakReferenceMessenger.Default.Send(new NotificationMessage(_downloadFailedNotification));
+                            _failedNotification.Title = $"Download '{ItemTitle}' Failed";
+                            WeakReferenceMessenger.Default.Send(new NotificationMessage(_failedNotification));
                             break;
                     }
                 });
@@ -239,10 +192,8 @@ public sealed partial class PlayerViewModel : BaseViewModel
 
     private void UpdateNotifications()
     {
-        _downloadedNotification = new() { Severity = Severity.Success };
-        _downloadProgressNotification = new() { Severity = Severity.Info };
-        _downloadFailedNotification = new() { Severity = Severity.Failure };
-        _downloadCanceledNotification = new() { Severity = Severity.Warning };
+        _failedNotification = new() { Severity = Severity.Failure };
+        _canceledNotification = new() { Severity = Severity.Warning };
     }
 
     private static void Show()
@@ -279,7 +230,6 @@ public sealed partial class PlayerViewModel : BaseViewModel
     [RelayCommand]
     public void SkipBackward()
     {
-        DownloadStatus = DownloadStatus.Downloaded;
         PlaybackController.SkipPrevious();
     }
 
@@ -289,7 +239,6 @@ public sealed partial class PlayerViewModel : BaseViewModel
     [RelayCommand]
     public void SkipForward()
     {
-        DownloadStatus = DownloadStatus.Downloaded;
         PlaybackController.SkipNext();
     }
 

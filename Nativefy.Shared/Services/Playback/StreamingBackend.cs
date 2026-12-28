@@ -5,6 +5,8 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
+using YoutubeExplode;
+using YoutubeExplode.Videos.Streams;
 
 namespace Nativefy.Shared.Services.Playback;
 
@@ -38,6 +40,41 @@ public sealed class StreamingBackend : IStreamingBackend
         return true;
     }
 
+    public async Task<(string Video, string? Audio)> GetStreamInfo(string id, Resolution resolution, CancellationToken cancellationToken = default)
+    {
+        var youtube = new YoutubeClient();
+        var manifest = await youtube.Videos.Streams.GetManifestAsync(id);
+
+        var videos = manifest.GetVideoOnlyStreams();
+
+        var videoUrl = "";
+        var audioUrl = manifest.GetAudioOnlyStreams()?.GetWithHighestBitrate()?.Url;
+
+        foreach (var video in videos)
+        {
+            if (video.VideoResolution.Height == GetHeightFromResolution())
+                videoUrl = video.Url;
+        }
+
+        int GetHeightFromResolution()
+        {
+            return resolution switch
+            {
+                Resolution.Low144p => 144,
+                Resolution.Standard360p => 360,
+                Resolution.Standard480p => 480,
+                Resolution.HD720p => 720,
+                Resolution.FullHD1080p => 1080,
+                _ => -1,
+            };
+        }
+
+        if (string.IsNullOrEmpty(videoUrl))
+            throw new Exception($"Couldn't find any video with resolution: {GetHeightFromResolution()}");
+
+        return(videoUrl, audioUrl);
+    }
+
     public async Task<string> CreateSourceAsync(
         MediaItem item,
         Resolution resolution,
@@ -53,7 +90,6 @@ public sealed class StreamingBackend : IStreamingBackend
         if (videoPath is null)
         {
             videoPath = await DownloadAsync(item.Id, resolution, progress, cancellationToken);
-
             await _cache.RegisterAsync(item.Id, resolution, videoPath, CancellationToken.None);
         }
 

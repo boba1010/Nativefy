@@ -25,6 +25,11 @@ public partial class MainView : UserControl
     {
         BackButton.IsEnabled = RootFrame.CanGoBack;
 
+        if (e.SourcePageType != typeof(MediaPlayerPage))
+        {
+
+        }
+
         RadioButton? target = e.SourcePageType switch
         {
             var t when t == typeof(HomePage) => HomeNav,
@@ -118,5 +123,14 @@ public partial class MainView : UserControl
 
         if (targetPage is not null && RootFrame.CurrentSourcePageType != targetPage)
             RootFrame.Navigate(targetPage);
+    }
+
+    private void OnMiniPlayerClick()
+    {
+        if (RootFrame.CurrentSourcePageType == typeof(MediaPlayerPage))
+            return;
+
+        MiniPlayer.Close();
+        RootFrame.Navigate(typeof(MediaPlayerPage));
     }
 }

@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Avalonia.Models;
 using Nativefy.Shared.Models.Media;
-using Nativefy.Shared.Services.Playback;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -55,9 +54,6 @@ public sealed partial class PlaybackMediaController(MediaLoader loader) : IDispo
 
         try
         {
-            if (!await loader.Exists(item, Resolution.Standard360p, cts.Token))
-                Report(item, MediaReportStage.Downloading);
-
             var playbackItem = await LoadItemAsync(item, cts.Token);
 
             if (!OwnsLoad(cts))
@@ -83,29 +79,9 @@ public sealed partial class PlaybackMediaController(MediaLoader loader) : IDispo
 
     private async Task<PlaybackItem> LoadItemAsync(MediaItem item, CancellationToken cancellationToken)
     {
-        Report(item, MediaReportStage.Loading);
-
-        bool downloadStarted = false;
-
-        var progress = new InlineProgress<DownloadProgress>(value =>
-        {
-            if (!downloadStarted)
-            {
-                downloadStarted = true;
-                Report(item, MediaReportStage.Downloading);
-            }
-
-            Report(item, MediaReportStage.DownloadProgress, value);
-        });
-
-        var playbackItem = await loader.CreatePlaybackItemAsync(item, progress, cancellationToken: cancellationToken);
+        var playbackItem = await loader.CreatePlaybackItemAsync(item, cancellationToken: cancellationToken);
 
         cancellationToken.ThrowIfCancellationRequested();
-
-        if (downloadStarted)
-            Report(item, MediaReportStage.Downloaded);
-
-        Report(item, MediaReportStage.Loaded);
 
         return playbackItem;
     }
@@ -125,9 +101,9 @@ public sealed partial class PlaybackMediaController(MediaLoader loader) : IDispo
         }
     }
 
-    private static void Report(MediaItem item, MediaReportStage stage, DownloadProgress? progress = null, Exception? exception = null)
+    private static void Report(MediaItem item, MediaReportStage stage, Exception? exception = null)
     {
-        WeakReferenceMessenger.Default.Send(new MediaReportMessage(item, stage, progress, exception));
+        WeakReferenceMessenger.Default.Send(new MediaReportMessage(item, stage, Exception: exception));
     }
 
     public void Dispose()

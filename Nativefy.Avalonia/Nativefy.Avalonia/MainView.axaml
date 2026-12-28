@@ -1,6 +1,7 @@
 <UserControl 
     xmlns="https://github.com/avaloniaui"
-    xmlns:controls="using:FluentAvalonia.UI.Controls"
+    xmlns:controls="using:Nativefy.Avalonia.Views.Controls"
+    xmlns:facontrols="using:FluentAvalonia.UI.Controls"
     xmlns:icons="using:FluentIcons.Avalonia"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -36,31 +37,31 @@
                         <icons:SymbolIcon Symbol="MoreVertical" Width="18" Height="20"/>
 
                         <Button.Flyout>
-                            <controls:FAMenuFlyout>
-                                <controls:FAMenuFlyoutItem 
+                            <facontrols:FAMenuFlyout>
+                                <facontrols:FAMenuFlyoutItem 
                                     Tag="Notifications"
                                     Click="Notifications_Click" 
                                     Text="Notifications">
-                                    <controls:FAMenuFlyoutItem.IconSource>
-                                        <controls:FASymbolIconSource Symbol="Alert" />
-                                    </controls:FAMenuFlyoutItem.IconSource>
-                                </controls:FAMenuFlyoutItem>
+                                    <facontrols:FAMenuFlyoutItem.IconSource>
+                                        <facontrols:FASymbolIconSource Symbol="Alert" />
+                                    </facontrols:FAMenuFlyoutItem.IconSource>
+                                </facontrols:FAMenuFlyoutItem>
 
-                                <controls:FAMenuFlyoutItem 
+                                <facontrols:FAMenuFlyoutItem 
                                     Tag="Settings"
                                     Click="Settings_Click" 
                                     Text="Settings">
-                                    <controls:FAMenuFlyoutItem.IconSource>
-                                        <controls:FASymbolIconSource Symbol="Settings" />
-                                    </controls:FAMenuFlyoutItem.IconSource>
-                                </controls:FAMenuFlyoutItem>
-                            </controls:FAMenuFlyout>
+                                    <facontrols:FAMenuFlyoutItem.IconSource>
+                                        <facontrols:FASymbolIconSource Symbol="Settings" />
+                                    </facontrols:FAMenuFlyoutItem.IconSource>
+                                </facontrols:FAMenuFlyoutItem>
+                            </facontrols:FAMenuFlyout>
                         </Button.Flyout>
                     </Button>
                 </Grid>            
             </Border>
 
-            <controls:FAFrame x:Name="RootFrame" Grid.Row="1" Grid.RowSpan="2" />
+            <facontrols:FAFrame x:Name="RootFrame" Grid.Row="1" Grid.RowSpan="2" />
 
             <Border
                 x:Name="BottomNavBarRoot"
@@ -129,6 +130,16 @@
                     </RadioButton>
                 </Grid>
             </Border>
+
+            <controls:MiniPlayerView
+                x:Name="MiniPlayer"
+                Margin="10, 10, 10, 70" 
+                Grid.RowSpan="10" 
+                Grid.ColumnSpan="10"
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Bottom" 
+                IsVisible="False" 
+                MiniPlayerClick="OnMiniPlayerClick"/>
         </Grid>
     </ExperimentalAcrylicBorder>
 </UserControl>

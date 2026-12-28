@@ -1,8 +1,67 @@
 <UserControl 
     xmlns="https://github.com/avaloniaui"
+    xmlns:converters="using:Nativefy.Avalonia.Converters"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:facontrols="using:FluentAvalonia.UI.Controls"
+    xmlns:icons="using:FluentIcons.Avalonia"
+    xmlns:vm="using:Nativefy.Avalonia.ViewModels"
     mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:DataType="vm:PlayerViewModel"
     x:Class="Nativefy.Avalonia.Views.Controls.MiniPlayerView">
+
+    <UserControl.Resources>
+        <converters:PlayStateConverter x:Key="PlayStateConverter" />
+    </UserControl.Resources>
+
+    <ExperimentalAcrylicBorder Material="{StaticResource MiniPlayerAcrylicMaterial}" Width="160" Height="90">
+        <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#01000000" Tapped="MiniPlayerView_Tapped" Padding="4">
+            <Grid>
+                <Border x:Name="VideoHostContainer" Background="Black" />
+
+                <Button 
+                    Padding="3" 
+                    Background="Transparent" 
+                    BorderBrush="Transparent" 
+                    HorizontalAlignment="Right" 
+                    VerticalAlignment="Top"
+                    Click="Close_Click">
+                    <facontrols:FASymbolIcon Symbol="Cancel" />
+                </Button>
+
+                <Button
+                    Padding="5"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Left"
+                    IsEnabled="{Binding IsBackwardEnabled}"
+                    Command="{Binding SkipBackwardCommand}">
+                    <icons:SymbolIcon Symbol="Previous" />
+                </Button>
+
+                <Button
+                    Padding="5"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Center"
+                    Command="{Binding PlayPauseCommand}">
+                    <icons:SymbolIcon Symbol="{Binding IsPlaying, Converter={StaticResource PlayStateConverter}}" />
+                </Button>
+
+                <Button
+                    Padding="5"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Right"
+                    IsEnabled="{Binding IsForwardEnabled}"
+                    Command="{Binding SkipForwardCommand}">
+                    <icons:SymbolIcon Symbol="Next" />
+                </Button>
+            </Grid>
+        </Border>
+    </ExperimentalAcrylicBorder>
 </UserControl>

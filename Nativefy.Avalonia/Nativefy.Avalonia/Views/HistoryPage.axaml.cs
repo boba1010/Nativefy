@@ -7,8 +7,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Nativefy.Avalonia.Helpers;
 using Nativefy.Engine.Search;
 using Nativefy.Shared.Messages;
+using Nativefy.Shared.Models.Media;
 using Nativefy.Shared.ViewModels;
 using System;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Nativefy.Avalonia.Views;
 
@@ -48,25 +50,25 @@ public partial class HistoryPage : FAPage
 
     private void Result_ItemInvoked(object? sender, RoutedEventArgs e)
     {
-        var result = (sender as Button)?.Tag as ISearchResult;
+        var tag = (sender as Button)?.Tag;
 
-        if (result is IPlayableSearchResult playable)
+        if (tag is HistoryItem historyItem)
         {
-            if (playable is Playlist playlist && Navigation is not null)
+            if (historyItem is HistoryPlaylist playlist)
                 Frame.Navigate(typeof(PlaylistPage), playlist.Id);
-            else if (playable is Video video)
+            else if (historyItem is HistoryMediaItem media)
             {
                 WeakReferenceMessenger.Default.Send(new PlayItemMessage(new()
                 {
-                    Id = video.Id,
-                    Url = video.Url,
-                    Author = video.Author,
-                    Duration = video.Duration,
-                    ImageUrl = video.ImageUrl,
-                    Title = video.Title,
-                    AuthorImageUrl = video.AuthorImageUrl,
-                    UploadDate = video.PublishedTime,
-                    Views = video.Views,
+                    Id = media.Id,
+                    Url = media.Url,
+                    Author = media.Author,
+                    Duration = media.Duration,
+                    ImageUrl = media.ImageUrl,
+                    Title = media.Title,
+                    AuthorImageUrl = media.AuthorImageUrl,
+                    UploadDate = media.UploadDate,
+                    Views = media.Views,
                 }));
             }
         }

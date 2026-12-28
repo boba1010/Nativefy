@@ -11,6 +11,8 @@ public static class AppServices
 {
     public static IServiceProvider Services { get; private set; } = null!;
 
+    public static event Action<IServiceCollection>? ConfiguringServices;
+
     public static TService GetService<TService>() where TService : notnull
     {
         return Services.GetRequiredService<TService>();
@@ -21,6 +23,8 @@ public static class AppServices
         var services = new ServiceCollection();
 
         ConfigureServices(services);
+
+        ConfiguringServices?.Invoke(services);
 
         Services = services.BuildServiceProvider();
     }
@@ -33,6 +37,7 @@ public static class AppServices
         services.AddSingleton<MediaLoader>();
         services.AddSingleton<PlaybackController>();
         services.AddSingleton<PlaybackMediaController>();
+        services.AddSingleton<PlaybackSession>();
 
         services.AddTransient<HomeViewModel>();
         services.AddTransient<PlaylistsViewModel>();

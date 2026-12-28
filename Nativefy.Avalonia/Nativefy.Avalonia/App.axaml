@@ -16,6 +16,14 @@
             TintOpacity=".95"
             MaterialOpacity=".98" />
 
+        <ExperimentalAcrylicMaterial 
+            x:Key="MiniPlayerAcrylicMaterial"
+            BackgroundSource="Digger"
+            TintColor="#0c0c0c"
+            FallbackColor="#0c0c0c"
+            TintOpacity=".95"
+            MaterialOpacity=".98" />
+
         <LinearGradientBrush x:Key="AccentPillBorderBrush" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0.0" Color="{DynamicResource SystemAccentColorLight2}" />
             <GradientStop Offset="0.25" Color="{DynamicResource SystemAccentColor}" />

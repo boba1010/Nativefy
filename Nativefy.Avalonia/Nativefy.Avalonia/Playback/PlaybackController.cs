@@ -19,7 +19,7 @@ public sealed partial class PlaybackController : IDisposable
     private readonly PlaybackMediaController _mediaController;
     private readonly PlaylistNavigator _navigator = new();
     
-    public PlaybackSession Session { get; } = new();
+    public PlaybackSession Session { get; }
 
     public PlaybackContext Context { get; } = new();
 
@@ -43,8 +43,9 @@ public sealed partial class PlaybackController : IDisposable
     public event Action? QueueChanged;
     public event Action? SeekCompleted;
 
-    public PlaybackController(PlaybackMediaController mediaController)
+    public PlaybackController(PlaybackMediaController mediaController, PlaybackSession session)
     {
+        Session = session;
         _mediaController = mediaController;
 
         Session.CurrentItemChanged += OnCurrentItemChanged;
@@ -139,8 +140,6 @@ public sealed partial class PlaybackController : IDisposable
 
     private void ResetQueue()
     {
-        Pause();
-
         Session.ClearQueue();
         
         Context.CurrentItem = null;
@@ -226,7 +225,7 @@ public sealed partial class PlaybackController : IDisposable
         Session.Enqueue(playbackItem);
         QueueChanged?.Invoke();
 
-        Play();
+        Session.Play(playbackItem.AudioUrl, playbackItem.VideoUrl);
     }
 
     private void SetPlaying(bool value)

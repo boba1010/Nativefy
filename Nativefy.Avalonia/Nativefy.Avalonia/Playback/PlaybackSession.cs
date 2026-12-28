@@ -1,5 +1,4 @@
-﻿using LibVLCSharp.Shared;
-using Nativefy.Avalonia.Models;
+﻿using Nativefy.Avalonia.Models;
 using Nativefy.Shared.Models.Media;
 using System;
 using System.Diagnostics;
@@ -8,26 +7,22 @@ namespace Nativefy.Avalonia.Playback;
 
 public sealed partial class PlaybackSession : IDisposable
 {
-    private readonly LibVLC _libVlc;
-    private readonly bool _ownsLibVlc;
     private PlaybackItem? _currentItem;
     private bool _isSeeking;
     private bool _disposed;
+    private IMediaPlayer _player;
 
-    public MediaPlayer Player { get; }
     public PlaybackQueue Queue { get; } = new();
 
     public double Volume
     {
-        get => Math.Clamp(Player.Volume / 100.0, 0.0, 1.0);
-        set => Player.Volume = (int)Math.Round(Math.Clamp(value, 0.0, 1.0) * 100.0);
+        get => Math.Clamp(_player.Volume / 100.0, 0.0, 1.0);
+        set => _player.SetVolume((int)Math.Round(Math.Clamp(value, 0.0, 1.0) * 100.0));
     }
 
-    public bool IsPlaying => Player.IsPlaying;
+    public bool IsPlaying => _player.IsPlaying;
 
-    public TimeSpan NaturalDuration => Player.Length > 0
-        ? TimeSpan.FromMilliseconds(Player.Length)
-        : TimeSpan.Zero;
+    public TimeSpan NaturalDuration => _player.Duration;
 
     public event Action<MediaItem?>? CurrentItemChanged;
     public event Action? MediaOpened;
@@ -39,37 +34,31 @@ public sealed partial class PlaybackSession : IDisposable
     public event Action<TimeSpan>? DurationChanged;
     public event Action? SeekCompleted;
 
-    public PlaybackSession() : this(new LibVLC("--no-video-title-show"), ownsLibVlc: true) { }
-
-    public PlaybackSession(LibVLC libVlc, bool ownsLibVlc = false)
+    public PlaybackSession(IMediaPlayer mediaPlayer)
     {
-        _libVlc = libVlc ?? throw new ArgumentNullException(nameof(libVlc));
-        _ownsLibVlc = ownsLibVlc;
-        Player = new MediaPlayer(_libVlc);
+        _player = mediaPlayer;
 
-        Player.Playing += (_, _) =>
+        _player.Playing += () =>
         {
             PlaybackStateChanged?.Invoke(true);
             MediaOpened?.Invoke();
         };
-        Player.Paused += (_, _) => PlaybackStateChanged?.Invoke(false);
-        Player.Stopped += (_, _) => PlaybackStateChanged?.Invoke(false);
-        Player.LengthChanged += (_, e) =>
+        _player.Paused += () => PlaybackStateChanged?.Invoke(false);
+        _player.Stopped += () => PlaybackStateChanged?.Invoke(false);
+        _player.DurationChanged += duration =>
         {
-            if (e.Length > 0)
-                DurationChanged?.Invoke(TimeSpan.FromMilliseconds(e.Length));
+            DurationChanged?.Invoke(duration);
         };
-        Player.EncounteredError += (_, _) =>
+        _player.Failed += ex =>
         {
             Debug.WriteLine("LibVLC playback error encountered.");
             MediaFailed?.Invoke(new InvalidOperationException("LibVLC encountered a playback error."));
         };
-        Player.EndReached += (_, _) => MediaEnded?.Invoke();
+        _player.EOF += () => MediaEnded?.Invoke();
 
-        Player.TimeChanged += (_, e) =>
+        _player.PositionChanged += position =>
         {
-            if (e.Time >= 0)
-                PositionChanged?.Invoke(TimeSpan.FromMilliseconds(e.Time));
+            PositionChanged?.Invoke(position);
 
             if (_isSeeking)
             {
@@ -78,9 +67,9 @@ public sealed partial class PlaybackSession : IDisposable
             }
         };
 
-        Player.SeekableChanged += (_, e) =>
+        _player.SeekCompleted += () =>
         {
-            if (e.Seekable != 0 && _isSeeking)
+            if (_isSeeking)
             {
                 _isSeeking = false;
                 SeekCompleted?.Invoke();
@@ -99,10 +88,7 @@ public sealed partial class PlaybackSession : IDisposable
 
     public void ClearQueue()
     {
-        Player.Stop();
-
-        foreach (var item in Queue.Items)
-            item.Dispose();
+        _player.Stop();
 
         Queue.Items.Clear();
         _currentItem = null;
@@ -114,22 +100,24 @@ public sealed partial class PlaybackSession : IDisposable
         if (_currentItem is null)
             return;
 
-        // If stopped or ended (e.g. RepeatOne), pass Media explicitly to restart cleanly
-        if (Player.State is VLCState.Ended or VLCState.Stopped or VLCState.NothingSpecial)
-            Player.Play(_currentItem.Media);
-        else
-            Player.Play();
+        _player.Resume();
     }
 
-    public void Pause() => Player.Pause();
+    public void Play(string audioUrl, string videoUrl)
+    {
+        _player.Play(audioUrl, videoUrl);
+    }
+
+    public void Pause()
+    {
+        if (IsPlaying)
+            _player.Pause();
+    }
 
     public void Seek(TimeSpan position)
     {
-        if (!Player.IsSeekable)
-            return;
-
         _isSeeking = true;
-        Player.Time = Math.Max(0, (long)position.TotalMilliseconds);
+        _player.SeekTo(position);
     }
 
     public void Dispose()
@@ -140,9 +128,6 @@ public sealed partial class PlaybackSession : IDisposable
         _disposed = true;
 
         ClearQueue();
-        Player.Dispose();
-
-        if (_ownsLibVlc)
-            _libVlc.Dispose();
+        _player.Dispose();
     }
 }

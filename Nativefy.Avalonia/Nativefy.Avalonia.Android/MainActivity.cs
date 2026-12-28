@@ -1,8 +1,8 @@
 ﻿using Android.App;
 using Android.Content.PM;
 using Android.OS;
+using Avalonia;
 using Avalonia.Android;
-using LibVLCSharp.Shared;
 
 namespace Nativefy.Avalonia.Android;
 
@@ -16,7 +16,6 @@ public class MainActivity : AvaloniaMainActivity
 {
     protected override void OnCreate(Bundle? savedInstanceState)
     {
-        Core.Initialize();
         base.OnCreate(savedInstanceState);
     }
 }

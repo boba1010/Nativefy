@@ -22,6 +22,8 @@ public interface IStreamingBackend
         IProgress<DownloadProgress>? progress = null,
         CancellationToken cancellationToken = default);
 
+    Task<(string Video, string? Audio)> GetStreamInfo(string id, Resolution resolution, CancellationToken cancellationToken = default);
+
     Task<bool> Exists(MediaItem item, Resolution resolution, CancellationToken cancellationToken = default);
 }
 
