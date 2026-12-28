@@ -114,6 +114,8 @@ public sealed partial class PlaybackSession : IDisposable
             _player.Pause();
     }
 
+    public void Stop() => _player.Stop();
+
     public void Seek(TimeSpan position)
     {
         _isSeeking = true;

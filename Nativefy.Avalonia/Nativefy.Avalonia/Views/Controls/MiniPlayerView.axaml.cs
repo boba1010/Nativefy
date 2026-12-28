@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Interactivity;
 using CommunityToolkit.Mvvm.Messaging;
 using Nativefy.Avalonia.Playback;
@@ -11,11 +10,9 @@ namespace Nativefy.Avalonia.Views.Controls;
 
 public partial class MiniPlayerView : UserControl
 {
-    private long _lastTapTick;
-
     public PlayerViewModel ViewModel { get; } = null!;
 
-    public event Action? MiniPlayerClick;
+    public event Action? OnFullscreenClick;
 
     public MiniPlayerView()
     {
@@ -32,22 +29,8 @@ public partial class MiniPlayerView : UserControl
             if (m.IsVisible)
                 AttachVideoHost();
             else
-                VideoHostContainer.Child = null;
+                Close();
         });
-    }
-
-    private void MiniPlayerView_Tapped(object? sender, TappedEventArgs e)
-    {
-        //if (e.Source is Visual visual && visual.FindAncestorOfType<Button>(includeSelf: true) is not null)
-        //    return;
-
-        //var now = Environment.TickCount64;
-        //if (now - _lastTapTick < 150)
-        //    return;
-
-        //_lastTapTick = now;
-        //e.Handled = true;
-        //MiniPlayerClick?.Invoke();
     }
 
     private void MiniPlayerView_Loaded(object? sender, RoutedEventArgs e)
@@ -61,9 +44,16 @@ public partial class MiniPlayerView : UserControl
         {
             var player = AppServices.GetService<IMediaPlayer>();
             var surfaceFactory = AppServices.GetService<IVideoSurfaceFactory>();
-            VideoHostContainer.Child = surfaceFactory.CreateVideoView(player);
+            VideoHostContainer.Child = surfaceFactory.CreateVideoView(player, 
+                onTogglePlay: ViewModel.PlayPause,
+                onPrevious: ViewModel.SkipBackward, 
+                onNext: ViewModel.SkipForward,
+                onClose: Close,
+                onFullscreen: Fullscreen);
         }
     }
+
+    private void Fullscreen() => OnFullscreenClick?.Invoke();
 
     public void Close()
     {

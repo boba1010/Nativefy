@@ -1,7 +1,9 @@
-﻿using AndroidX.Media3.Common;
+﻿using Android.Views;
+using AndroidX.Media3.Common;
 using AndroidX.Media3.DataSource;
 using AndroidX.Media3.ExoPlayer;
 using AndroidX.Media3.ExoPlayer.Source;
+using AndroidX.Media3.UI;
 using Avalonia.Threading;
 using Nativefy.Avalonia.Playback;
 using System;
@@ -18,6 +20,8 @@ public sealed class ExoPlayerMediaPlayer : Java.Lang.Object, IMediaPlayer, IPlay
     private readonly DispatcherTimer _positionTimer;
     private readonly DefaultHttpDataSource.Factory _httpFactory;
     private int _playGeneration;
+    private TextureView? _activeTextureView;
+    private AspectRatioFrameLayout? _activeContainer;
 
     public IExoPlayer Player { get; } = null!;
 
@@ -62,6 +66,49 @@ public sealed class ExoPlayerMediaPlayer : Java.Lang.Object, IMediaPlayer, IPlay
     public event Action? EOF;
     public event Action<TimeSpan>? PositionChanged;
     public event Action? SeekCompleted;
+
+    public void AttachTextureView(TextureView view, AspectRatioFrameLayout container)
+    {
+        RunOnUiThread(() =>
+        {
+            if (view.Handle == IntPtr.Zero || ReferenceEquals(_activeTextureView, view))
+                return;
+
+            if (_activeTextureView is { Handle: not 0 })
+                Player.ClearVideoTextureView(_activeTextureView);
+
+            _activeTextureView = view;
+            _activeContainer = container;
+            Player.SetVideoTextureView(view);
+
+            var size = Player.VideoSize;
+            if (size?.Width > 0 && size.Height > 0)
+                container.SetAspectRatio((size.Width * size.PixelWidthHeightRatio) / size.Height);
+        });
+    }
+
+    public void DetachTextureView(TextureView view) =>
+        RunOnUiThread(() => DetachTextureViewCore(view));
+
+    public void DetachTextureViewImmediate(TextureView view)
+    {
+        if (Dispatcher.UIThread.CheckAccess())
+            DetachTextureViewCore(view);
+        else
+            Dispatcher.UIThread.Invoke(() => DetachTextureViewCore(view));
+    }
+
+    private void DetachTextureViewCore(TextureView view)
+    {
+        if (!ReferenceEquals(_activeTextureView, view))
+            return;
+
+        if (view.Handle != IntPtr.Zero)
+            Player.ClearVideoTextureView(view);
+
+        _activeTextureView = null;
+        _activeContainer = null;
+    }
 
     public void Play(string audio, string video)
     {
@@ -161,6 +208,12 @@ public sealed class ExoPlayerMediaPlayer : Java.Lang.Object, IMediaPlayer, IPlay
         var details = error?.Cause?.ToString() ?? error?.Message ?? "ExoPlayer playback failed.";
         System.Diagnostics.Debug.WriteLine($"[ExoPlayer Error] Code={error?.ErrorCode}: {details}");
         Failed?.Invoke(new Exception(details));
+    }
+
+    public void OnVideoSizeChanged(VideoSize? videoSize)
+    {
+        if (_activeContainer is { Handle: not 0 } && videoSize?.Width > 0 && videoSize.Height > 0)
+            _activeContainer.SetAspectRatio((videoSize.Width * videoSize.PixelWidthHeightRatio) / videoSize.Height);
     }
 
     private static void RunOnUiThread(Action action)

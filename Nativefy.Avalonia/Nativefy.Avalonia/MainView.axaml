@@ -11,7 +11,7 @@
 
     <ExperimentalAcrylicBorder Material="{StaticResource AppAcrylicMaterial}">
         <Grid RowDefinitions="Auto,*,Auto">
-            <Border Padding="10">
+            <Border Padding="10" x:Name="TopBar">
                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
                     <Button
                         x:Name="BackButton"
@@ -139,7 +139,7 @@
                 HorizontalAlignment="Left" 
                 VerticalAlignment="Bottom" 
                 IsVisible="False" 
-                MiniPlayerClick="OnMiniPlayerClick"/>
+                OnFullscreenClick="MiniPlayer_OnFullscreenClick"/>
         </Grid>
     </ExperimentalAcrylicBorder>
 </UserControl>

@@ -25,10 +25,8 @@ public partial class MainView : UserControl
     {
         BackButton.IsEnabled = RootFrame.CanGoBack;
 
-        if (e.SourcePageType != typeof(MediaPlayerPage))
-        {
-
-        }
+        TopBar.IsVisible = e.SourcePageType != typeof(MediaPlayerPage);
+        BottomNavBarRoot.IsVisible = e.SourcePageType != typeof(MediaPlayerPage);
 
         RadioButton? target = e.SourcePageType switch
         {
@@ -125,12 +123,8 @@ public partial class MainView : UserControl
             RootFrame.Navigate(targetPage);
     }
 
-    private void OnMiniPlayerClick()
+    private void MiniPlayer_OnFullscreenClick()
     {
-        if (RootFrame.CurrentSourcePageType == typeof(MediaPlayerPage))
-            return;
-
-        MiniPlayer.Close();
         RootFrame.Navigate(typeof(MediaPlayerPage));
     }
 }
